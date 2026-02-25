@@ -1,0 +1,8 @@
+services:
+  sales-manager:
+    build: .
+    ports:
+      - "8084:8084"
+    volumes:
+      - ./sales_manager.db:/app/sales_manager.db
+    restart: always
