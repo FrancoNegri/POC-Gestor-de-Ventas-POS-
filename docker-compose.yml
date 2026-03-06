@@ -1,6 +1,7 @@
 services:
   sales-manager:
     build: .
+    user: "${USER_UID}:${USER_GID}"
     ports:
       - "8084:8084"
     volumes:

@@ -1,7 +1,7 @@
 import pytest
 from src.models import Ingredient, Product, Recipe
-# Asumimos que existirá un CatalogService
 from src.services.catalog_service import CatalogService
+from src.services.exceptions import CircularDependencyError
 
 def test_calculate_simple_product_cost(db_session):
     """
@@ -72,6 +72,67 @@ def test_yield_impact_on_cost(db_session):
     # Costo por unidad: 1000 / 10 = 100
     assert service.get_product_cost(prod.id) == 100.0
 
+def test_get_recipe_breakdown(db_session):
+    """Test that recipe breakdown returns correct itemized costs."""
+    service = CatalogService(db_session)
+    ing = Ingredient(name="Sugar", unit="kg", cost=100)
+    db_session.add(ing)
+    db_session.commit()
+    
+    # Sub-recipe: Base (yields 1) using 0.5kg sugar
+    base = service.create_product_with_recipe(
+        "Base", 1.0, "kg", 0.0, True, 
+        [{"type": "Ingrediente", "id": ing.id, "qty": 0.5}]
+    )
+    
+    # Final product: Cake using 1 unit of base and 0.1kg sugar
+    cake = service.create_product_with_recipe(
+        "Cake", 1.0, "unid.", 0.0, False,
+        [
+            {"type": "Sub-Producto", "id": base.id, "qty": 1.0},
+            {"type": "Ingrediente", "id": ing.id, "qty": 0.1}
+        ]
+    )
+    
+    breakdown = service.get_recipe_breakdown(cake.id)
+    assert len(breakdown) == 2
+    # Item 1: Sub-product Base. Unit cost 50. Subtotal 50.
+    assert breakdown[0]["name"] == "Base"
+    assert breakdown[0]["unit_cost"] == 50.0
+    assert breakdown[0]["subtotal"] == 50.0
+    
+    # Item 2: Ingredient Sugar. Unit cost 100. Subtotal 10.
+    assert breakdown[1]["name"] == "Sugar"
+    assert breakdown[1]["unit_cost"] == 100.0
+    assert breakdown[1]["subtotal"] == 10.0
+    assert "id" in breakdown[0]
+
+def test_remove_recipe_item(db_session):
+    """Test that removing an item updates the total cost correctly."""
+    service = CatalogService(db_session)
+    ing1 = Ingredient(name="I1", unit="u", cost=10)
+    ing2 = Ingredient(name="I2", unit="u", cost=20)
+    db_session.add_all([ing1, ing2])
+    db_session.commit()
+    
+    p = service.create_product_with_recipe("P", 1.0, "u", 0.0, False, [
+        {"type": "Ingrediente", "id": ing1.id, "qty": 1},
+        {"type": "Ingrediente", "id": ing2.id, "qty": 1}
+    ])
+    
+    # Initial cost = 30
+    assert service.get_product_cost(p.id) == 30.0
+    
+    # Get recipe ID for ing2
+    breakdown = service.get_recipe_breakdown(p.id)
+    rid2 = next(item["id"] for item in breakdown if item["name"] == "I2")
+    
+    # Remove ing2
+    service.remove_recipe_item(rid2)
+    
+    # New cost = 10
+    assert service.get_product_cost(p.id) == 10.0
+
 def test_prevent_circular_dependency(db_session):
     """
     Caso Borde: A depende de B y B depende de A.
@@ -83,9 +144,9 @@ def test_prevent_circular_dependency(db_session):
     db_session.commit()
     
     # A -> B
-    service.add_recipe_item(prod_a.id, sub_product_id=prod_b.id, quantity=1)
+    service.add_recipe_item(prod_a.id, 1, sub_product_id=prod_b.id)
     
     # Intentar B -> A debe fallar
-    with pytest.raises(Exception) as excinfo: # Asumimos una excepción custom como CircularDependencyError
-        service.add_recipe_item(prod_b.id, sub_product_id=prod_a.id, quantity=1)
-    assert "Ciclo detectado" in str(excinfo.value)
+    with pytest.raises(CircularDependencyError) as excinfo:
+        service.add_recipe_item(prod_b.id, 1, sub_product_id=prod_a.id)
+    assert "Cycle detected" in str(excinfo.value)

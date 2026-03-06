@@ -77,6 +77,8 @@ def test_e2e_pos_discount_and_snapshotting(db_session):
     # El catálogo sí refleja el nuevo costo
     assert catalog.get_product_cost(prod.id) == 500.0
 
+from src.services.exceptions import CircularDependencyError
+
 def test_e2e_circular_dependency_rejection(db_session):
     """
     E2E - UC5: Prevención de dependencias circulares.
@@ -86,16 +88,15 @@ def test_e2e_circular_dependency_rejection(db_session):
     p2 = Product(name="B")
     db_session.add_all([p1, p2])
     db_session.commit()
-    
+
     # A depende de B
     catalog.add_recipe_item(p1.id, sub_product_id=p2.id, quantity=1)
-    
-    # Intentar que B dependa de A debe fallar
-    with pytest.raises(Exception) as exc:
-        catalog.add_recipe_item(p2.id, sub_product_id=p1.id, quantity=1)
-    
-    assert "Ciclo detectado" in str(exc.value)
 
+    # Intentar que B dependa de A debe fallar
+    with pytest.raises(CircularDependencyError) as exc:
+        catalog.add_recipe_item(p2.id, sub_product_id=p1.id, quantity=1)
+
+    assert "Cycle detected" in str(exc.value)
 def test_e2e_total_sales_volume(db_session):
     """
     E2E - UC6: Verificar que el monto total vendido se acumule correctamente 

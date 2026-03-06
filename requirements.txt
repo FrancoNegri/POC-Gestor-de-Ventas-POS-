@@ -2,3 +2,5 @@ streamlit
 sqlalchemy
 pandas
 openpyxl
+pytest
+python-dotenv

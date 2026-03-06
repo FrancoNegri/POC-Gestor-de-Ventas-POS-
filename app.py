@@ -11,7 +11,8 @@ init_db()
 st.set_page_config(
     page_title="Sales Manager - Panadería",
     page_icon="🥖",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 def main():
