@@ -4,5 +4,6 @@ services:
     ports:
       - "8084:8084"
     volumes:
-      - ./sales_manager.db:/app/sales_manager.db
+      - .:/app
+      - /app/venv  # Anonymous volume to prevent host venv from shadowing container's site-packages
     restart: always
