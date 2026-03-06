@@ -1,5 +1,7 @@
 from src.models import Order, Sale, Product, Config
 from .catalog_service import CatalogService
+from .exceptions import NoOpenOrdersError
+from src.config import settings
 from sqlalchemy.orm import joinedload
 from datetime import datetime, UTC
 
@@ -8,9 +10,21 @@ class SalesService:
         self.session = session
         self.catalog = CatalogService(session)
 
+    def get_open_orders(self):
+        """
+        Returns all open (unclosed) orders.
+        """
+        return self.session.query(Order).filter_by(is_closed=0).all()
+
+    def get_sales_history(self):
+        """
+        Returns all closed sales, ordered by date descending.
+        """
+        return self.session.query(Sale).order_by(Sale.sale_date.desc()).all()
+
     def add_to_order(self, table_number, product_id, quantity):
         """
-        Agrega un producto a una cuenta abierta.
+        Adds a product to an open account.
         """
         new_order = Order(
             table_number=table_number,
@@ -25,7 +39,7 @@ class SalesService:
 
     def remove_from_order(self, order_id):
         """
-        Elimina un ítem de una cuenta abierta.
+        Removes an item from an open account.
         """
         order = self.session.get(Order, order_id)
         if order and order.is_closed == 0:
@@ -36,7 +50,7 @@ class SalesService:
 
     def close_sale(self, table_number, payment_method):
         """
-        Cobra todos los pedidos de una mesa, congela (Snapshot) los datos y crea la Sale.
+        Closes all orders for a table, takes snapshots of data, and creates a Sale.
         """
         open_orders = self.session.query(Order).filter_by(
             table_number=table_number, 
@@ -44,16 +58,15 @@ class SalesService:
         ).all()
         
         if not open_orders:
-            raise Exception("No hay pedidos abiertos para cobrar")
+            raise NoOpenOrdersError("No open orders found for this table")
 
-        # 1. Calcular descuento global (ej: si es efectivo)
+        # 1. Calculate global discount (e.g., if cash)
         discount = 0.0
         if payment_method == "Efectivo":
             config = self.session.query(Config).filter_by(key="cash_discount").first()
-            if config:
-                discount = config.value # ej: 0.1 para 10%
+            discount = config.value if config else settings.CASH_DISCOUNT
 
-        # 2. Procesar ítems y congelar valores
+        # 2. Process items and freeze values
         total_sale_amount = 0.0
         for o in open_orders:
             prod = self.session.get(Product, o.product_id)
@@ -62,23 +75,23 @@ class SalesService:
             o.snapshot_product_name = prod.name
             o.snapshot_unit_cost = self.catalog.get_product_cost(prod.id)
             
-            # Precio con descuento aplicado
+            # Price with discount applied
             base_price = self.catalog.get_suggested_price(prod.id)
             o.snapshot_unit_price = base_price * (1 - discount)
             
             o.is_closed = 1
             total_sale_amount += (o.snapshot_unit_price * o.quantity)
 
-        # 3. Crear cabecera de venta
+        # 3. Create sale header
         new_sale = Sale(
             total_amount=total_sale_amount,
             payment_method=payment_method,
             sale_date=datetime.now(UTC)
         )
         self.session.add(new_sale)
-        self.session.flush() # Para obtener el ID
+        self.session.flush() # To get the ID
 
-        # Vincular órdenes a la venta
+        # Link orders to the sale
         for o in open_orders:
             o.sale_id = new_sale.id
         
@@ -87,18 +100,18 @@ class SalesService:
 
     def reopen_sale(self, sale_id):
         """
-        Revierte un cobro, anulando la venta y liberando los pedidos.
+        Reverts a sale, voiding it and releasing the orders.
         """
         sale = self.session.get(Sale, sale_id)
         if not sale:
             return False
         
-        # Obtener los pedidos vinculados
+        # Get linked orders
         orders = self.session.query(Order).filter_by(sale_id=sale_id).all()
         for o in orders:
             o.is_closed = 0
             o.sale_id = None
-            # Opcionalmente limpiar snapshots
+            # Optionally clear snapshots
             o.snapshot_unit_price = None
             o.snapshot_unit_cost = None
         

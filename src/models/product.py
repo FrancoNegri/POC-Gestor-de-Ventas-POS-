@@ -13,6 +13,7 @@ class Product(Base):
     
     # Parámetros de Costeo
     yield_amount = Column(Float, default=1.0, nullable=False) # Cuánto rinde una receta (ej: 10 unidades)
+    yield_unit = Column(String, default="unid.", nullable=False) # e.g., "kg", "unid.", "bandeja"
     profit_margin = Column(Float, default=0.0, nullable=False) # % de ganancia (ej: 0.5 para 50%)
     
     # Flags operativos

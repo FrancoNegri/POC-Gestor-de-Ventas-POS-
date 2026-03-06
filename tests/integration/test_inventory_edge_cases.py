@@ -20,23 +20,25 @@ def test_create_ingredient_success(db_session):
     assert ing.category == "Verduras"
     assert ing.location == "Calle 11"
 
+from src.services.exceptions import ValidationError
+
 def test_create_ingredient_zero_qty_fails(db_session):
     """
     Caso Borde: Cantidad comprada es 0 (DivisionByZero).
     """
     service = InventoryService(db_session)
-    with pytest.raises(ValueError) as exc:
+    with pytest.raises(ValidationError) as exc:
         service.create_ingredient("Sal", "kg", 100, 0)
-    assert "mayor a 0" in str(exc.value)
+    assert "greater than 0" in str(exc.value)
 
 def test_create_ingredient_negative_qty_fails(db_session):
     """
     Caso Borde: Cantidad comprada es negativa.
     """
     service = InventoryService(db_session)
-    with pytest.raises(ValueError) as exc:
+    with pytest.raises(ValidationError) as exc:
         service.create_ingredient("Sal", "kg", 100, -5)
-    assert "mayor a 0" in str(exc.value)
+    assert "greater than 0" in str(exc.value)
 
 def test_duplicate_ingredient_name_fails(db_session):
     """
