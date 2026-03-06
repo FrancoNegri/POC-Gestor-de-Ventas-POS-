@@ -1,37 +1,54 @@
 # Especificaciones Técnicas - POC Gestor de Ventas
 
-Este documento detalla las decisiones técnicas tomadas para el desarrollo del Prototipo de Concepto (POC) del Gestor de Ventas, basado en los requerimientos iniciales y la preferencia de evitar JavaScript.
+Este documento detalla las decisiones técnicas tomadas para el desarrollo del Prototipo de Concepto (POC) del Gestor de Ventas, basado en los requerimientos iniciales y la evolución hacia una arquitectura profesional.
 
 ## 1. Stack Tecnológico
 
 | Componente | Tecnología | Razón de elección |
 | :--- | :--- | :--- |
 | **Lenguaje** | Python 3.12 | Sintaxis sencilla, alta legibilidad y gran ecosistema de librerías. |
-| **Interfaz Web** | Streamlit | Permite crear UIs funcionales y estéticas usando solo Python. Ideal para prototipos rápidos sin necesidad de HTML/CSS/JS. |
-| **Base de Datos** | SQLite | Reemplazo superior a Excel. Es un motor de base de datos ligero, sin servidor, que almacena todo en un solo archivo local. |
-| **ORM / Gestión de Datos** | Pandas / SQLAlchemy | Facilidad para manipular tablas de datos y realizar cálculos de costos/recetas. |
-| **Contenerización** | Docker | Facilita el despliegue y asegura la consistencia del entorno de ejecución. |
+| **Interfaz Web** | Streamlit | Permite crear UIs funcionales y estéticas usando solo Python. |
+| **Base de Datos** | SQLite | Motor ligero, sin servidor, ideal para almacenamiento local persistente. |
+| **ORM** | SQLAlchemy 2.0 | Gestión de modelos con tipado moderno y sintaxis `session.get()`. |
+| **Contenerización** | Docker | Facilita el despliegue y asegura la consistencia del entorno. |
 
-## 2. Arquitectura de Datos
+## 2. Arquitectura de Software
 
-La base de datos se modeló utilizando SQLAlchemy con las siguientes entidades:
+Se ha implementado una **Arquitectura en Capas** para separar responsabilidades y facilitar el testing:
 
-1.  **Ingredient:** Almacena ingredientes base, su unidad de medida y costo unitario.
-2.  **Product:** Productos finales para la venta con su precio.
-3.  **Recipe:** Relación muchos-a-muchos entre Productos e Ingredientes con la cantidad necesaria.
-4.  **Order:** Registra cada ítem pedido, vinculado a una mesa (0 para mostrador) y a una venta final.
-5.  **Sale:** Cabecera de la transacción finalizada, con monto total y método de pago.
+1.  **Modelos (`src/models/`):** Definición de esquemas de datos y relaciones complejas (XOR para recetas anidadas).
+2.  **Servicios (`src/services/`):** Lógica de negocio pura (cálculos recursivos de costos, gestión de cierres de mesa, snapshots históricos). Independientes de la UI.
+3.  **Interfaz (`src/ui/`):** Módulos de Streamlit que inyectan la sesión de DB y delegan la lógica a los servicios.
 
-## 3. Decisiones de Interfaz (UX/UI)
+## 3. Estándares de Diseño Técnico (UX/UI)
 
-- **Tablero de Control Unificado:** Se consolidó la carga de pedidos y la gestión de mesas en una sola pantalla para minimizar clics.
-- **Formulario Fijo:** El formulario de carga de productos se mantiene visible y accesible sin necesidad de expandir menús.
-- **Visualización en Grilla:** Las mesas activas se muestran como tarjetas visuales que facilitan el seguimiento de cuentas abiertas.
+### 3.1 Manejo de Entradas Numéricas
+- **Decisión:** Se prohíbe el uso de `st.number_input` para campos críticos de carga rápida (costos, cantidades, márgenes).
+- **Razón:** El componente nativo de Streamlit presenta comportamientos inconsistentes (reset a 0 al perder foco o presionar Enter prematuramente).
+- **Estándar:** Usar `st.text_input` con validación manual en el backend.
+- **Implementación:** Normalización de separadores decimales (reemplazo de `,` por `.`) antes de la conversión a `float`.
 
-## 4. Infraestructura y Despliegue
+### 3.2 Flujo de Creación de Recetas (Draft Pattern)
+- **Decisión:** Los productos no se guardan parcialmente. Se utiliza un estado temporal en `st.session_state.draft_recipe`.
+- **Razón:** Permite al usuario validar la composición y el costo proyectado antes de persistir datos en la DB, evitando "huérfanos" o ediciones constantes.
 
-- **Docker:** Se incluyó un `Dockerfile` y `docker-compose.yml` para correr la aplicación de forma aislada.
-- **Persistencia:** La base de datos SQLite se monta como un volumen en el contenedor para asegurar que los datos no se pierdan al reiniciar el servicio.
+### 3.3 Categorización y Trazabilidad de Materia Prima
+- **Decisión:** Los ingredientes incluyen obligatoriamente `category` y `location`.
+- **Razón:** Facilita la gestión de depósitos ("Calle 11", "Heladera 1") y la organización de reportes de compra.
 
-## 5. Por qué no Excel
-Se descartó Excel para garantizar la integridad referencial (especialmente entre productos e ingredientes) y permitir un escalado sencillo hacia bases de datos más robustas (como PostgreSQL) si el negocio lo requiere en el futuro.
+## 4. Integridad Histórica (Snapshots)
+
+- **Decisión:** La tabla `Order` captura el nombre, precio y costo del producto al momento de cerrar la venta.
+- **Razón:** Si un producto cambia de precio o nombre en el catálogo futuro, los reportes de ventas pasadas deben permanecer inalterados para auditoría y cálculo de ganancias reales.
+
+## 5. Reglas de Negocio en Recetas
+
+- **Recursividad:** El costo de un producto se calcula sumando sus ingredientes base + el costo de sus sub-recetas, dividido por su propio `yield_amount` (rendimiento).
+- **Ciclos:** Se implementó una validación en el servicio de catálogo para prevenir dependencias circulares (ej: A usa B, B usa A).
+- **Soft Delete:** Las entidades con historial (`Ingredient`, `Product`) usan una bandera `is_active` en lugar de borrado físico para preservar la integridad de los reportes.
+
+## 6. Infraestructura y Despliegue
+
+- **Docker-Compose:** Orquestación del servicio Streamlit exponiendo el puerto 8084.
+- **Persistencia:** Volumen montado para `sales_manager.db` asegurando persistencia entre reinicios de contenedores.
+- **Ambiente Virtual:** Uso de `venv` local para desarrollo y ejecución de scripts de mantenimiento (`seed_db.py`, `seed_recipes.py`).
