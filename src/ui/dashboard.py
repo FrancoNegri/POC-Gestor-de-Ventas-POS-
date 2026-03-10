@@ -1,6 +1,7 @@
 import streamlit as st
 from src.services.sales_service import SalesService
 from src.services.catalog_service import CatalogService
+from src.services.config_service import ConfigService
 from src.models import Product, Order
 
 def render_dashboard_module(session):
@@ -13,27 +14,37 @@ def render_dashboard_module(session):
         products = catalog_service.get_active_salable_products()
         
         if products:
-            prod_options = {p.name: p.id for p in products}
+            # Map name to Product object for easier access to unit and ID
+            prod_map = {p.name: p for p in products}
             
             c1, c2 = st.columns([2, 1])
-            selected_p_name = c1.selectbox("Producto", list(prod_options.keys()))
+            selected_p_name = c1.selectbox("Producto", list(prod_map.keys()))
             table_num = c2.number_input("Mesa #", min_value=0, value=0, help="0 = Mostrador")
             
+            selected_product = prod_map[selected_p_name]
+            
             c3, c4 = st.columns([1, 1])
-            qty_str = c3.text_input("Cantidad", value="1")
+            # Handle KG to GR conversion in the UI
+            is_kg = selected_product.yield_unit == "kg"
+            display_unit = "gr" if is_kg else selected_product.yield_unit
+            
+            # For non-KG products (e.g. unid.), force integer input (value=1, step=1)
+            # For KG products, allow decimals if needed (value=1.0, step=1.0)
+            if is_kg:
+                qty = c3.number_input(f"Cantidad ({display_unit})", min_value=1.0, value=1.0, step=1.0)
+            else:
+                qty = c3.number_input(f"Cantidad ({display_unit})", min_value=1, value=1, step=1)
             
             st.markdown("<br>", unsafe_allow_html=True) # Tablet spacing
             if c4.button("AGREGAR PEDIDO", use_container_width=True, type="primary"):
-                try:
-                    qty = int(qty_str)
-                    if qty > 0:
-                        sales_service.add_to_order(table_num, prod_options[selected_p_name], qty)
-                        st.success("¡Agregado!")
-                        st.rerun()
-                    else:
-                        st.error("Mínimo 1 unidad.")
-                except ValueError:
-                    st.error("Cantidad inválida.")
+                if qty > 0:
+                    # Convert to kg if base unit is kg
+                    db_qty = qty / 1000.0 if is_kg else float(qty)
+                    sales_service.add_to_order(table_num, selected_product.id, db_qty)
+                    st.success(f"¡{selected_product.name} agregado!")
+                    st.rerun()
+                else:
+                    st.error("Mínimo 1 unidad.")
         else:
             st.warning("No hay productos disponibles para venta.")
 
@@ -67,18 +78,35 @@ def render_dashboard_module(session):
                         total_mesa += subtotal
                         
                         i_c1, i_c2 = st.columns([0.85, 0.15])
-                        i_c1.write(f"{o.quantity}x {o.product.name} (**${subtotal:.2f}**)")
+                        
+                        # Display conversion for KG products
+                        if o.product.yield_unit == "kg":
+                            display_qty = o.quantity * 1000.0
+                            display_unit = "gr"
+                        else:
+                            display_qty = o.quantity
+                            display_unit = o.product.yield_unit
+                        
+                        i_c1.write(f"{display_qty:g} {display_unit} x {o.product.name} (**${subtotal:.2f}**)")
                         # Delete button with enough space
                         if i_c2.button("❌", key=f"del_o_{o.id}", use_container_width=True):
                             sales_service.remove_from_order(o.id)
                             st.rerun()
                     
                     st.divider()
-                    st.markdown(f"**Total: :red[${total_mesa:.2f}]**")
+                    config_service = ConfigService(session)
+                    cash_discount = config_service.get_cash_discount()
                     
-                    pm = st.selectbox("Pago", ["Efectivo", "Tarjeta", "Transferencia", "QR"], key=f"pm_{t_num}")
+                    pm = st.selectbox("Método de Pago", ["Efectivo", "Tarjeta", "Transferencia", "QR"], key=f"pm_{t_num}")
                     
-                    if st.button(f"FINALIZAR COBRO", key=f"btn_pay_{t_num}", use_container_width=True, type="primary"):
+                    if pm == "Efectivo":
+                        st.markdown(f"**Subtotal:** :gray[${total_mesa:.2f}]")
+                        st.markdown(f"**Descuento Efectivo ({cash_discount*100:g}%):** :green[-${total_mesa * cash_discount:.2f}]")
+                        st.markdown(f"### :red[Total: ${total_mesa * (1 - cash_discount):.2f}]")
+                    else:
+                        st.markdown(f"### :red[Total: ${total_mesa:.2f}]")
+                    
+                    if st.button(f"FINALIZAR Y COBRAR", key=f"btn_pay_{t_num}", use_container_width=True, type="primary"):
                         try:
                             sales_service.close_sale(t_num, pm)
                             st.success("¡Vendido!")

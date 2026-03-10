@@ -26,14 +26,14 @@ def test_full_business_workflow(db_session):
     db_session.add_all([ing_harina, ing_dulce])
     db_session.commit()
     
-    # 3. Producto Intermedio: Masa (Rinde 2 unidades, Margen 0%)
-    masa = Product(name="Masa Base", yield_amount=2, profit_margin=0.0, is_intermediate=True)
+    # 3. Producto Intermedio: Masa (Rinde 2 unidades, Margen 1.0x, Labor 0%, Merma 0%)
+    masa = Product(name="Masa Base", yield_amount=2, profit_margin=1.0, labor_cost=0.0, waste_rate=0.0, is_intermediate=True)
     db_session.add(masa)
     db_session.flush()
     catalog.add_recipe_item(masa.id, ingredient_id=ing_harina.id, quantity=1.0) # Costo total 100, unitario 50
-    
-    # 4. Producto Final: Alfajor (Rinde 1, Margen 100%)
-    alfajor = Product(name="Alfajor", yield_amount=1, profit_margin=1.0)
+
+    # 4. Producto Final: Alfajor (Rinde 1, Margen 2.0x, Labor 0%, Merma 0%)
+    alfajor = Product(name="Alfajor", yield_amount=1, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
     db_session.add(alfajor)
     db_session.flush()
     catalog.add_recipe_item(alfajor.id, sub_product_id=masa.id, quantity=1.0) # Costo 50

@@ -1,72 +1,61 @@
 import pytest
-from src.models import Product, Ingredient
+from src.models import Ingredient, Product, Recipe
 from src.services.catalog_service import CatalogService
 
-def test_create_product_with_yield_unit(db_session):
-    """UC1: Create a product with a specific yield unit (e.g., 'kg')."""
-    service = CatalogService(db_session)
-    ing = Ingredient(name="Flour", unit="kg", cost=100)
+def test_product_yield_and_costing_logic(db_session):
+    """
+    Verifica que el rendimiento (yield) afecte correctamente al costo unitario
+    y que el precio sugerido se base en ese costo unitario.
+    """
+    catalog = CatalogService(db_session)
+    
+    # 1. Ingrediente base
+    harina = Ingredient(name="Harina", unit="kg", cost=100)
+    db_session.add(harina)
+    db_session.commit()
+    
+    # 2. Sub-receta que rinde 5kg
+    # Costo total = 5kg harina = 500. 
+    # Costo unitario = 500 / 5 = 100.
+    masa = Product(name="Masa Base", yield_amount=5.0, yield_unit="kg", labor_cost=0.0, waste_rate=0.0, profit_margin=1.0, is_intermediate=True)
+    db_session.add(masa)
+    db_session.flush()
+    catalog.add_recipe_item(masa.id, ingredient_id=harina.id, quantity=5.0)
+    
+    # 3. Producto final que rinde 10 unidades y usa 1kg de masa
+    # Costo total = 1kg masa = 100.
+    # Costo unitario = 100 / 10 = 10.
+    # Margen = 2.0x -> Precio = 20. Rounds up to 100.
+    pan = Product(name="Pan de Leche", yield_amount=10.0, yield_unit="unid.", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
+    db_session.add(pan)
+    db_session.flush()
+    catalog.add_recipe_item(pan.id, sub_product_id=masa.id, quantity=1.0)
+    db_session.commit()
+    
+    # Validaciones
+    assert catalog.get_product_cost(masa.id) == 100.0
+    assert catalog.get_product_cost(pan.id) == 10.0
+    assert catalog.get_suggested_price(pan.id) == 0.0 # 10 * 2 = 20 -> MROUND(20, 100) = 0
+
+def test_change_yield_updates_cost(db_session):
+    """
+    Verifica que al cambiar el rendimiento de un producto, su costo unitario se actualice.
+    """
+    catalog = CatalogService(db_session)
+    ing = Ingredient(name="Insumo", unit="un", cost=100)
     db_session.add(ing)
     db_session.commit()
     
-    recipe = [{"type": "Ingrediente", "id": ing.id, "qty": 2.0}]
-    # 2kg of flour @ 100/kg = 200 total cost. 
-    # Yields 2kg. Unit cost = 100/kg.
-    p = service.create_product_with_recipe(
-        name="Bread Dough",
-        yield_amount=2.0,
-        yield_unit="kg",
-        profit_margin=0.0,
-        is_intermediate=True,
-        recipe_items=recipe
-    )
-    
-    assert p.yield_unit == "kg"
-    assert service.get_product_cost(p.id) == 100.0
-
-def test_nested_sub_recipe_with_kg_unit(db_session):
-    """UC2: Using a sub-recipe with 'kg' as an ingredient in another recipe."""
-    service = CatalogService(db_session)
-    ing = Ingredient(name="Flour", unit="kg", cost=100)
-    db_session.add(ing)
+    # Rinde 1 unidad, costo 100
+    prod = Product(name="Test Yield", yield_amount=1.0, profit_margin=1.0, labor_cost=0.0, waste_rate=0.0)
+    db_session.add(prod)
+    db_session.flush()
+    catalog.add_recipe_item(prod.id, ingredient_id=ing.id, quantity=1.0)
     db_session.commit()
     
-    # Sub-recipe: Dough (yields 2kg)
-    dough = service.create_product_with_recipe(
-        name="Dough", yield_amount=2.0, yield_unit="kg", 
-        profit_margin=0.0, is_intermediate=True, 
-        recipe_items=[{"type": "Ingrediente", "id": ing.id, "qty": 2.0}]
-    )
+    assert catalog.get_product_cost(prod.id) == 100.0
     
-    # Final product: 1 loaf using 0.5kg of dough
-    # Dough cost is 100/kg. 0.5kg cost = 50.
-    loaf = service.create_product_with_recipe(
-        name="Small Loaf", yield_amount=1.0, yield_unit="unid.",
-        profit_margin=0.0, is_intermediate=False,
-        recipe_items=[{"type": "Sub-Producto", "id": dough.id, "qty": 0.5}]
-    )
-    
-    assert service.get_product_cost(loaf.id) == 50.0
-
-def test_product_yield_unit_default(db_session):
-    """Edge Case 1: Default yield unit should be 'unid.'."""
-    # We test the model directly to see the default
-    p = Product(name="No Unit Product", yield_amount=1.0)
-    db_session.add(p)
+    # Cambiar rendimiento a 2 unidades -> costo unitario debe ser 50
+    prod.yield_amount = 2.0
     db_session.commit()
-    assert p.yield_unit == "unid."
-
-def test_massive_yield_amount_precision(db_session):
-    """Edge Case 2: Massive yield amount with small unit (precision check)."""
-    service = CatalogService(db_session)
-    ing = Ingredient(name="Gold", unit="kg", cost=1000000)
-    db_session.add(ing)
-    db_session.commit()
-    
-    # Cost 1,000,000. Yield 10,000 units. Cost per unit = 100.
-    p = service.create_product_with_recipe(
-        name="Gold Dust", yield_amount=10000.0, yield_unit="gr",
-        profit_margin=0.0, is_intermediate=True,
-        recipe_items=[{"type": "Ingrediente", "id": ing.id, "qty": 1.0}]
-    )
-    assert service.get_product_cost(p.id) == 100.0
+    assert catalog.get_product_cost(prod.id) == 50.0

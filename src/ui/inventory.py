@@ -19,14 +19,13 @@ def render_inventory_module(session):
             st.markdown("##### 💰 Costeo")
             sc1, sc2, sc3 = st.columns(3)
             i_unit = sc1.selectbox("Unidad", ["gr", "kg", "ml", "lt", "unid."])
-            total_price_str = sc2.text_input("Precio Total ($)", value="0.0")
-            total_qty_str = sc3.text_input("Cantidad", value="1.0")
+            # Use number_input to trigger numeric keypad on tablets
+            t_price = sc2.number_input("Precio Total ($)", min_value=0.0, value=0.0, step=10.0)
+            t_qty = sc3.number_input("Cantidad", min_value=0.1, value=1.0, step=1.0)
             
             if st.form_submit_button("GUARDAR INGREDIENTE", use_container_width=True):
                 if i_name:
                     try:
-                        t_price = float(total_price_str.replace(",", "."))
-                        t_qty = float(total_qty_str.replace(",", "."))
                         service.create_ingredient(i_name, i_unit, t_price, t_qty, i_cat, i_loc)
                         st.success("¡Guardado!")
                         st.rerun()

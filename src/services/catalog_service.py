@@ -1,33 +1,51 @@
 from src.models import Product, Recipe, Ingredient
 from .exceptions import CircularDependencyError
+from sqlalchemy import func
+import math
 
 class CatalogService:
     def __init__(self, session):
         self.session = session
 
-    def get_product_cost(self, product_id):
+    def get_product_cost(self, product_id, _cache=None):
         """
         Calculates the total cost of a product by summing its ingredients and sub-products.
         Recursive to support nested recipes.
+        Uses memoization (cache) to avoid redundant calculations.
         """
+        if _cache is None:
+            _cache = {}
+            
+        if product_id in _cache:
+            return _cache[product_id]
+
         product = self.session.get(Product, product_id)
         if not product:
             return 0.0
+
+        # If it has NO recipe items but EXISTS as an Ingredient, use the ingredient cost
+        if not product.recipe_items:
+            ing = self.session.query(Ingredient).filter(func.lower(Ingredient.name) == func.lower(product.name)).first()
+            if ing:
+                return ing.cost
 
         total_cost = 0.0
         for item in product.recipe_items:
             if item.ingredient_id:
                 total_cost += (item.ingredient.cost * item.quantity)
             elif item.sub_product_id:
-                # Recursive call to get the sub-product cost
-                sub_cost = self.get_product_cost(item.sub_product_id)
+                # Recursive call to get the sub-product cost using the same cache
+                sub_cost = self.get_product_cost(item.sub_product_id, _cache=_cache)
                 total_cost += (sub_cost * item.quantity)
         
         # Unit cost is the total recipe cost divided by its yield
         if product.yield_amount <= 0:
-            return 0.0
+            result = 0.0
+        else:
+            result = total_cost / product.yield_amount
             
-        return total_cost / product.yield_amount
+        _cache[product_id] = result
+        return result
 
     def get_recipe_breakdown(self, product_id):
         """
@@ -38,6 +56,8 @@ class CatalogService:
         if not product:
             return []
 
+        # Local cache for the entire breakdown calculation
+        cache = {}
         breakdown = []
         for item in product.recipe_items:
             if item.ingredient_id:
@@ -52,7 +72,8 @@ class CatalogService:
                     "subtotal": unit_cost * item.quantity
                 })
             elif item.sub_product_id:
-                unit_cost = self.get_product_cost(item.sub_product_id)
+                # Use memoized version to get sub-product cost
+                unit_cost = self.get_product_cost(item.sub_product_id, _cache=cache)
                 breakdown.append({
                     "id": item.id,
                     "type": "Sub-Producto",
@@ -75,14 +96,24 @@ class CatalogService:
             return True
         return False
 
-    def get_suggested_price(self, product_id):
+    def get_suggested_price(self, product_id, _cache=None):
         """
-        Calculates the suggested price based on cost and profit margin.
-        Price = Cost * (1 + Margin)
+        Calculates the suggested price based on:
+        Price = MROUND((Cost * (1 + Labor + Merma)) * Margin, 100)
+        (Nearest 100, half away from zero)
         """
         product = self.session.get(Product, product_id)
-        cost = self.get_product_cost(product_id)
-        return cost * (1 + product.profit_margin)
+        cost = self.get_product_cost(product_id, _cache=_cache)
+        
+        # 1. Base cost with extras (labor + merma)
+        total_cost_with_extras = cost * (1 + product.labor_cost + product.waste_rate)
+        
+        # 2. Apply profit multiplier (e.g., 3.45)
+        raw_price = total_cost_with_extras * product.profit_margin
+        
+        # 3. MROUND to the nearest 100 pesos
+        # Equivalent to Excel's MROUND(x, 100)
+        return float(math.floor(raw_price / 100.0 + 0.5) * 100.0)
 
     def get_product_by_id(self, product_id):
         """
@@ -104,11 +135,19 @@ class CatalogService:
         """
         return self.session.query(Product).filter_by(is_active=True).all()
 
-    def create_product_with_recipe(self, name, yield_amount, yield_unit, profit_margin, is_intermediate, recipe_items):
+    def create_product_with_recipe(self, name, yield_amount, yield_unit, profit_margin, is_intermediate, recipe_items, labor_cost=0.85, waste_rate=0.1):
         """
         Creates a new product and its associated recipe items in a single transaction.
         recipe_items is a list of dicts: {"type": "Ingrediente"|"Sub-Producto", "id": id, "qty": qty}
         """
+        from .exceptions import ValidationError
+        
+        if yield_amount <= 0:
+            raise ValidationError("Yield amount must be greater than 0")
+            
+        if self.session.query(Product).filter_by(name=name).first():
+            raise ValidationError(f"Product with name '{name}' already exists")
+
         # Validate cycles for all sub-products before creating anything
         # (Though for a NEW product, a cycle is only possible if it refers to itself, 
         # but let's be safe if ID was somehow known or for future-proofing edit logic)
@@ -123,6 +162,8 @@ class CatalogService:
             yield_amount=yield_amount, 
             yield_unit=yield_unit,
             profit_margin=profit_margin, 
+            labor_cost=labor_cost,
+            waste_rate=waste_rate,
             is_intermediate=is_intermediate
         )
         self.session.add(new_p)

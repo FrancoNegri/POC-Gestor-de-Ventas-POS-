@@ -22,10 +22,42 @@ class SalesService:
         """
         return self.session.query(Sale).order_by(Sale.sale_date.desc()).all()
 
+    def get_sales_summary(self):
+        """
+        Calculates a summary of all sales: total revenue, profit, and payment methods.
+        """
+        sales = self.get_sales_history()
+        summary = {
+            "total_revenue": 0.0,
+            "total_profit": 0.0,
+            "cash_total": 0.0,
+            "digital_total": 0.0,
+            "count": len(sales)
+        }
+        
+        for s in sales:
+            summary["total_revenue"] += s.total_amount
+            if s.payment_method == "Efectivo":
+                summary["cash_total"] += s.total_amount
+            else:
+                summary["digital_total"] += s.total_amount
+            
+            # Profit calculation from items' snapshots
+            for item in s.items:
+                if item.snapshot_unit_price is not None and item.snapshot_unit_cost is not None:
+                    ganancia_unit = item.snapshot_unit_price - item.snapshot_unit_cost
+                    summary["total_profit"] += (ganancia_unit * item.quantity)
+                    
+        return summary
+
     def add_to_order(self, table_number, product_id, quantity):
         """
         Adds a product to an open account.
         """
+        from .exceptions import ValidationError
+        if quantity <= 0:
+            raise ValidationError("Quantity must be greater than 0")
+
         new_order = Order(
             table_number=table_number,
             product_id=product_id,

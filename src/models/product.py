@@ -14,7 +14,9 @@ class Product(Base):
     # Parámetros de Costeo
     yield_amount = Column(Float, default=1.0, nullable=False) # Cuánto rinde una receta (ej: 10 unidades)
     yield_unit = Column(String, default="unid.", nullable=False) # e.g., "kg", "unid.", "bandeja"
-    profit_margin = Column(Float, default=0.0, nullable=False) # % de ganancia (ej: 0.5 para 50%)
+    profit_margin = Column(Float, default=1.0, nullable=False) # Multiplicador de ganancia (ej: 2.0 para duplicar)
+    labor_cost = Column(Float, default=0.0, nullable=False) # % de mano de obra (ej: 0.85 para 85%)
+    waste_rate = Column(Float, default=0.0, nullable=False) # % de merma (ej: 0.1 para 10%)
     
     # Flags operativos
     is_active = Column(Boolean, default=True) # Soft Delete / Archivo

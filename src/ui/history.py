@@ -11,21 +11,18 @@ def render_history_module(session):
 
     # --- Métricas Generales ---
     sales = sales_service.get_sales_history()
+    summary = sales_service.get_sales_summary()
     
     if sales:
-        total_rec = sum(s.total_amount for s in sales)
-        total_ganancia = 0
-        for s in sales:
-            for item in s.items:
-                if item.snapshot_unit_price is not None:
-                    ganancia_unit = item.snapshot_unit_price - item.snapshot_unit_cost
-                    total_ganancia += (ganancia_unit * item.quantity)
-        
         c1, c2 = st.columns(2)
-        c1.metric("Recaudación", f"${total_rec:.2f}")
-        c2.metric("Ganancia Est.", f"${total_ganancia:.2f}")
-        st.metric("Ventas Totales", len(sales))
-
+        c1.metric("Recaudación", f"${summary['total_revenue']:.2f}")
+        c2.metric("Ganancia Est.", f"${summary['total_profit']:.2f}")
+        
+        c3, c4 = st.columns(2)
+        c3.metric("Total Efectivo", f"${summary['cash_total']:.2f}")
+        c4.metric("Bancarizado (QR/Tj/Tr)", f"${summary['digital_total']:.2f}")
+        
+        st.caption(f"Ventas Totales: {summary['count']}")
         st.divider()
 
         # --- Tabla Detallada ---
