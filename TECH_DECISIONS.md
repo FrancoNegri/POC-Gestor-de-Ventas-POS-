@@ -23,10 +23,9 @@ Se ha implementado una **Arquitectura en Capas** para separar responsabilidades 
 ## 3. Estándares de Diseño Técnico (UX/UI)
 
 ### 3.1 Manejo de Entradas Numéricas
-- **Decisión:** Se prohíbe el uso de `st.number_input` para campos críticos de carga rápida (costos, cantidades, márgenes).
-- **Razón:** El componente nativo de Streamlit presenta comportamientos inconsistentes (reset a 0 al perder foco o presionar Enter prematuramente).
-- **Estándar:** Usar `st.text_input` con validación manual en el backend.
-- **Implementación:** Normalización de separadores decimales (reemplazo de `,` por `.`) antes de la conversión a `float`.
+- **Estándar:** Uso obligatorio de `st.number_input` para todos los campos numéricos (costos, cantidades, márgenes, rendimientos).
+- **Razón:** Asegura que en dispositivos móviles y tablets se despliegue automáticamente el teclado numérico, mejorando la velocidad de carga y reduciendo errores de entrada.
+- **Implementación:** Se prefiere el uso de `min_value=0.0` y `step=1.0` (o `0.01` según corresponda) para garantizar valores positivos y permitir decimales donde sea necesario.
 
 ### 3.2 Flujo de Creación de Recetas (Draft Pattern)
 - **Decisión:** Los productos no se guardan parcialmente. Se utiliza un estado temporal en `st.session_state.draft_recipe`.

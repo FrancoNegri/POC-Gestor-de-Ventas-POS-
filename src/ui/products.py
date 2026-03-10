@@ -39,13 +39,56 @@ def show_recipe_dialog(product_id, service, inventory_service):
         )
         
         total_recipe = sum(b["subtotal"] for b in breakdown)
-        st.markdown(f"""
-        <div style="text-align: right;">
-            <p>Total Receta: <b>${total_recipe:.2f}</b></p>
-            <p>Rendimiento: <b>{p_selected.yield_amount} {p_selected.yield_unit}</b></p>
-            <p style="font-size: 1.2em; color: #ff4b4b;">Costo Final: <b>${service.get_product_cost(p_selected.id):.2f} / {p_selected.yield_unit}</b></p>
-        </div>
-        """, unsafe_allow_html=True)
+        
+        # Use a local cache for the dialog summary to avoid redundant recursion
+        dialog_cache = {}
+        final_cost = service.get_product_cost(p_selected.id, _cache=dialog_cache)
+        cost_with_extras = final_cost * (1 + p_selected.labor_cost + p_selected.waste_rate)
+        suggested_price = service.get_suggested_price(p_selected.id, _cache=dialog_cache)
+
+        with st.container(border=True):
+            st.markdown("##### 📊 Resumen de Costeo")
+            
+            c_row1_a, c_row1_b = st.columns([2, 1])
+            c_row1_a.write(f"Costo Materia Prima ({p_selected.yield_unit}):")
+            c_row1_b.write(f"**${final_cost:.2f}**")
+            
+            c_row2_a, c_row2_b = st.columns([2, 1])
+            c_row2_a.write(f"Labor (Servicios/Mano Obra {p_selected.labor_cost*100:g}%):")
+            c_row2_b.write(f"**+ ${final_cost * p_selected.labor_cost:.2f}**")
+
+            c_row_m_a, c_row_m_b = st.columns([2, 1])
+            c_row_m_a.write(f"Merma ({p_selected.waste_rate*100:g}%):")
+            c_row_m_b.write(f"**+ ${final_cost * p_selected.waste_rate:.2f}**")
+            
+            st.divider()
+            
+            c_row3_a, c_row3_b = st.columns([2, 1])
+            c_row3_a.markdown("**Subtotal (Costo + Extras):**")
+            c_row3_b.markdown(f"**${cost_with_extras:.2f}**")
+            
+            c_row4_a, c_row4_b = st.columns([2, 1])
+            c_row4_a.write(f"Ganancia (Multiplicador {p_selected.profit_margin:g}x):")
+            # The 'Ganancia' portion is Total - (Costo + Extras)
+            raw_price = cost_with_extras * p_selected.profit_margin
+            c_row4_b.write(f"**+ ${raw_price - cost_with_extras:.2f}**")
+            
+            # Big highlighted price using native styling
+            st.write("")
+            st.error(f"### Precio Sugerido: ${suggested_price:.2f}")
+
+        with st.expander("⚙️ Editar Parámetros de Venta"):
+            ec1, ec2, ec3 = st.columns(3)
+            new_margin = ec1.number_input("Mult. Ganancia", value=p_selected.profit_margin, step=0.1, help="Ej: 3.45")
+            new_labor = ec2.number_input("Mano de Obra", value=p_selected.labor_cost, step=0.05)
+            new_waste = ec3.number_input("Merma", value=p_selected.waste_rate, step=0.05)
+            if st.button("ACTUALIZAR PARÁMETROS", use_container_width=True):
+                p_selected.profit_margin = new_margin
+                p_selected.labor_cost = new_labor
+                p_selected.waste_rate = new_waste
+                session.commit()
+                st.success("Parámetros actualizados")
+                st.rerun()
 
         with st.expander("🛠️ Editar Componentes"):
             st.markdown("👉 **Eliminar Item**")
@@ -75,16 +118,15 @@ def show_recipe_dialog(product_id, service, inventory_service):
             if e_options:
                 e_target = e_c2.selectbox("Recurso", list(e_options.keys()), key="edit_add_target")
                 e_unit = e_options[e_target][1]
-                e_qty_str = e_c3.text_input(f"Cant. ({e_unit})", value="1.0", key="edit_add_qty")
+                e_qty = e_c3.number_input(f"Cant. ({e_unit})", value=1.0, min_value=0.0, step=0.1, key="edit_add_qty")
                 
                 if st.button("➕ Agregar a esta Receta"):
                     try:
-                        q = float(e_qty_str.replace(",", "."))
                         target_id, _ = e_options[e_target]
                         if e_type == "Ingrediente":
-                            service.add_recipe_item(p_selected.id, q, ingredient_id=target_id)
+                            service.add_recipe_item(p_selected.id, e_qty, ingredient_id=target_id)
                         else:
-                            service.add_recipe_item(p_selected.id, q, sub_product_id=target_id)
+                            service.add_recipe_item(p_selected.id, e_qty, sub_product_id=target_id)
                         st.rerun()
                     except Exception as e:
                         st.error(f"Error: {e}")
@@ -108,11 +150,13 @@ def render_products_module(session):
         if "draft_recipe" not in st.session_state:
             st.session_state.draft_recipe = []
         
-        c1, c2, c3, c4 = st.columns([2, 1, 1, 1])
+        c1, c2, c3, c4, c5, c6 = st.columns([2, 1, 1, 1, 1, 1])
         p_name = c1.text_input("Nombre (ej: Alfajor, Masa Base)", key="np_name")
-        p_yield_str = c2.text_input("Rendimiento", value="1.0", key="np_yield")
+        p_yield = c2.number_input("Rendimiento", value=1.0, min_value=0.0, step=0.1, key="np_yield")
         p_yield_unit = c3.selectbox("Unidad", ["unid.", "kg", "gr", "lt", "ml", "bandeja"], key="np_yield_unit")
-        p_margin_str = c4.text_input("Margen Ganancia", value="1.0", key="np_margin")
+        p_margin = c4.number_input("Mult. Ganancia", value=1.0, min_value=0.0, step=0.1, key="np_margin", help="Ej: 3.45")
+        p_labor = c5.number_input("Mano de Obra", value=0.85, min_value=0.0, step=0.05, key="np_labor")
+        p_waste = c6.number_input("Merma", value=0.1, min_value=0.0, step=0.05, key="np_waste")
         is_sub = st.checkbox("Es sub-receta (no se vende solo)", key="np_is_sub")
 
         st.divider()
@@ -129,19 +173,15 @@ def render_products_module(session):
 
         target_name = r_c2.selectbox("Seleccionar Recurso", list(options.keys()) if options else ["Sin opciones"])
         selected_unit = options[target_name][1] if options and target_name != "Sin opciones" else ""
-        qty_str = r_c3.text_input(f"Cantidad ({selected_unit})", value="1.0", key="np_qty_input")
+        qty = r_c3.number_input(f"Cantidad ({selected_unit})", value=1.0, min_value=0.0, step=0.1, key="np_qty_input")
         
         if r_c4.button("➕ Agregar a Lista", use_container_width=True):
             if options and target_name != "Sin opciones":
-                try:
-                    qty = float(qty_str.replace(",", "."))
-                    target_id, unit = options[target_name]
-                    st.session_state.draft_recipe.append({
-                        "type": res_type, "id": target_id, "name": target_name, "unit": unit, "qty": qty
-                    })
-                    st.rerun()
-                except ValueError: 
-                    st.error("Cantidad inválida.")
+                target_id, unit = options[target_name]
+                st.session_state.draft_recipe.append({
+                    "type": res_type, "id": target_id, "name": target_name, "unit": unit, "qty": qty
+                })
+                st.rerun()
 
         if st.session_state.draft_recipe:
             st.markdown("##### 📝 Lista de Items en Borrador")
@@ -163,9 +203,11 @@ def render_products_module(session):
             if p_name and st.session_state.draft_recipe:
                 try:
                     service.create_product_with_recipe(
-                        p_name, float(p_yield_str.replace(",", ".")), p_yield_unit,
-                        float(p_margin_str.replace(",", ".")), is_sub, st.session_state.draft_recipe
+                        p_name, p_yield, p_yield_unit,
+                        p_margin, is_sub, st.session_state.draft_recipe,
+                        labor_cost=p_labor, waste_rate=p_waste
                     )
+
                     st.session_state.draft_recipe = []
                     st.success(f"Producto '{p_name}' creado.")
                     st.rerun()
@@ -198,10 +240,13 @@ def render_products_module(session):
             if "Venta" in title:
                 h5.write("**Precio Sug.**")
             
+            # Shared cache for the whole grid to avoid redundant DB/Recursive calls
+            shared_cache = {}
+            
             # Scrollable Container
             with st.container(height=350):
                 for p in prods_list:
-                    cost = service.get_product_cost(p.id)
+                    cost = service.get_product_cost(p.id, _cache=shared_cache)
                     row_c1, row_c2, row_c3, row_c4, row_c5 = st.columns([0.5, 3, 1.5, 1, 1.5])
                     
                     if row_c1.button("🔍", key=f"inspect_{p.id}"):
@@ -213,7 +258,7 @@ def render_products_module(session):
                     row_c4.write(p.yield_unit)
                     
                     if "Venta" in title:
-                        price = service.get_suggested_price(p.id)
+                        price = service.get_suggested_price(p.id, _cache=shared_cache)
                         row_c5.write(f"${price:.2f}")
         else:
             st.info(f"No hay {title.lower()} que coincidan.")

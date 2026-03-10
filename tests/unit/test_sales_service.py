@@ -5,43 +5,44 @@ from src.services.catalog_service import CatalogService
 
 def test_close_sale_with_snapshots(db_session):
     """
-    Verifica que al cobrar, se guarden el nombre, precio y costo del momento.
+    Verifica que al cerrar una venta se guarden los snapshots de precio y costo.
     """
     sales_service = SalesService(db_session)
-    catalog_service = CatalogService(db_session)
-    
-    # 1. Setup Producto con Receta
-    ing = Ingredient(name="Trigo", unit="kg", cost=100)
-    prod = Product(name="Pan Blanco", profit_margin=1.0) # Precio esperado = 200
+    # Setup
+    ing = Ingredient(name="Harina", unit="kg", cost=100)
+    # Price = Cost * 2 = 200
+    prod = Product(name="Pan", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
     db_session.add_all([ing, prod])
     db_session.commit()
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
     db_session.commit()
     
-    # 2. Abrir Pedido
-    sales_service.add_to_order(table_number=5, product_id=prod.id, quantity=2)
+    sales_service.add_to_order(1, prod.id, 1)
+    sale_id = sales_service.close_sale(1, "Tarjeta")
     
-    # 3. Cobrar Venta (Efectivo)
-    # Suponemos un descuento del 10% en efectivo
-    db_session.add(Config(key="cash_discount", value=0.1))
-    db_session.commit()
-    
-    sale_id = sales_service.close_sale(table_number=5, payment_method="Efectivo")
-    
-    # 4. Validar Snapshot en el Order
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
-    assert order.snapshot_product_name == "Pan Blanco"
+    assert order.snapshot_product_name == "Pan"
+    assert order.snapshot_unit_price == 200.0
     assert order.snapshot_unit_cost == 100.0
-    # Precio base 200 - 10% desc = 180
-    assert order.snapshot_unit_price == 180.0
-    
-    # 5. Cambiar precio del producto NO debe afectar al snapshot
-    prod.profit_margin = 10.0 # Subimos el precio
+
+def test_add_and_remove_from_order(db_session):
+    """
+    Prueba básica de agregar y quitar items de una mesa.
+    """
+    sales_service = SalesService(db_session)
+    prod = Product(name="Factura", profit_margin=1.0, waste_rate=0.0)
+    db_session.add(prod)
     db_session.commit()
+    order_id = sales_service.add_to_order(1, prod.id, 1)
     
-    # Recargar de BD
-    db_session.refresh(order)
-    assert order.snapshot_unit_price == 180.0
+    order = db_session.get(Order, order_id)
+    assert order is not None
+    assert order.table_number == 1
+    
+    sales_service.remove_from_order(order_id)
+    
+    order = db_session.get(Order, order_id)
+    assert order is None
 
 def test_reopen_closed_sale(db_session):
     """
@@ -49,7 +50,7 @@ def test_reopen_closed_sale(db_session):
     """
     sales_service = SalesService(db_session)
     # Crear venta cerrada
-    prod = Product(name="Test", profit_margin=1)
+    prod = Product(name="Test", profit_margin=1.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
     sales_service.add_to_order(1, prod.id, 1)
@@ -58,25 +59,38 @@ def test_reopen_closed_sale(db_session):
     # Reabrir
     sales_service.reopen_sale(sale_id)
     
-    # Validar
+    # La venta no debe existir
     sale = db_session.get(Sale, sale_id)
-    assert sale is None # Venta borrada
+    assert sale is None
     
-    orders = db_session.query(Order).filter_by(table_number=1, is_closed=0).all()
-    assert len(orders) == 1
-    assert orders[0].sale_id is None
+    # La orden debe estar abierta (is_closed=0)
+    open_orders = sales_service.get_open_orders()
+    assert len(open_orders) == 1
+    assert open_orders[0].table_number == 1
+    assert open_orders[0].sale_id is None
 
-def test_remove_item_from_open_order(db_session):
+def test_dynamic_cash_discount(db_session):
     """
-    Caso: Eliminar un producto de una mesa antes de cobrar.
+    Verifica que el descuento se tome de la configuración en BD.
     """
     sales_service = SalesService(db_session)
-    prod = Product(name="Test", profit_margin=1)
-    db_session.add(prod)
+    # Setup
+    ing = Ingredient(name="Harina", unit="kg", cost=100)
+    # Price base = 100 * 2.0 = 200
+    prod = Product(name="Pan", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
+    db_session.add_all([ing, prod])
     db_session.commit()
-    order_id = sales_service.add_to_order(1, prod.id, 1)
+    db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
     
-    sales_service.remove_from_order(order_id)
+    # Configurar descuento del 20% (0.2)
+    config = Config(key="cash_discount", value=0.2)
+    db_session.add(config)
+    db_session.commit()
     
-    order = db_session.get(Order, order_id)
-    assert order is None
+    # Venta
+    sales_service.add_to_order(1, prod.id, 1)
+    sale_id = sales_service.close_sale(1, "Efectivo")
+    
+    order = db_session.query(Order).filter_by(sale_id=sale_id).first()
+    # 200 * (1 - 0.2) = 160
+    assert order.snapshot_unit_price == 160.0

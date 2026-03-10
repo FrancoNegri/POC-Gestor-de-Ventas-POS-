@@ -17,7 +17,7 @@ def test_e2e_production_and_nesting(db_session):
     db_session.commit()
     
     # 2. Sub-receta: Masa (Rinde 5kg)
-    masa = Product(name="Masa Master", yield_amount=5.0, is_intermediate=True)
+    masa = Product(name="Masa Master", yield_amount=5.0, labor_cost=0.0, waste_rate=0.0, profit_margin=1.0, is_intermediate=True)
     db_session.add(masa)
     db_session.flush()
     # Receta: 4kg harina + 1kg manteca = $400 + $1000 = $1400 total.
@@ -25,8 +25,8 @@ def test_e2e_production_and_nesting(db_session):
     catalog.add_recipe_item(masa.id, ingredient_id=harina.id, quantity=4.0)
     catalog.add_recipe_item(masa.id, ingredient_id=manteca.id, quantity=1.0)
     
-    # 3. Producto Final: Galletita (Rinde 1 unidad, usa 0.1kg de masa, Margen 100%)
-    galleta = Product(name="Galleta de Manteca", yield_amount=1.0, profit_margin=1.0)
+    # 3. Producto Final: Galletita (Rinde 1 unidad, usa 0.1kg de masa, Margen 2.0x)
+    galleta = Product(name="Galleta de Manteca", yield_amount=1.0, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
     db_session.add(galleta)
     db_session.flush()
     # Costo = 0.1kg * $280 = $28.
@@ -37,7 +37,8 @@ def test_e2e_production_and_nesting(db_session):
     # Validaciones
     assert catalog.get_product_cost(masa.id) == 280.0
     assert catalog.get_product_cost(galleta.id) == 28.0
-    assert catalog.get_suggested_price(galleta.id) == 56.0 # 28 * (1 + 1.0)
+    # 28 * 2.0 = 56 -> MROUND(56, 100) = 100
+    assert catalog.get_suggested_price(galleta.id) == 100.0
 
 def test_e2e_pos_discount_and_snapshotting(db_session):
     """
@@ -49,7 +50,7 @@ def test_e2e_pos_discount_and_snapshotting(db_session):
     # Setup
     db_session.add(Config(key="cash_discount", value=0.10))
     ing = Ingredient(name="Insumo", unit="un", cost=100)
-    prod = Product(name="Producto Test", yield_amount=1, profit_margin=1.0) # Precio $200
+    prod = Product(name="Producto Test", yield_amount=1, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) # Precio $200
     db_session.add_all([ing, prod])
     db_session.flush()
     catalog.add_recipe_item(prod.id, ingredient_id=ing.id, quantity=1)
@@ -65,10 +66,10 @@ def test_e2e_pos_discount_and_snapshotting(db_session):
     
     # Cambiar realidad (Inflación)
     ing.cost = 500.0 # Costo sube de 100 a 500
-    prod.profit_margin = 2.0 # Margen sube de 100% a 200%
+    prod.profit_margin = 3.0 # Margen sube de 2.0x a 3.0x
     db_session.commit()
     
-    # El precio nuevo sería: (500) * (1+2) = $1500.
+    # El precio nuevo sería: (500) * 3 = $1500.
     # Pero la venta cerrada DEBE mantener $180 (precio) y $100 (costo).
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
     assert order.snapshot_unit_price == 180.0
@@ -97,6 +98,7 @@ def test_e2e_circular_dependency_rejection(db_session):
         catalog.add_recipe_item(p2.id, sub_product_id=p1.id, quantity=1)
 
     assert "Cycle detected" in str(exc.value)
+
 def test_e2e_total_sales_volume(db_session):
     """
     E2E - UC6: Verificar que el monto total vendido se acumule correctamente 
@@ -105,14 +107,14 @@ def test_e2e_total_sales_volume(db_session):
     catalog = CatalogService(db_session)
     sales = SalesService(db_session)
     
-    # 1. Configurar productos con precios fijos (Margen 0 para simplificar)
-    # Producto A: Costo 100, Margen 0 -> Precio 100
+    # 1. Configurar productos con precios fijos (Margen 1.0x para simplificar)
+    # Producto A: Costo 100, Margen 1.0 -> Precio 100
     ing_a = Ingredient(name="Insumo A", unit="un", cost=100)
-    prod_a = Product(name="Producto A", yield_amount=1, profit_margin=0.0)
+    prod_a = Product(name="Producto A", yield_amount=1, profit_margin=1.0, labor_cost=0.0, waste_rate=0.0)
     
-    # Producto B: Costo 50, Margen 1.0 (100%) -> Precio 100
+    # Producto B: Costo 50, Margen 2.0x -> Precio 100
     ing_b = Ingredient(name="Insumo B", unit="un", cost=50)
-    prod_b = Product(name="Producto B", yield_amount=1, profit_margin=1.0)
+    prod_b = Product(name="Producto B", yield_amount=1, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
     
     db_session.add_all([ing_a, ing_b, prod_a, prod_b])
     db_session.flush()

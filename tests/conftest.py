@@ -2,6 +2,7 @@ import pytest
 from src.models.base import Base
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from tests.performance_utils import seed_mock_data
 
 @pytest.fixture(scope="function")
 def db_session():
@@ -18,3 +19,12 @@ def db_session():
     
     session.close()
     Base.metadata.drop_all(engine)
+
+@pytest.fixture(scope="function")
+def db_session_with_data(db_session):
+    """
+    Provides a session pre-seeded with a realistic dataset (Ingredients, Products, Recipes).
+    Used for performance and E2E business flow tests.
+    """
+    seed_mock_data(db_session)
+    return db_session

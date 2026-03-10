@@ -4,6 +4,7 @@ from src.ui.dashboard import render_dashboard_module
 from src.ui.products import render_products_module
 from src.ui.inventory import render_inventory_module
 from src.ui.history import render_history_module
+from src.ui.settings import render_settings_module
 
 # Inicializar Base de Datos (crea tablas si no existen)
 init_db()
@@ -27,7 +28,8 @@ def main():
         "Punto de Venta": "🖥️",
         "Productos y Recetas": "🍕",
         "Inventario de Materia Prima": "🧂",
-        "Historial y Reportes": "📊"
+        "Historial y Reportes": "📊",
+        "Configuración": "⚙️"
     }
     
     choice = st.sidebar.radio(
@@ -48,6 +50,8 @@ def main():
                 render_inventory_module(session)
             elif choice == "Historial y Reportes":
                 render_history_module(session)
+            elif choice == "Configuración":
+                render_settings_module(session)
         except Exception as e:
             st.error(f"Ocurrió un error inesperado: {e}")
             session.rollback()

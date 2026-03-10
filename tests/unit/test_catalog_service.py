@@ -13,7 +13,8 @@ def test_calculate_simple_product_cost(db_session):
     db_session.add_all([ing1, ing2])
     db_session.commit()
     
-    prod = Product(name="Galleta Simple", yield_amount=1, profit_margin=0.5)
+    # Margin = 1.5x (multiplier), Labor=0, Waste=0
+    prod = Product(name="Galleta Simple", yield_amount=1, profit_margin=1.5, labor_cost=0.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.flush()
     
@@ -25,9 +26,9 @@ def test_calculate_simple_product_cost(db_session):
     cost = service.get_product_cost(prod.id)
     assert cost == 70.0
     
-    # Precio sugerido: 70 * (1 + 0.5) = 105
+    # Precio sugerido: 70 * 1.5 = 105 -> MROUND(105, 100) = 100
     price = service.get_suggested_price(prod.id)
-    assert price == 105.0
+    assert price == 100.0
 
 def test_nested_recipe_cost(db_session):
     """
@@ -81,17 +82,19 @@ def test_get_recipe_breakdown(db_session):
     
     # Sub-recipe: Base (yields 1) using 0.5kg sugar
     base = service.create_product_with_recipe(
-        "Base", 1.0, "kg", 0.0, True, 
-        [{"type": "Ingrediente", "id": ing.id, "qty": 0.5}]
+        "Base", 1.0, "kg", 1.0, True, 
+        [{"type": "Ingrediente", "id": ing.id, "qty": 0.5}],
+        labor_cost=0.0, waste_rate=0.0
     )
     
     # Final product: Cake using 1 unit of base and 0.1kg sugar
     cake = service.create_product_with_recipe(
-        "Cake", 1.0, "unid.", 0.0, False,
+        "Cake", 1.0, "unid.", 1.0, False,
         [
             {"type": "Sub-Producto", "id": base.id, "qty": 1.0},
             {"type": "Ingrediente", "id": ing.id, "qty": 0.1}
-        ]
+        ],
+        labor_cost=0.0, waste_rate=0.0
     )
     
     breakdown = service.get_recipe_breakdown(cake.id)
@@ -115,10 +118,10 @@ def test_remove_recipe_item(db_session):
     db_session.add_all([ing1, ing2])
     db_session.commit()
     
-    p = service.create_product_with_recipe("P", 1.0, "u", 0.0, False, [
+    p = service.create_product_with_recipe("P", 1.0, "u", 1.0, False, [
         {"type": "Ingrediente", "id": ing1.id, "qty": 1},
         {"type": "Ingrediente", "id": ing2.id, "qty": 1}
-    ])
+    ], labor_cost=0.0, waste_rate=0.0)
     
     # Initial cost = 30
     assert service.get_product_cost(p.id) == 30.0

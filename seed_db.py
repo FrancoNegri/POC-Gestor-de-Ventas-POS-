@@ -54,13 +54,32 @@ def seed():
 
         name = parts[0].strip()
         
-        # Manejar Sub-Recetas como Productos
+        # Manejar Sub-Recetas como Productos E Ingredientes (híbrido)
         if current_category == "Sub-Recetas":
             cost_idx = 3 if len(parts) > 3 else 1
             cost = clean_value(parts[cost_idx])
             if cost > 0:
-                p = Product(name=name, is_intermediate=True, profit_margin=0.0, yield_amount=1.0)
+                # 1. Crear como Producto Intermedio (para el POS y para seed_recipes)
+                p = Product(
+                    name=name, 
+                    is_intermediate=True, 
+                    profit_margin=0.0, 
+                    labor_cost=0.0, 
+                    yield_amount=1.0, 
+                    yield_unit="kg"
+                )
                 session.add(p)
+                
+                # 2. Crear también como Ingrediente (para que seed_recipes lo encuentre al linkear)
+                # Esto es necesario para sub-recetas que no tienen su propio desglose en precio_recetas.csv
+                service.create_ingredient(
+                    name=name,
+                    unit="kg",
+                    total_price=cost,
+                    total_qty=1.0,
+                    category="Sub-Recetas",
+                    location="Interno"
+                )
             continue
 
         # Manejar Ingredientes
