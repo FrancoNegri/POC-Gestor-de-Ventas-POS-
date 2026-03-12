@@ -20,20 +20,74 @@ st.set_page_config(
 # Global CSS for "Cookie" styled cards and touch-first responsiveness
 st.markdown("""
 <style>
-    /* Styled container for cards */
-    div[data-testid="stVerticalBlockBorderWrapper"] {
+    /* Fade-in animation for page transitions - targeted to main containers */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    /* Target multiple possible main container classes for robustness */
+    .stMainBlockContainer, [data-testid="stAppViewBlockContainer"] {
+        animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Styled container for cards (using st.container(border=True)) */
+    [data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FDF5E6; /* OldLace / Cookie background */
         border-radius: 12px !important;
         border: 1px solid #E6D5B8 !important;
         margin-bottom: 8px !important;
-        transition: transform 0.1s ease-in-out;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
-    div[data-testid="stVerticalBlockBorderWrapper"]:active {
-        transform: scale(0.99);
+    /* Improved hover for cards - more pronounced shadow and lift */
+    [data-testid="stVerticalBlockBorderWrapper"]:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(210, 105, 30, 0.15); /* Warm colored shadow */
+        border-color: #d2691e !important;
+        background-color: #ffffff !important; /* Slightly brighter on hover */
     }
-    /* Larger touch targets for buttons inside cards */
+    [data-testid="stVerticalBlockBorderWrapper"]:active {
+        transform: scale(0.97);
+    }
+
+    /* Interactive Dropdown (selectbox) styling */
+    /* Target the container and the control div */
+    div[data-testid="stSelectbox"] > div[data-baseweb="select"] > div {
+        transition: all 0.3s ease !important;
+        border-radius: 8px !important;
+    }
+    div[data-testid="stSelectbox"] > div[data-baseweb="select"] > div:hover {
+        border-color: #5D9CEC !important;
+        background-color: #f8fbff !important;
+    }
+    div[data-testid="stSelectbox"] > div[data-baseweb="select"]:focus-within > div {
+        box-shadow: 0 0 0 3px rgba(93, 156, 236, 0.2) !important;
+        border-color: #5D9CEC !important;
+    }
+
+    /* Larger touch targets and animations for buttons */
     .stButton > button {
         height: 48px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .stButton > button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        filter: brightness(1.05);
+    }
+    .stButton > button:active {
+        transform: translateY(-1px) scale(0.96);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    /* Subtle pulsing for focus states */
+    @keyframes pulse-focus {
+        0% { box-shadow: 0 0 0 0 rgba(93, 156, 236, 0.4); }
+        70% { box-shadow: 0 0 0 6px rgba(93, 156, 236, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(93, 156, 236, 0); }
+    }
+    .stButton > button:focus:not(:active) {
+        animation: pulse-focus 1.5s infinite;
     }
     
     /* Pastel colors for Sidebar Navigation Icons */

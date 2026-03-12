@@ -25,9 +25,12 @@ def render_product_detail_view(product_id, session):
         st.rerun()
     
     if c_nav2.button("Eliminar", type="secondary", icon=":material/delete:", use_container_width=True):
-        service.delete_product(p_selected.id)
-        del st.query_params["p_id"]
-        st.rerun()
+        try:
+            service.delete_product(p_selected.id)
+            del st.query_params["p_id"]
+            st.rerun()
+        except Exception as e:
+            st.error(f"Error al eliminar: {e}")
 
     icon_type = ":material/receipt_long:" if p_selected.is_intermediate else ":material/bakery_dining:"
     st.markdown(f"### {icon_type} {p_selected.name}", unsafe_allow_html=True)
