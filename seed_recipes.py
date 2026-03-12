@@ -101,7 +101,7 @@ def seed_recipes():
                 else:
                     catalog_service.add_recipe_item(p.id, item["qty"], sub_product_id=item["id"])
             
-            print(f"Receta cargada: {product_name} (Rendimiento: {current_divisor})")
+            # print(f"Receta cargada: {product_name} (Rendimiento: {current_divisor})")
             
             # Reset
             current_recipe_items = []

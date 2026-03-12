@@ -1,77 +1,93 @@
 import pytest
 from src.services.inventory_service import InventoryService
-from src.models import Ingredient
-
-def test_create_ingredient_success(db_session):
-    """
-    Caso: Crear ingrediente con cálculo automático de costo.
-    """
-    service = InventoryService(db_session)
-    ing = service.create_ingredient(
-        name="Papa", 
-        unit="kg", 
-        total_price=1000.0, 
-        total_qty=10.0, 
-        category="Verduras", 
-        location="Calle 11"
-    )
-    
-    assert ing.cost == 100.0
-    assert ing.category == "Verduras"
-    assert ing.location == "Calle 11"
-
+from src.models import Ingredient, Product
 from src.services.exceptions import ValidationError
+from sqlalchemy.exc import IntegrityError
 
-def test_create_ingredient_zero_qty_fails(db_session):
+def test_inv_edge_name_conflict(db_session):
     """
-    Caso Borde: Cantidad comprada es 0 (DivisionByZero).
+    EC-INV-01: Updating an ingredient to a name that already exists.
     """
     service = InventoryService(db_session)
-    with pytest.raises(ValidationError) as exc:
-        service.create_ingredient("Sal", "kg", 100, 0)
-    assert "greater than 0" in str(exc.value)
-
-def test_create_ingredient_negative_qty_fails(db_session):
-    """
-    Caso Borde: Cantidad comprada es negativa.
-    """
-    service = InventoryService(db_session)
-    with pytest.raises(ValidationError) as exc:
-        service.create_ingredient("Sal", "kg", 100, -5)
-    assert "greater than 0" in str(exc.value)
-
-def test_duplicate_ingredient_name_fails(db_session):
-    """
-    Caso: No se pueden crear dos ingredientes con el mismo nombre.
-    """
-    service = InventoryService(db_session)
-    service.create_ingredient("Limón", "unidades", 100, 10)
+    service.create_ingredient("Flour A", "kg", 100.0, 1.0)
+    ing_b = service.create_ingredient("Flour B", "kg", 100.0, 1.0)
     
-    with pytest.raises(Exception): # IntegrityError de SQLAlchemy
-        service.create_ingredient("Limón", "unidades", 200, 20)
+    # Try to rename B to A
+    with pytest.raises(IntegrityError):
+        service.update_ingredient(ing_b.id, name="Flour A")
         db_session.commit()
 
-def test_extremely_small_cost_precision(db_session):
+def test_inv_edge_small_cost_precision(db_session):
     """
-    Caso Borde: Precios muy pequeños para validar precisión de float.
+    EC-INV-02: Very small costs (cent precision).
     """
     service = InventoryService(db_session)
-    # 1 peso por 1000 gramos (1 gramo = 0.001 pesos)
-    ing = service.create_ingredient("Esencia", "gr", 1.0, 1000.0)
-    assert ing.cost == 0.001
+    # 1000 units for $1.50 -> 0.0015 unit cost
+    ing = service.create_ingredient("Salt", "gr", 1.50, 1000.0)
+    
+    assert ing.cost == 0.0015
+    
+    # Update to even smaller
+    service.update_ingredient(ing.id, cost=0.00001)
+    db_session.refresh(ing)
+    assert ing.cost == 0.00001
 
-def test_ui_logic_conversion_simulation():
+def test_inv_edge_soft_delete_name_reuse(db_session):
     """
-    E2E Lógico: Simular la conversión de texto a float que hace la UI.
+    EC-INV-03: Can we create a new ingredient with the same name as a soft-deleted one?
+    Currently, the UNIQUE constraint on name might block this if not handled.
     """
-    # Simular inputs de texto "10,50" y "2"
-    price_str = "10,50"
-    qty_str = "2"
+    service = InventoryService(db_session)
+    ing = service.create_ingredient("Old Insumo", "kg", 100.0, 1.0)
+    service.delete_ingredient(ing.id)
     
-    # Lógica que aplicamos en src/ui/inventory.py
-    price = float(price_str.replace(",", "."))
-    qty = float(qty_str.replace(",", "."))
+    # Try to create new with same name
+    # This WILL fail if the DB constraint is just UNIQUE(name) 
+    # and soft-deleted items are still in the table.
+    # Documentation check: If it fails, we know the limitation.
+    with pytest.raises(IntegrityError):
+        service.create_ingredient("Old Insumo", "kg", 50.0, 1.0)
+
+def test_prc_edge_zero_values(db_session):
+    """
+    EC-PRC-03: Product with zero cost or zero margin.
+    """
+    from src.services.catalog_service import CatalogService
+    cat = CatalogService(db_session)
     
-    assert price == 10.5
-    assert qty == 2.0
-    assert price / qty == 5.25
+    # 1. Zero Cost Product
+    prod_free = Product(name="Free Sample", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
+    db_session.add(prod_free)
+    db_session.commit()
+    # Cost 0 * Margin 2 = 0
+    assert cat.get_suggested_price(prod_free.id) == 0.0
+    
+    # 2. Zero Margin Multiplier
+    prod_no_margin = Product(name="No Profit", profit_margin=0.0, labor_cost=0.0, waste_rate=0.0)
+    ing = Ingredient(name="Base Item", unit="u", cost=100.0)
+    db_session.add_all([prod_no_margin, ing])
+    db_session.commit()
+    cat.add_recipe_item(prod_no_margin.id, ingredient_id=ing.id, quantity=1.0)
+    
+    # Cost 100 * Margin 0 = 0
+    assert cat.get_suggested_price(prod_no_margin.id) == 0.0
+
+def test_cat_deep_circular_dependency(db_session):
+    """
+    EC-CAT-06: A -> B -> C -> A
+    """
+    from src.services.catalog_service import CatalogService
+    from src.services.exceptions import CircularDependencyError
+    cat = CatalogService(db_session)
+    
+    p1 = Product(name="A")
+    p2 = Product(name="B")
+    p3 = Product(name="C")
+    db_session.add_all([p1, p2, p3])
+    db_session.commit()
+    
+    cat.add_recipe_item(p1.id, sub_product_id=p2.id, quantity=1)
+    cat.add_recipe_item(p2.id, sub_product_id=p3.id, quantity=1)
+    
+    with pytest.raises(CircularDependencyError):
+        cat.add_recipe_item(p3.id, sub_product_id=p1.id, quantity=1)

@@ -11,6 +11,7 @@ class Sale(Base):
     id = Column(Integer, primary_key=True)
     total_amount = Column(Float, nullable=False)
     payment_method = Column(String, nullable=False, default="Efectivo")
+    extra_discount = Column(Integer, default=0, nullable=False) # % de descuento extra manual
     sale_date = Column(DateTime, default=datetime.utcnow)
     
     # Items de esta venta

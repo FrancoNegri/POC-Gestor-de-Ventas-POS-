@@ -1,70 +1,96 @@
 import streamlit as st
 import pandas as pd
-import io
-from datetime import datetime
 from src.services.sales_service import SalesService
-from src.models import Sale
+from src.ui.icons import Icons
 
 def render_history_module(session):
-    st.header("📊 Historial")
     sales_service = SalesService(session)
 
-    # --- Métricas Generales ---
+    st.markdown(f'<h3 style="display: flex; align-items: center;">Reportes</h3>', unsafe_allow_html=True)
+    st.caption("Consulta el historial de ventas y realiza cierres de caja.")
+
+    # --- Obtener Datos ---
     sales = sales_service.get_sales_history()
     summary = sales_service.get_sales_summary()
+
+    # --- Filtros y Resumen ---
+    col_f1, col_f2 = st.columns([1.5, 2])
     
-    if sales:
-        c1, c2 = st.columns(2)
-        c1.metric("Recaudación", f"${summary['total_revenue']:.2f}")
-        c2.metric("Ganancia Est.", f"${summary['total_profit']:.2f}")
-        
-        c3, c4 = st.columns(2)
-        c3.metric("Total Efectivo", f"${summary['cash_total']:.2f}")
-        c4.metric("Bancarizado (QR/Tj/Tr)", f"${summary['digital_total']:.2f}")
-        
-        st.caption(f"Ventas Totales: {summary['count']}")
-        st.divider()
+    with col_f1:
+        search_query = st.text_input("Buscar en historial...", placeholder="Ej: Alfajor, Mesa #0, Efectivo...", key="hist_search", icon=":material/search:").strip().lower()
 
-        # --- Tabla Detallada ---
-        st.subheader("📋 Detalle")
-        full_data = []
-        for s in sales:
-            for item in s.items:
-                full_data.append({
-                    "Venta #": s.id,
-                    "Fecha": s.sale_date.strftime('%d/%m %H:%M'),
-                    "Producto": item.snapshot_product_name,
-                    "Cant.": item.quantity,
-                    "Precio U.": item.snapshot_unit_price,
-                    "Subtotal": item.snapshot_unit_price * item.quantity,
-                    "Pago": s.payment_method
-                })
-        
-        df_full = pd.DataFrame(full_data)
-        st.dataframe(df_full, use_container_width=True, hide_index=True)
+    with col_f2:
+        # Mini cards for summary totals
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            with st.container(border=True):
+                st.markdown(f"**Total**")
+                st.markdown(f"### ${summary['total_revenue']:.0f}")
+        with c2:
+            with st.container(border=True):
+                st.markdown(f"**Efectivo**")
+                st.markdown(f"### :green[${summary['cash_total']:.0f}]")
+        with c3:
+            with st.container(border=True):
+                st.markdown(f"**Digital**")
+                st.markdown(f"### :blue[${summary['digital_total']:.0f}]")
 
-        # Excel Export (Large button)
-        output = io.BytesIO()
-        with pd.ExcelWriter(output, engine='openpyxl') as writer:
-            df_full.to_excel(writer, index=False, sheet_name='Ventas')
+    if not sales:
+        st.info("No hay ventas registradas aún.")
+        return
+
+    # Convertir a DataFrame para facilitar manipulación y visualización
+    data = []
+    for s in sales:
+        # Link orders names
+        prod_list = [f"{o.snapshot_product_name or o.product.name} (x{o.quantity:g})" for o in s.items]
         
+        data.append({
+            "ID": s.id,
+            "Fecha": s.sale_date.strftime("%Y-%m-%d %H:%M") if s.sale_date else "N/A",
+            "Método": s.payment_method,
+            "Productos": ", ".join(prod_list),
+            "Desc. Extra": f"{s.extra_discount}%",
+            "Total": s.total_amount
+        })
+    
+    df = pd.DataFrame(data)
+
+    # Filtrado Simple
+    if search_query:
+        mask = df.apply(lambda row: row.astype(str).str.contains(search_query, case=False).any(), axis=1)
+        df = df[mask]
+
+    # --- Acciones de Reporte ---
+    c_act1, c_act2 = st.columns([1, 1])
+    
+    with c_act1:
+        # Botón de Descarga (Nativo de Streamlit)
+        csv = df.to_csv(index=False).encode('utf-8')
         st.download_button(
-            label="📥 DESCARGAR EXCEL",
-            data=output.getvalue(),
-            file_name=f"ventas_{datetime.now().strftime('%Y%m%d')}.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            label="DESCARGAR EXCEL (CSV)",
+            data=csv,
+            file_name="historial_ventas.csv",
+            mime="text/csv",
             use_container_width=True,
-            type="primary"
+            icon=":material/download:"
         )
 
-        st.markdown("<br>", unsafe_allow_html=True)
+    # --- Tabla de Resultados ---
+    st.divider()
+    st.dataframe(df, use_container_width=True, hide_index=True)
 
-        # --- Gestión Individual de Ventas (Anulación) ---
-        with st.expander("🛠️ Anular Ventas", expanded=False):
-            sale_to_reopen = st.selectbox("Seleccionar Venta #", [s.id for s in sales])
-            if st.button("ANULAR VENTA SELECCIONADA", type="secondary", use_container_width=True):
-                if sales_service.reopen_sale(sale_to_reopen):
-                    st.success("¡Venta anulada!")
+    # --- Sección de Gestión (Anular) ---
+    st.divider()
+    with st.expander("Anular Ventas", expanded=False, icon=":material/delete_sweep:"):
+        st.warning("La anulación de una venta es permanente y no devuelve el stock automáticamente en esta versión.")
+        sale_id_to_del = st.number_input("ID de Venta a anular", min_value=1, step=1)
+        if st.button("CONFIRMAR ANULACIÓN", type="secondary", use_container_width=True, icon=":material/warning:"):
+            try:
+                if sales_service.reopen_sale(sale_id_to_del):
+                    st.success(f"Venta #{sale_id_to_del} anulada y órdenes reabiertas.")
                     st.rerun()
-    else:
-        st.info("No hay ventas registradas aún.")
+                else:
+                    st.error(f"Venta #{sale_id_to_del} no encontrada.")
+            except Exception as e:
+                st.error(f"Error al anular: {e}")

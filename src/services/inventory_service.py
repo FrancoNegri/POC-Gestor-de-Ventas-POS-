@@ -37,6 +37,34 @@ class InventoryService:
         """
         return self.session.query(Ingredient).filter_by(name=name, is_active=True).first()
 
+    def get_ingredient_by_id(self, ingredient_id):
+        """
+        Retrieves an ingredient by its ID.
+        """
+        return self.session.get(Ingredient, ingredient_id)
+
+    def update_ingredient(self, ingredient_id, name=None, unit=None, cost=None, category=None, location=None):
+        """
+        Updates an ingredient's properties.
+        """
+        ingredient = self.session.get(Ingredient, ingredient_id)
+        if not ingredient:
+            raise ValidationError("Ingredient not found")
+        
+        if name is not None:
+            ingredient.name = name
+        if unit is not None:
+            ingredient.unit = unit
+        if cost is not None:
+            ingredient.cost = float(cost)
+        if category is not None:
+            ingredient.category = category
+        if location is not None:
+            ingredient.location = location
+            
+        self.session.commit()
+        return ingredient
+
     def delete_ingredient(self, ingredient_id):
         """
         Performs a soft-delete of an ingredient.
