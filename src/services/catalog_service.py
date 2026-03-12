@@ -181,11 +181,25 @@ class CatalogService:
     def delete_product(self, product_id):
         """
         Performs a soft-delete of a product.
+        Not allowed if used as a sub-product in any active recipe.
         """
         product = self.session.get(Product, product_id)
-        if product:
-            product.is_active = False
-            self.session.commit()
+        if not product:
+            return None
+
+        # Check if this product is used in any other recipe
+        from .exceptions import EntityInUseError
+        dependents = self.session.query(Product).join(Recipe, Product.id == Recipe.product_id).filter(
+            Recipe.sub_product_id == product_id,
+            Product.is_active == True
+        ).all()
+
+        if dependents:
+            names = ", ".join([p.name for p in dependents])
+            raise EntityInUseError(f"No se puede eliminar '{product.name}' porque se usa en: {names}")
+
+        product.is_active = False
+        self.session.commit()
         return product
 
     def add_recipe_item(self, product_id, quantity, ingredient_id=None, sub_product_id=None):

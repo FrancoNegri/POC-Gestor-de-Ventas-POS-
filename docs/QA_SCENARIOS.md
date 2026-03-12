@@ -19,9 +19,10 @@ This document outlines various ways a user might interact with the system, speci
 | :--- | :--- | :--- | :--- |
 | **CAT-01** | Nested Recipes | Product A uses Product B, which uses Product A. | System detects a **Circular Dependency** and rejects the addition with an error: "Cycle detected". |
 | **CAT-02** | Deleting active resources | Tries to delete an Ingredient used in 3 active Recipes. | System blocks deletion and shows: "Ingredient is currently used in a recipe". |
-| **CAT-03** | Yield Boundary | Sets "Rendimiento" to `0`. | System prevents saving or defaults to `1.0` to avoid division-by-zero errors in unit cost calculation. |
-| **CAT-04** | Draft Abandonment | Starts creating a product, adds 5 ingredients, then navigates to another module. | The `st.session_state.draft_recipe` is maintained until the session ends or the product is saved. |
-| **CAT-05** | Naming Collisions | Tries to create a new product with the same name as an existing one. | Database unique constraint triggers an error; system shows: "Product with this name already exists". |
+| **CAT-03** | Deleting Intermediate Recipe | Tries to delete "Masa Madre" while used in "Pan Casero". | System blocks deletion and shows: "No se puede eliminar 'Masa Madre' porque se usa en: Pan Casero". |
+| **CAT-04** | Yield Boundary | Sets "Rendimiento" to `0`. | System prevents saving or defaults to `1.0` to avoid division-by-zero errors in unit cost calculation. |
+| **CAT-05** | Draft Abandonment | Starts creating a product, adds 5 ingredients, then navigates to another module. | The `st.session_state.draft_recipe` is maintained until the session ends or the product is saved. |
+| **CAT-06** | Naming Collisions | Tries to create a new product with the same name as an existing one. | Database unique constraint triggers an error; system shows: "Product with this name already exists". |
 
 ## 3. Inventory (Almacén)
 
