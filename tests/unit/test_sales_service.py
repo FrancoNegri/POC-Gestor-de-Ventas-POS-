@@ -94,3 +94,27 @@ def test_dynamic_cash_discount(db_session):
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
     # 200 * (1 - 0.2) = 160
     assert order.snapshot_unit_price == 160.0
+
+def test_extra_manual_discount(db_session):
+    """
+    Verifica que el descuento manual extra se sume al descuento por efectivo.
+    """
+    sales_service = SalesService(db_session)
+    ing = Ingredient(name="Insumo", unit="u", cost=100)
+    prod = Product(name="Prod", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) # Precio 200
+    db_session.add_all([ing, prod])
+    db_session.commit()
+    db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
+    
+    # 10% Cash + 5% Extra = 15% Total
+    sales_service.add_to_order(1, prod.id, 1)
+    # Default cash discount is 0.1 (10%)
+    sale_id = sales_service.close_sale(1, "Efectivo", extra_discount_pct=5)
+    
+    sale = db_session.get(Sale, sale_id)
+    assert sale.extra_discount == 5
+    # 200 * (1 - 0.15) = 170
+    assert sale.total_amount == 170.0
+    
+    order = db_session.query(Order).filter_by(sale_id=sale_id).first()
+    assert order.snapshot_unit_price == 170.0

@@ -1,12 +1,14 @@
 import streamlit as st
 from src.services.config_service import ConfigService
 
+from src.ui.icons import Icons
+
 def render_settings_module(session):
     """
     Renders the configuration panel for global system settings.
     Adheres to touch-first UI/UX mandates.
     """
-    st.title("⚙️ Configuración del Sistema")
+    st.markdown(f'<h3 style="display: flex; align-items: center;"> Configuración</h3>', unsafe_allow_html=True)
     st.markdown("---")
     
     config_service = ConfigService(session)

@@ -80,9 +80,10 @@ class SalesService:
             return True
         return False
 
-    def close_sale(self, table_number, payment_method):
+    def close_sale(self, table_number, payment_method, extra_discount_pct=0):
         """
         Closes all orders for a table, takes snapshots of data, and creates a Sale.
+        Includes an optional manual extra discount percentage.
         """
         open_orders = self.session.query(Order).filter_by(
             table_number=table_number, 
@@ -93,10 +94,13 @@ class SalesService:
             raise NoOpenOrdersError("No open orders found for this table")
 
         # 1. Calculate global discount (e.g., if cash)
-        discount = 0.0
+        cash_discount = 0.0
         if payment_method == "Efectivo":
             config = self.session.query(Config).filter_by(key="cash_discount").first()
-            discount = config.value if config else settings.CASH_DISCOUNT
+            cash_discount = config.value if config else settings.CASH_DISCOUNT
+        
+        # Total percentual discount (additive)
+        total_discount_factor = cash_discount + (extra_discount_pct / 100.0)
 
         # 2. Process items and freeze values
         total_sale_amount = 0.0
@@ -109,7 +113,7 @@ class SalesService:
             
             # Price with discount applied
             base_price = self.catalog.get_suggested_price(prod.id)
-            o.snapshot_unit_price = base_price * (1 - discount)
+            o.snapshot_unit_price = base_price * (1 - total_discount_factor)
             
             o.is_closed = 1
             total_sale_amount += (o.snapshot_unit_price * o.quantity)
@@ -118,6 +122,7 @@ class SalesService:
         new_sale = Sale(
             total_amount=total_sale_amount,
             payment_method=payment_method,
+            extra_discount=int(extra_discount_pct),
             sale_date=datetime.now(UTC)
         )
         self.session.add(new_sale)

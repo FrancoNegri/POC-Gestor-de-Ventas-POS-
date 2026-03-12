@@ -1,4 +1,5 @@
 import streamlit as st
+from src.ui.icons import Icons
 from src.models import init_db, Session
 from src.ui.dashboard import render_dashboard_module
 from src.ui.products import render_products_module
@@ -11,44 +12,146 @@ init_db()
 
 st.set_page_config(
     page_title="Sales Manager - Panadería",
-    page_icon="🥖",
+    page_icon=Icons.to_data_uri(Icons.BAKERY),
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# Global CSS for "Cookie" styled cards and touch-first responsiveness
+st.markdown("""
+<style>
+    /* Styled container for cards */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FDF5E6; /* OldLace / Cookie background */
+        border-radius: 12px !important;
+        border: 1px solid #E6D5B8 !important;
+        margin-bottom: 8px !important;
+        transition: transform 0.1s ease-in-out;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"]:active {
+        transform: scale(0.99);
+    }
+    /* Larger touch targets for buttons inside cards */
+    .stButton > button {
+        height: 48px !important;
+    }
+    
+    /* Pastel colors for Sidebar Navigation Icons */
+    /* Target all descendants of each radio option for maximum compatibility */
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(1) * {
+        color: #5D9CEC !important; /* Pastel Blue (POS) */
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(2) * {
+        color: #48CFAD !important; /* Pastel Teal (Productos) */
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(3) * {
+        color: #FFCE54 !important; /* Pastel Yellow (Recetas) */
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(4) * {
+        color: #AC92EC !important; /* Pastel Violet (Inventario) */
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(5) * {
+        color: #d2691e !important; /* Pastel Red (Reportes) */
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(6) * {
+        color: #AAB2BD !important; /* Pastel Grey (Configuración) */
+        font-weight: 500 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 def main():
     """
     Orquestador principal de la aplicación.
     Gestiona la navegación y la inyección de la sesión de base de datos.
     """
-    st.sidebar.title("🥖 Sales Manager")
+    st.sidebar.markdown(f'## {Icons.render(Icons.BAKERY, 32)} Sales Manager', unsafe_allow_html=True)
     st.sidebar.markdown("---")
     
     menu = {
-        "Punto de Venta": "🖥️",
-        "Productos y Recetas": "🍕",
-        "Inventario de Materia Prima": "🧂",
-        "Historial y Reportes": "📊",
-        "Configuración": "⚙️"
+        "POS": ":material/point_of_sale: Ventas",
+        "Productos": ":material/bakery_dining: Productos",
+        "Recetas": ":material/receipt_long: Recetas",
+        "Inventario": ":material/inventory_2: Inventario",
+        "Reportes": ":material/assessment: Reportes",
+        "Configuración": ":material/settings: Configuración"
     }
     
+    # Mapping for URL persistence
+    menu_to_page = {
+        "POS": "pos",
+        "Productos": "products",
+        "Recetas": "recipes",
+        "Inventario": "inventory",
+        "Reportes": "history",
+        "Configuración": "settings"
+    }
+    page_to_menu = {v: k for k, v in menu_to_page.items()}
+    
+    menu_items = list(menu.keys())
+    
+    # 1. Determine current module from URL or default
+    current_page = st.query_params.get("page", "pos")
+    
+    # 2. Priority override: if p_id or i_id exists, force that module
+    if "p_id" in st.query_params:
+        # We need to decide if p_id belongs to products or recipes. 
+        # For simplicity, if we don't know, we could default to products,
+        # but the CatalogService could tell us. 
+        # However, to keep it simple and responsive, we'll use the existing current_page 
+        # if it's already products or recipes.
+        if current_page not in ["products", "recipes"]:
+            current_page = "products"
+    elif "i_id" in st.query_params:
+        current_page = "inventory"
+        
+    # 3. Calculate index for the sidebar radio
+    default_index = 0
+    try:
+        target_menu_name = page_to_menu.get(current_page, "POS")
+        default_index = menu_items.index(target_menu_name)
+    except ValueError:
+        default_index = 0
+
+    def update_url():
+        # This triggers when the sidebar is clicked
+        new_choice = st.session_state.nav_choice
+        st.query_params["page"] = menu_to_page[new_choice]
+        # When changing main module, clear any detail IDs
+        if "p_id" in st.query_params: del st.query_params["p_id"]
+        if "i_id" in st.query_params: del st.query_params["i_id"]
+
     choice = st.sidebar.radio(
         "Navegación", 
-        list(menu.keys()),
-        format_func=lambda x: f"{menu[x]} {x}"
+        menu_items,
+        index=default_index,
+        format_func=lambda x: menu[x],
+        key="nav_choice",
+        on_change=update_url
     )
+
+    # Ensure the URL reflects the initial or forced state if it's missing
+    if "page" not in st.query_params:
+        st.query_params["page"] = menu_to_page[choice]
 
     # Inyección de Sesión de SQLAlchemy
     # Usamos context manager para asegurar el cierre de la sesión
     with Session() as session:
         try:
-            if choice == "Punto de Venta":
+            if choice == "POS":
                 render_dashboard_module(session)
-            elif choice == "Productos y Recetas":
-                render_products_module(session)
-            elif choice == "Inventario de Materia Prima":
+            elif choice == "Productos":
+                render_products_module(session, only_intermediate=False)
+            elif choice == "Recetas":
+                render_products_module(session, only_intermediate=True)
+            elif choice == "Inventario":
                 render_inventory_module(session)
-            elif choice == "Historial y Reportes":
+            elif choice == "Reportes":
                 render_history_module(session)
             elif choice == "Configuración":
                 render_settings_module(session)

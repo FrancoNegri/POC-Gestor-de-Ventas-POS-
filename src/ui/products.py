@@ -3,58 +3,115 @@ import pandas as pd
 from src.services.catalog_service import CatalogService
 from src.services.inventory_service import InventoryService
 from src.models import Product, Ingredient, Recipe
+from src.ui.icons import Icons
 
-@st.dialog("📋 Detalle de Receta", width="large")
-def show_recipe_dialog(product_id, service, inventory_service):
-    """Pop-up modal to show and edit recipe details."""
+def render_product_detail_view(product_id, session):
+    """Full-page view to show and edit recipe details."""
+    service = CatalogService(session)
+    inventory_service = InventoryService(session)
+    
     p_selected = service.get_product_by_id(product_id)
     if not p_selected:
         st.error("Producto no encontrado.")
+        if st.button("Volver al Catálogo", icon=":material/arrow_back:"):
+            st.query_params.clear()
+            st.rerun()
         return
 
-    c_d1, c_d2 = st.columns([3, 1])
-    c_d1.markdown(f"#### {p_selected.name}")
+    # Header with Navigation
+    c_nav1, c_nav2 = st.columns([4, 1])
+    if c_nav1.button("Volver al Catálogo", icon=":material/arrow_back:"):
+        del st.query_params["p_id"]
+        st.rerun()
     
-    if c_d2.button("🗑️ Eliminar Producto", key="btn_del_dialog", type="secondary"):
+    if c_nav2.button("Eliminar", type="secondary", icon=":material/delete:", use_container_width=True):
         service.delete_product(p_selected.id)
-        st.session_state.show_dialog_for = None
+        del st.query_params["p_id"]
         st.rerun()
 
+    icon_type = ":material/receipt_long:" if p_selected.is_intermediate else ":material/bakery_dining:"
+    st.markdown(f"### {icon_type} {p_selected.name}", unsafe_allow_html=True)
+    st.markdown("---")
+
     breakdown = service.get_recipe_breakdown(p_selected.id)
-    if breakdown:
-        df_breakdown = pd.DataFrame(breakdown)
-        df_breakdown = df_breakdown.rename(columns={
-            "type": "Tipo", "name": "Item", "quantity": "Cant.", 
-            "unit": "Unid.", "unit_cost": "Costo U.", "subtotal": "Subtotal"
-        })
-        st.dataframe(
-            df_breakdown,
-            column_config={
-                "id": None,
-                "Costo U.": st.column_config.NumberColumn(format="$%.2f"),
-                "Subtotal": st.column_config.NumberColumn(format="$%.2f")
-            },
-            use_container_width=True,
-            hide_index=True
-        )
-        
-        total_recipe = sum(b["subtotal"] for b in breakdown)
-        
-        # Use a local cache for the dialog summary to avoid redundant recursion
+    
+    col_left, col_right = st.columns([2, 1])
+
+    with col_left:
+        st.subheader("Composición de la Receta")
+        if breakdown:
+            # Responsive Card List for Recipe Composition
+            for b in breakdown:
+                with st.container(border=True):
+                    c1, c2 = st.columns([3, 1])
+                    with c1:
+                        st.write(f"**{b['name']}**")
+                        st.caption(f"{b['type']}")
+                        st.caption(f"Cantidad: {b['quantity']:g} {b['unit']}")
+                        st.caption(f"Costo Unitario: ${b['unit_cost']:.2f}")
+                    with c2:
+                        st.write("") # Vertical alignment spacing
+                        st.write(f"Costo: **${b['subtotal']:.2f}**")
+            
+            st.divider()
+            
+            with st.expander("Editar Componentes", expanded=False, icon=":material/edit:"):
+                st.markdown("**Eliminar Item**")
+                item_to_remove_name = st.selectbox(
+                    "Seleccionar item para quitar", 
+                    [b["name"] for b in breakdown],
+                    key="edit_del_sel"
+                )
+                if st.button("Quitar de la Receta", icon=":material/remove_circle:"):
+                    rid = next(b["id"] for b in breakdown if b["name"] == item_to_remove_name)
+                    service.remove_recipe_item(rid)
+                    st.rerun()
+                
+                st.divider()
+                
+                st.markdown("**Agregar Nuevo Item**")
+                e_c1, e_c2, e_c3 = st.columns([1, 2, 1])
+                e_type = e_c1.radio("Tipo", ["Ingrediente", "Sub-Producto"], key="edit_add_type")
+                
+                if e_type == "Ingrediente":
+                    e_items = inventory_service.get_all_active_ingredients()
+                    e_options = {i.name: (i.id, i.unit) for i in e_items}
+                else:
+                    e_items = service.get_all_active_products()
+                    e_options = {i.name: (i.id, i.yield_unit) for i in e_items if i.id != p_selected.id}
+
+                if e_options:
+                    e_target = e_c2.selectbox("Recurso", list(e_options.keys()), key="edit_add_target")
+                    e_unit = e_options[e_target][1]
+                    e_qty = e_c3.number_input(f"Cant. ({e_unit})", value=1.0, min_value=0.0, step=0.1, key="edit_add_qty")
+                    
+                    if st.button("Agregar a esta Receta", icon=":material/add_circle:"):
+                        try:
+                            target_id, _ = e_options[e_target]
+                            if e_type == "Ingrediente":
+                                service.add_recipe_item(p_selected.id, e_qty, ingredient_id=target_id)
+                            else:
+                                service.add_recipe_item(p_selected.id, e_qty, sub_product_id=target_id)
+                            st.rerun()
+                        except Exception as e:
+                            st.error(f"Error: {e}")
+        else:
+            st.warning("Este producto no tiene ingredientes asignados.")
+
+    with col_right:
+        st.subheader("Análisis de Costos")
         dialog_cache = {}
         final_cost = service.get_product_cost(p_selected.id, _cache=dialog_cache)
         cost_with_extras = final_cost * (1 + p_selected.labor_cost + p_selected.waste_rate)
         suggested_price = service.get_suggested_price(p_selected.id, _cache=dialog_cache)
 
         with st.container(border=True):
-            st.markdown("##### 📊 Resumen de Costeo")
-            
             c_row1_a, c_row1_b = st.columns([2, 1])
-            c_row1_a.write(f"Costo Materia Prima ({p_selected.yield_unit}):")
+            c_row1_a.write(f"Costo MP ({p_selected.yield_unit}):")
             c_row1_b.write(f"**${final_cost:.2f}**")
             
             c_row2_a, c_row2_b = st.columns([2, 1])
-            c_row2_a.write(f"Labor (Servicios/Mano Obra {p_selected.labor_cost*100:g}%):")
+            c_row2_a.write(f"Labor ({p_selected.labor_cost*100:g}%):")
             c_row2_b.write(f"**+ ${final_cost * p_selected.labor_cost:.2f}**")
 
             c_row_m_a, c_row_m_b = st.columns([2, 1])
@@ -64,25 +121,22 @@ def show_recipe_dialog(product_id, service, inventory_service):
             st.divider()
             
             c_row3_a, c_row3_b = st.columns([2, 1])
-            c_row3_a.markdown("**Subtotal (Costo + Extras):**")
+            c_row3_a.markdown("**Costo + Extras:**")
             c_row3_b.markdown(f"**${cost_with_extras:.2f}**")
             
             c_row4_a, c_row4_b = st.columns([2, 1])
-            c_row4_a.write(f"Ganancia (Multiplicador {p_selected.profit_margin:g}x):")
-            # The 'Ganancia' portion is Total - (Costo + Extras)
+            c_row4_a.write(f"Ganancia ({p_selected.profit_margin:g}x):")
             raw_price = cost_with_extras * p_selected.profit_margin
             c_row4_b.write(f"**+ ${raw_price - cost_with_extras:.2f}**")
             
-            # Big highlighted price using native styling
             st.write("")
-            st.error(f"### Precio Sugerido: ${suggested_price:.2f}")
+            st.error(f"#### Sugerido: ${suggested_price:.2f}")
 
-        with st.expander("⚙️ Editar Parámetros de Venta"):
-            ec1, ec2, ec3 = st.columns(3)
-            new_margin = ec1.number_input("Mult. Ganancia", value=p_selected.profit_margin, step=0.1, help="Ej: 3.45")
-            new_labor = ec2.number_input("Mano de Obra", value=p_selected.labor_cost, step=0.05)
-            new_waste = ec3.number_input("Merma", value=p_selected.waste_rate, step=0.05)
-            if st.button("ACTUALIZAR PARÁMETROS", use_container_width=True):
+        with st.expander("Editar Parámetros", expanded=True, icon=":material/settings:"):
+            new_margin = st.number_input("Mult. Ganancia", value=p_selected.profit_margin, step=0.1)
+            new_labor = st.number_input("Mano de Obra", value=p_selected.labor_cost, step=0.05)
+            new_waste = st.number_input("Merma", value=p_selected.waste_rate, step=0.05)
+            if st.button("GUARDAR PARÁMETROS", use_container_width=True, type="primary", icon=":material/save:"):
                 p_selected.profit_margin = new_margin
                 p_selected.labor_cost = new_labor
                 p_selected.waste_rate = new_waste
@@ -90,55 +144,20 @@ def show_recipe_dialog(product_id, service, inventory_service):
                 st.success("Parámetros actualizados")
                 st.rerun()
 
-        with st.expander("🛠️ Editar Componentes"):
-            st.markdown("👉 **Eliminar Item**")
-            item_to_remove_name = st.selectbox(
-                "Seleccionar item para quitar", 
-                [b["name"] for b in breakdown],
-                key="edit_del_sel"
-            )
-            if st.button("Quitar de la Receta"):
-                rid = next(b["id"] for b in breakdown if b["name"] == item_to_remove_name)
-                service.remove_recipe_item(rid)
-                st.rerun()
-            
-            st.divider()
-            
-            st.markdown("👉 **Agregar Nuevo Item**")
-            e_c1, e_c2, e_c3 = st.columns([1, 2, 1])
-            e_type = e_c1.radio("Tipo", ["Ingrediente", "Sub-Producto"], key="edit_add_type")
-            
-            if e_type == "Ingrediente":
-                e_items = inventory_service.get_all_active_ingredients()
-                e_options = {i.name: (i.id, i.unit) for i in e_items}
-            else:
-                e_items = service.get_all_active_products()
-                e_options = {i.name: (i.id, i.yield_unit) for i in e_items if i.id != p_selected.id}
+def render_products_module(session, only_intermediate=None):
+    # Check if a specific product is requested via URL
+    if "p_id" in st.query_params:
+        render_product_detail_view(int(st.query_params["p_id"]), session)
+        return
 
-            if e_options:
-                e_target = e_c2.selectbox("Recurso", list(e_options.keys()), key="edit_add_target")
-                e_unit = e_options[e_target][1]
-                e_qty = e_c3.number_input(f"Cant. ({e_unit})", value=1.0, min_value=0.0, step=0.1, key="edit_add_qty")
-                
-                if st.button("➕ Agregar a esta Receta"):
-                    try:
-                        target_id, _ = e_options[e_target]
-                        if e_type == "Ingrediente":
-                            service.add_recipe_item(p_selected.id, e_qty, ingredient_id=target_id)
-                        else:
-                            service.add_recipe_item(p_selected.id, e_qty, sub_product_id=target_id)
-                        st.rerun()
-                    except Exception as e:
-                        st.error(f"Error: {e}")
+    # Header and logic based on filter
+    if only_intermediate:
+        st.markdown(f"### Gestión de Recetas", unsafe_allow_html=True)
+        st.caption("Administra preparaciones intermedias y bases.")
     else:
-        st.warning("Este producto no tiene ingredientes asignados.")
-    
-    if st.button("Cerrar", use_container_width=True):
-        st.session_state.show_dialog_for = None
-        st.rerun()
+        st.markdown(f"### Catálogo de Productos", unsafe_allow_html=True)
+        st.caption("Gestiona productos finales destinados a la venta.")
 
-def render_products_module(session):
-    st.header("🍕 Catálogo de Productos y Recetas")
     service = CatalogService(session)
     inventory_service = InventoryService(session)
 
@@ -146,7 +165,13 @@ def render_products_module(session):
         st.session_state.show_dialog_for = None
 
     # --- ÁREA DE CREACIÓN ---
-    with st.expander("🛠️ Crear Nuevo Producto o Sub-receta"):
+    expander_label = "Crear Nuevo Item"
+    if only_intermediate:
+        expander_label = "Crear Nueva Receta / Intermedio"
+    else:
+        expander_label = "Crear Nuevo Producto Final"
+
+    with st.expander(expander_label, icon=":material/add_circle:"):
         if "draft_recipe" not in st.session_state:
             st.session_state.draft_recipe = []
         
@@ -157,10 +182,13 @@ def render_products_module(session):
         p_margin = c4.number_input("Mult. Ganancia", value=1.0, min_value=0.0, step=0.1, key="np_margin", help="Ej: 3.45")
         p_labor = c5.number_input("Mano de Obra", value=0.85, min_value=0.0, step=0.05, key="np_labor")
         p_waste = c6.number_input("Merma", value=0.1, min_value=0.0, step=0.05, key="np_waste")
-        is_sub = st.checkbox("Es sub-receta (no se vende solo)", key="np_is_sub")
+        
+        # Default value for checkbox based on filter
+        default_is_sub = True if only_intermediate is True else False
+        is_sub = st.checkbox("Es sub-receta (no se vende solo)", value=default_is_sub, key="np_is_sub")
 
         st.divider()
-        st.markdown("#### 🧂 Composición de la Receta")
+        st.markdown("#### Composición de la Receta")
         r_c1, r_c2, r_c3, r_c4 = st.columns([1, 2, 1, 1])
         res_type = r_c1.radio("Tipo", ["Ingrediente", "Sub-Producto"], horizontal=True, key="np_res_type")
         
@@ -175,7 +203,7 @@ def render_products_module(session):
         selected_unit = options[target_name][1] if options and target_name != "Sin opciones" else ""
         qty = r_c3.number_input(f"Cantidad ({selected_unit})", value=1.0, min_value=0.0, step=0.1, key="np_qty_input")
         
-        if r_c4.button("➕ Agregar a Lista", use_container_width=True):
+        if r_c4.button("Agregar a Lista", use_container_width=True, icon=":material/add:"):
             if options and target_name != "Sin opciones":
                 target_id, unit = options[target_name]
                 st.session_state.draft_recipe.append({
@@ -184,22 +212,22 @@ def render_products_module(session):
                 st.rerun()
 
         if st.session_state.draft_recipe:
-            st.markdown("##### 📝 Lista de Items en Borrador")
+            st.markdown("##### Lista de Items en Borrador")
             for idx, item in enumerate(st.session_state.draft_recipe):
                 dc1, dc2, dc3, dc4, dc5 = st.columns([1, 2, 1, 1, 0.5])
                 dc1.write(item["type"])
                 dc2.write(item["name"])
                 dc3.write(f"{item['qty']}")
                 dc4.write(item["unit"])
-                if dc5.button("❌", key=f"del_draft_{idx}"):
+                if dc5.button("❌", key=f"del_draft_{idx}", help="Quitar ítem"):
                     st.session_state.draft_recipe.pop(idx)
                     st.rerun()
             
-            if st.button("🗑️ Limpiar Todo"):
+            if st.button("Limpiar Todo", icon=":material/delete_sweep:"):
                 st.session_state.draft_recipe = []
                 st.rerun()
 
-        if st.button("💾 GUARDAR PRODUCTO COMPLETO", type="primary", use_container_width=True):
+        if st.button("GUARDAR ITEM COMPLETO", type="primary", use_container_width=True, icon=":material/save:"):
             if p_name and st.session_state.draft_recipe:
                 try:
                     service.create_product_with_recipe(
@@ -209,7 +237,7 @@ def render_products_module(session):
                     )
 
                     st.session_state.draft_recipe = []
-                    st.success(f"Producto '{p_name}' creado.")
+                    st.success(f"Item '{p_name}' creado.")
                     st.rerun()
                 except Exception as e: 
                     st.error(f"Error: {e}")
@@ -217,8 +245,8 @@ def render_products_module(session):
     st.divider()
 
     # --- ÁREA DE GESTIÓN Y BÚSQUEDA ---
-    st.subheader("📋 Explorador de Catálogo")
-    search_query = st.text_input("🔍 Buscar por nombre...", placeholder="Escribe para filtrar y haz clic en 🔍 para ver el detalle...")
+    search_query = st.text_input("Buscar por nombre...", placeholder="Ej: Alfajor, Masa Base...", key="prod_search").strip().lower()
+    st.subheader("Explorador de Catálogo")
 
     all_prods = service.get_all_active_products()
     filtered_prods = all_prods
@@ -231,15 +259,6 @@ def render_products_module(session):
     def render_product_grid(title, prods_list):
         st.markdown(f"#### {title}")
         if prods_list:
-            # Header
-            h1, h2, h3, h4, h5 = st.columns([0.5, 3, 1.5, 1, 1.5])
-            h1.write("**Acción**")
-            h2.write("**Nombre**")
-            h3.write("**Costo Unit.**")
-            h4.write("**Unidad**")
-            if "Venta" in title:
-                h5.write("**Precio Sug.**")
-            
             # Shared cache for the whole grid to avoid redundant DB/Recursive calls
             shared_cache = {}
             
@@ -247,26 +266,40 @@ def render_products_module(session):
             with st.container(height=350):
                 for p in prods_list:
                     cost = service.get_product_cost(p.id, _cache=shared_cache)
-                    row_c1, row_c2, row_c3, row_c4, row_c5 = st.columns([0.5, 3, 1.5, 1, 1.5])
                     
-                    if row_c1.button("🔍", key=f"inspect_{p.id}"):
-                        st.session_state.show_dialog_for = p.id
-                        st.rerun()
+                    with st.container(border=True):
+                        # Responsive List Item: Info + Action
+                        col_info, col_btn = st.columns([4, 1])
+                        with col_info:
+                            st.write(f"### {p.name}")
+                            st.write("---")
+                            
+                            # Group 1: Producción
+                            st.markdown(f"**{Icons.render(Icons.INVENTORY, 18)} Producción**", unsafe_allow_html=True)
+                            st.caption(f"Rendimiento: {p.yield_amount:g} {p.yield_unit}")
+                            
+                            # Group 2: Costos
+                            total_recipe_cost = cost * p.yield_amount
+                            st.markdown(f"**{Icons.render(Icons.COSTS, 18)} Costos**", unsafe_allow_html=True)
+                            st.caption(f"Costo receta: ${total_recipe_cost:.2f}")
+                            st.caption(f"Costo unitario: ${cost:.2f}")
+
+                            # Group 3: Venta (Only for final products)
+                            if not p.is_intermediate:
+                                price = service.get_suggested_price(p.id, _cache=shared_cache)
+                                margin_pct = ((price - cost) / price * 100) if price > 0 else 0
+                                
+                                st.markdown(f"**{Icons.render(Icons.SELL, 18)} Venta**", unsafe_allow_html=True)
+                                st.caption(f"Precio venta: ${price:.2f}")
+                                st.caption(f"Margen: {margin_pct:.0f}%")
                         
-                    row_c2.write(p.name)
-                    row_c3.write(f"${cost:.2f}")
-                    row_c4.write(p.yield_unit)
-                    
-                    if "Venta" in title:
-                        price = service.get_suggested_price(p.id, _cache=shared_cache)
-                        row_c5.write(f"${price:.2f}")
+                        if col_btn.button("Ver", key=f"inspect_{p.id}", use_container_width=True, icon=":material/visibility:"):
+                            st.query_params["p_id"] = p.id
+                            st.rerun()
         else:
-            st.info(f"No hay {title.lower()} que coincidan.")
+            st.info(f"No hay items que coincidan.")
 
-    render_product_grid("📦 Productos Finales (Venta)", final_prods)
-    st.divider()
-    render_product_grid("🧪 Sub-recetas (Intermedios)", sub_prods)
-
-    # --- DISPARAR DIALOG ---
-    if st.session_state.show_dialog_for:
-        show_recipe_dialog(st.session_state.show_dialog_for, service, inventory_service)
+    if only_intermediate:
+        render_product_grid("Sub-recetas (Intermedios)", sub_prods)
+    else:
+        render_product_grid("Productos Finales (Venta)", final_prods)
