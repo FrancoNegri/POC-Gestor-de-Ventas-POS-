@@ -1870,8 +1870,7 @@ manteca pilon 	0,33	9190	3032,7
 masa sucre			414,2590909	
 				
 ingredientes	cantidad	costo	costo final	divisor
-		0	0	7
-harina 0000 x 25kgr	0	784	372,4	
+harina 0000 x 25kgr	0	784	372,4	7
 azucar blanca x 10kgr	0	830	394,25	
 manteca pilon 	0,35	9190	3216,5	
 		0	0	
@@ -4242,3 +4241,21 @@ queso cremoso "punta de agua"	0,35	6275	2196,25
 		0	0	
 		0	0	
 sorrentinos de jamon y queso			3069,945	
+
+ingredientes	cantidad	costo	costo final	divisor
+Harina integral  x 25kgr	0,5	784	211,68	1
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Masa Madre			3069,945	
+

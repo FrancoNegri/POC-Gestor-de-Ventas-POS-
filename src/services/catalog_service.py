@@ -145,8 +145,9 @@ class CatalogService:
         if yield_amount <= 0:
             raise ValidationError("Yield amount must be greater than 0")
             
-        if self.session.query(Product).filter_by(name=name).first():
-            raise ValidationError(f"Product with name '{name}' already exists")
+        if self.session.query(Product).filter_by(name=name).first() or \
+           self.session.query(Ingredient).filter_by(name=name).first():
+            raise ValidationError(f"A resource with name '{name}' already exists.")
 
         # Validate cycles for all sub-products before creating anything
         # (Though for a NEW product, a cycle is only possible if it refers to itself, 
@@ -177,6 +178,15 @@ class CatalogService:
         
         self.session.commit()
         return new_p
+
+    def get_product_dependents(self, product_id):
+        """
+        Returns a list of active products that use this product as a sub-recipe.
+        """
+        return self.session.query(Product).join(Recipe, Product.id == Recipe.product_id).filter(
+            Recipe.sub_product_id == product_id,
+            Product.is_active == True
+        ).all()
 
     def delete_product(self, product_id):
         """
