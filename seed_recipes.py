@@ -122,8 +122,9 @@ def update_profit_margins(session):
     with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
         lines = f.readlines()
 
-    # Create a mapping of CSV data {name: (margin, labor, waste)}
+    # Create a mapping of CSV data {name_lower: (margin, labor, waste, display_order)}
     margin_map = {}
+    order_counter = 1
     for line in lines[1:]: # Skip header
         parts = line.split("\t")
         if len(parts) < 6: continue
@@ -138,7 +139,8 @@ def update_profit_margins(session):
                 margin = clean_value(margin_str)
                 labor = clean_value(labor_str) if labor_str else 0.85
                 waste = clean_value(waste_str) if waste_str else 0.1
-                margin_map[name] = (margin, labor, waste)
+                margin_map[name.lower()] = (margin, labor, waste, order_counter)
+                order_counter += 1
             except:
                 continue
 
@@ -147,16 +149,98 @@ def update_profit_margins(session):
     matched_count = 0
     
     for p in all_products:
-        if p.name in margin_map:
-            p.profit_margin, p.labor_cost, p.waste_rate = margin_map[p.name]
+        p_name_lower = p.name.lower()
+        if p_name_lower in margin_map:
+            p.profit_margin, p.labor_cost, p.waste_rate, p.display_order = margin_map[p_name_lower]
             matched_count += 1
         else:
             # Throw warning if product not found in CSV (and it's a salable product)
             if not p.is_intermediate:
-                print(f"⚠️  WARNING: Producto '{p.name}' no encontrado en ganancia.csv. Parámetros sin actualizar.")
+                # print(f"⚠️  WARNING: Producto '{p.name}' no encontrado en ganancia.csv. Parámetros sin actualizar.")
+                pass
 
     session.commit()
-    print(f"📈 Parámetros de ganancia y mano de obra actualizados: {matched_count} productos procesados.")
+    print(f"📈 Parámetros de ganancia, mano de obra y orden de visualización actualizados: {matched_count} productos procesados.")
 
-if __name__ == "__main__":
-    seed_recipes()
+def process_recipe_file(session, catalog_service):
+    csv_path = os.path.join("seeds", "precio_recetas.csv")
+    if not os.path.exists(csv_path):
+        print(f"Error: No se encuentra {csv_path}")
+        return
+
+    with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
+        lines = f.readlines()
+
+    current_recipe_items = []
+    current_divisor = 1.0
+    
+    for line in lines:
+        parts = line.split("\t")
+        if not parts: continue
+        
+        name = parts[0].strip()
+        if name.lower() == "ingredientes":
+            current_recipe_items = []
+            current_divisor = 1.0
+            continue
+            
+        qty_str = parts[1].strip() if len(parts) > 1 else ""
+        cost_str = parts[2].strip() if len(parts) > 2 else ""
+        total_cost_str = parts[3].strip() if len(parts) > 3 else ""
+        divisor_str = parts[4].strip() if len(parts) > 4 else ""
+        
+        # Determine if it's a recipe item or a final product
+        if name != "" and (qty_str != "" or (cost_str != "" and cost_str != "0")):
+            qty = clean_value(qty_str)
+            if qty == 0 and cost_str != "": 
+                qty = 1.0
+            
+            divisor_val = clean_value(divisor_str)
+            if divisor_val > 0: 
+                current_divisor = divisor_val
+            
+            prod = session.query(Product).filter(func.lower(Product.name) == func.lower(name)).first()
+            ing = session.query(Ingredient).filter(func.lower(Ingredient.name) == func.lower(name)).first()
+            
+            if prod and prod.recipe_items:
+                current_recipe_items.append({"type": "prod", "id": prod.id, "qty": qty})
+            elif ing:
+                current_recipe_items.append({"type": "ing", "id": ing.id, "qty": qty})
+            elif prod:
+                current_recipe_items.append({"type": "prod", "id": prod.id, "qty": qty})
+                
+        elif name != "" and qty_str == "" and (cost_str == "" or cost_str == "0") and total_cost_str != "" and total_cost_str != "0":
+            product_name = name
+            p = session.query(Product).filter(func.lower(Product.name) == func.lower(product_name)).first()
+            
+            yield_unit = "unid."
+            lname = product_name.lower()
+            if any(x in lname for x in ["masa", "pure", "crema", "ganache", "arenado", "pionono", "bizcochuelo"]):
+                yield_unit = "kg"
+
+            if not p:
+                p = Product(name=product_name, is_intermediate=False, yield_amount=current_divisor, yield_unit=yield_unit, profit_margin=1.0, labor_cost=0.85)
+                session.add(p)
+                session.flush()
+            else:
+                p.yield_amount = current_divisor
+                p.yield_unit = yield_unit
+
+            session.query(Recipe).filter_by(product_id=p.id).delete()
+            for item in current_recipe_items:
+                if item["type"] == "ing":
+                    catalog_service.add_recipe_item(p.id, item["qty"], ingredient_id=item["id"])
+                else:
+                    catalog_service.add_recipe_item(p.id, item["qty"], sub_product_id=item["id"])
+            
+            current_recipe_items = []
+            current_divisor = 1.0
+
+    session.commit()
+
+def seed_recipes():
+    session = Session()
+    catalog_service = CatalogService(session)
+    process_recipe_file(session, catalog_service)
+    print("¡Recetas populadas con éxito desde precio_recetas.csv!")
+    update_profit_margins(session)
