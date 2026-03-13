@@ -125,15 +125,17 @@ class CatalogService:
         """
         Returns all active products that are NOT intermediate sub-recipes.
         Used for the POS dashboard.
+        Sorted by display_order, then by name.
         """
-        return self.session.query(Product).filter_by(is_active=True, is_intermediate=False).all()
+        return self.session.query(Product).filter_by(is_active=True, is_intermediate=False).order_by(Product.display_order, Product.name).all()
 
     def get_all_active_products(self):
         """
         Returns all active products, including sub-recipes.
         Used for the catalog management UI.
+        Sorted by display_order, then by name.
         """
-        return self.session.query(Product).filter_by(is_active=True).all()
+        return self.session.query(Product).filter_by(is_active=True).order_by(Product.display_order, Product.name).all()
 
     def create_product_with_recipe(self, name, yield_amount, yield_unit, profit_margin, is_intermediate, recipe_items, labor_cost=0.85, waste_rate=0.1):
         """

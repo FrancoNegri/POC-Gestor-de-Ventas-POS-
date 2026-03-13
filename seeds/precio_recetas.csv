@@ -296,7 +296,6 @@ oporto 	0,015	2053,333333	30,8
 huevos	5	200	1000	
 azucar blanca x 10kgr	0,23	830	190,9	
 azucar negra	0,08	1098	87,84	
-Nueces peladas x 1kg		15600	0	
 dulce de leche mayol x 10kg	0,4	2464	985,6	
 		0	0	
 		0	0	
@@ -382,10 +381,6 @@ masa sucre	2,2	414,2590909	911,37	6
 arenado	2,5	569,0214286	1422,553571	
 		0	0	
 manzana verde	1	2000	2000	
-leche		1150	0	
-huevos		200	0	
-azucar blanca x 10kgr		830	0	
-maicena		500	0	
 		0	0	
 		0	0	
 		0	0	
@@ -678,7 +673,7 @@ cacao en polvo amargo mezcla promedio	0,06	9900	594
 vainillin 	0,01	432	4,32	
 oporto 	0,01	2053,333333	20,53333333	
 dulce de leche mayol x 10kg	2	2464	4928	
-sabayo de cafe 	0,75	3048,373333	2286,28	
+sabayon de cafe 	0,75	3048,373333	2286,28	
 		0	0	
 chocolate blanco Alpino x 1kg	0,8	10000	8000	
 		0	0	
@@ -889,13 +884,13 @@ mini limon			390,42
 				
 c	cantidad	costo	costo final	divisor
 manteca pilon 	0,17	9190	1562,3	5
-harina 0000 x 25kgr	0,23	784	176,4	
+harina 0000 x 25kgr	0,225	784	176,4	
 azucar blanca x 10kgr	0,32	830	265,6	
 Nueces peladas x 1kg	0,05	15600	780	
 queso crema "lezama" x 3kg	0,08	5091,333333	407,3066667	
 		0	0	
 huevos	4,00	200	800	
-polvo hornear	0,01	4000	28	
+polvo hornear	0,007	4000	28	
 arenado	1,50	569,0214286	853,5321429	
 manzana verde	0,50	2000	1000	
 		0	0	
@@ -1212,8 +1207,7 @@ agua red	0,65	0,05	0,0325
 focaccia porcion			1121,590625	
 				
 ingredientes	cantidad	costo	costo final	divisor
-		0	0	4
-harina 0000 x 25kgr	1	784	784	
+harina 0000 x 25kgr	1	784	784		4
 harina 0000 x 25kgr	1	784	784	
 Aceite de girasol x 5lt	0,200	1750	350	
 huevos	4,000	200	800	
@@ -1234,8 +1228,7 @@ azucar blanca x 10kgr	0,200	830	166
 trenza grande			767,81	
 				
 ingredientes	cantidad	costo	costo final	divisor
-		0	0	8
-harina 0000 x 25kgr	1	784	784	
+harina 0000 x 25kgr	1	784	784	8 
 harina 0000 x 25kgr	1	784	784	
 Aceite de girasol x 5lt	0,200	1750	350	
 huevos	4,000	200	800	
@@ -1325,7 +1318,6 @@ ingredientes	cantidad	costo	costo final	divisor
 Harina integral  x 25kgr	0,1	1422,8	142,28	9
 Harina 5 * x 25kg	1,6	624	998,4	
 sal marina x 5kg	0,04	1320	52,8	
-Masa Madre		711,4	0	
 levadura seca x 500gr	0,001	7180	7,18	
 Aceite de oliva "yancanelo" x 5lt	0,1	14100	1410	
 				
@@ -1870,8 +1862,8 @@ manteca pilon 	0,33	9190	3032,7
 masa sucre			414,2590909	
 				
 ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0	784	372,4	7
-azucar blanca x 10kgr	0	830	394,25	
+harina 0000 x 25kgr	0,475	784	372,4	7
+azucar blanca x 10kgr	0,475	830	394,25	
 manteca pilon 	0,35	9190	3216,5	
 		0	0	
 		0	0	
@@ -1915,7 +1907,7 @@ baño chocolate			3526,25
 ingredientes	cantidad	costo	costo final	divisor
 Chocolate negro semiamargo Alpino x 1kgr	0,24	10000	2400	1
 crema santa maria	0,200	5940	1188	
-dulce de leche mayol x 10kg	0	2464	591,36	
+dulce de leche mayol x 10kg	0,24	2464	591,36	
 		0	0	
 		0	0	
 		0	0	
@@ -1937,7 +1929,7 @@ crema bariloche			4179,36
 ingredientes	cantidad	costo	costo final	divisor
 azucar blanca x 10kgr	0,12	830	99,6	4
 gelatina sin sabor	0,003	58500	175,5	
-crema santa maria	1	5940	3564	
+crema santa maria	0,6	5940	3564	
 		0	0	
 		0	0	
 		0	0	
@@ -2487,8 +2479,7 @@ polvo hornear	0,02	4000	80
 	6	0	0	
 canela	0,005	8400	42	
 azucar impalpable	0,3	1970	591	
-Nueces peladas x 1kg	0,15	15600	2340	
-pasas de uva 		3900	0	
+Nueces peladas x 1kg	0,15	15600	2340		
 		0	0	
 		0	0	
 		0	0	
@@ -2530,10 +2521,10 @@ zanahoria	0,5	1000	500
 polvo hornear	0,02	4000	80	
 		0	0	
 canela	0,005	8400	42	
-almendras		19500	0	
+almendras	0		19500	0	
 Nueces peladas x 1kg	0,15	15600	2340	
-castañas de caju		16000	0	
-molde budin chico		150	0	
+castañas de caju	0		16000	0	
+molde budin chico	0		150	0	
 azucar impalpable	0,4	1970	788	
 		0	0	
 		0	0	
@@ -2573,7 +2564,7 @@ huevos	8	200	1600
 azucar blanca x 10kgr	0,25	830	207,5	
 azucar impalpable	0,1	1970	197	
 queso crema "lezama" x 3kg	0,8	5091,333333	4073,066667	
-gelatina sin sabor	0,02	58500	877,5	
+gelatina sin sabor	0,015	58500	877,5	
 crema santa maria	0,2	5940	1188	
 oporto 	0,02	2053,333333	41,06666667	
 		0	0	
@@ -3944,7 +3935,6 @@ huevos	4	200	800
 Nueces peladas x 1kg	0,15	15600	2340	
 dulce de leche mayol x 10kg	0,25	2464	616	
 crema santa maria	0,4	5940	2376	
-frutos rojos		22000	0	
 		0	0	
 		0	0	
 		0	0	
@@ -3979,8 +3969,7 @@ azucar blanca x 10kgr	0,213	830	176,79
 torta david 			7144,59	
 				
 ingredientes	cantidad	costo	costo final	divisor
-		0	0	24
-harina 0000 x 25kgr	1	784	784	
+harina 0000 x 25kgr	1	784	784	24
 manteca pilon 	0,7	9190	6433	
 sal marina x 5kg	0,024	1320	31,68	
 azucar blanca x 10kgr	0,12	830	99,6	

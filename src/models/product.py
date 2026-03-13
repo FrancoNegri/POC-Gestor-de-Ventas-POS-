@@ -21,6 +21,7 @@ class Product(Base):
     # Flags operativos
     is_active = Column(Boolean, default=True) # Soft Delete / Archivo
     is_intermediate = Column(Boolean, default=False) # ¿Es una sub-receta o producto final de venta?
+    display_order = Column(Integer, default=9999) # Orden de visualización en el catálogo
     
     # Relaciones
     # Un producto tiene una receta (compuesta por ingredientes base o sub-productos)
