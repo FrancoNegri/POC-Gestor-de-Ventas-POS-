@@ -40,6 +40,8 @@ class Icons:
 
     TOOLS = f"""<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{GRAY_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>"""
 
+    DEPENDENTS = f"""<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{ACCENT_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"></path><path d="M2 2h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"></path><path d="M2 14h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"></path><path d="M9 6h6a2 2 0 0 1 2 2v6"></path><path d="M9 18h3"></path></svg>"""
+
     @staticmethod
     def render(svg_string: str, size: int = 24) -> str:
         """Renders the SVG string as an HTML element for Streamlit."""

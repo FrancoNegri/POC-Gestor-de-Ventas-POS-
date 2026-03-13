@@ -287,7 +287,13 @@ def render_products_module(session, only_intermediate=None):
                             st.caption(f"Costo receta: ${total_recipe_cost:.2f}")
                             st.caption(f"Costo unitario: ${cost:.2f}")
 
-                            # Group 3: Venta (Only for final products)
+                            # Group 3: Dependents (Used in...)
+                            dependents = service.get_product_dependents(p.id)
+                            if dependents:
+                                st.markdown(f"**{Icons.render(Icons.DEPENDENTS, 18)} Se usa en...**", unsafe_allow_html=True)
+                                st.caption(", ".join(d.name for d in dependents))
+
+                            # Group 4: Venta (Only for final products)
                             if not p.is_intermediate:
                                 price = service.get_suggested_price(p.id, _cache=shared_cache)
                                 margin_pct = ((price - cost) / price * 100) if price > 0 else 0

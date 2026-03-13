@@ -13,7 +13,7 @@ def test_inv_edge_name_conflict(db_session):
     ing_b = service.create_ingredient("Flour B", "kg", 100.0, 1.0)
     
     # Try to rename B to A
-    with pytest.raises(IntegrityError):
+    with pytest.raises(ValidationError):
         service.update_ingredient(ing_b.id, name="Flour A")
         db_session.commit()
 
@@ -42,10 +42,8 @@ def test_inv_edge_soft_delete_name_reuse(db_session):
     service.delete_ingredient(ing.id)
     
     # Try to create new with same name
-    # This WILL fail if the DB constraint is just UNIQUE(name) 
-    # and soft-deleted items are still in the table.
-    # Documentation check: If it fails, we know the limitation.
-    with pytest.raises(IntegrityError):
+    # This WILL fail with ValidationError because it exists in DB (even if soft-deleted)
+    with pytest.raises(ValidationError):
         service.create_ingredient("Old Insumo", "kg", 50.0, 1.0)
 
 def test_prc_edge_zero_values(db_session):

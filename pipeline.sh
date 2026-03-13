@@ -27,9 +27,8 @@ echo "⏳ Esperando a que el servicio esté activo..."
 sleep 3
 
 # 3. Población de datos (Seeding)
-echo "🌱 Populando base de datos (Ingredientes y Recetas)..."
-docker-compose exec -T sales-manager env PYTHONPATH=. python seed_db.py
-docker-compose exec -T sales-manager env PYTHONPATH=. python seed_recipes.py
+echo "🌱 Populando base de datos completa..."
+docker-compose exec -T sales-manager env PYTHONPATH=. python seed_all.py
 
 # 4. Validación (Sintaxis y Tests)
 echo "🔍 Validando sintaxis de Python..."

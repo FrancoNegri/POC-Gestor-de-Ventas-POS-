@@ -186,8 +186,10 @@ oporto 	1540	0,75	2053,333333	19/9/23
 cafe	12000	0,5	24000	8/8/24
 agua red	0,05	1	0,05	
 galletita lincoln	780	1	780	
+chipa	precio	unidad	costo x unidad	fecha
+chipa yarará 	11000	1	11000	13/10/24
 				
-				
+
 Otros/sub-recetas	precio	unidad	costo x unidad	fecha
 Masa Madre			711,4	
 Masa tartas			122,482398	
@@ -209,7 +211,6 @@ baño de chocolate			3526,25
 crema bariloche			4179,36	
 crema caramelo 			959,775	
 pebete			166,602	
-chipa yarará 	11000	1	11000	
 ganache de dulce de leche		1	4179,36	
 crema de manteca			3460,416667	
 crema mascarpone			2184,583333	

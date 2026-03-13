@@ -12,6 +12,12 @@ class InventoryService:
         if total_qty <= 0:
             raise ValidationError("Purchased quantity must be greater than 0")
         
+        # Check for name collision in both tables
+        from src.models import Product
+        if self.session.query(Ingredient).filter_by(name=name).first() or \
+           self.session.query(Product).filter_by(name=name).first():
+            raise ValidationError(f"A resource with name '{name}' already exists.")
+
         unit_cost = total_price / total_qty
         
         new_i = Ingredient(
@@ -51,7 +57,12 @@ class InventoryService:
         if not ingredient:
             raise ValidationError("Ingredient not found")
         
-        if name is not None:
+        if name is not None and name != ingredient.name:
+            # Check for name collision in both tables
+            from src.models import Product
+            if self.session.query(Ingredient).filter_by(name=name).first() or \
+               self.session.query(Product).filter_by(name=name).first():
+                raise ValidationError(f"A resource with name '{name}' already exists.")
             ingredient.name = name
         if unit is not None:
             ingredient.unit = unit
