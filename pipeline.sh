@@ -34,6 +34,10 @@ docker-compose exec -T sales-manager env PYTHONPATH=. python seed_all.py
 echo "📊 Validando orden de productos..."
 docker-compose exec -T sales-manager env PYTHONPATH=. python scripts/validate_sorting.py
 
+# 3.6 Validación de Precios
+echo "💰 Validando precios de productos..."
+docker-compose exec -T sales-manager env PYTHONPATH=. python scripts/validate_prices.py
+
 # 4. Validación (Sintaxis y Tests)
 echo "🔍 Validando sintaxis de Python..."
 docker-compose exec -T sales-manager python -c "import sys; compile(open('app.py').read(), 'app.py', 'exec')"

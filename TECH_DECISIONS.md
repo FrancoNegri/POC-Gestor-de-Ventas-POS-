@@ -54,6 +54,10 @@ Este documento detalla las decisiones técnicas tomadas para el desarrollo del P
 - **Fórmula:** `(Costo MP * (1 + Labor + Merma)) * Margen`.
 - **Decisión:** La labor y la merma se tratan como porcentajes adicionales sobre la materia prima antes de aplicar el multiplicador de ganancia.
 
+### 4.3 Visibilidad y Edición de Rendimiento
+- **Decisión:** En la vista de detalle de productos y recetas, se muestra explícitamente el Rendimiento y el Costo Total de la Receta. Además, se permite editar el rendimiento y su unidad directamente desde el panel de parámetros.
+- **Razón:** Clarifica cómo el costo de los ingredientes se traduce al costo unitario del producto, especialmente en preparaciones por lotes (ej: una receta que rinde 50 medialunas).
+
 ## 5. Integridad y Seguridad
 
 - **Snapshots:** La tabla `Order` congela `product_name`, `unit_price` y `unit_cost` al cerrar la venta para asegurar reportes históricos inmutables.
