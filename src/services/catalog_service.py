@@ -1,6 +1,5 @@
 from src.models import Product, Recipe, Ingredient
 from .exceptions import CircularDependencyError
-from sqlalchemy import func
 import math
 
 class CatalogService:
@@ -25,7 +24,11 @@ class CatalogService:
 
         # If it has NO recipe items but EXISTS as an Ingredient, use the ingredient cost
         if not product.recipe_items:
-            ing = self.session.query(Ingredient).filter(func.lower(Ingredient.name) == func.lower(product.name)).first()
+            name_lower = product.name.lower()
+            ing = next(
+                (i for i in self.session.query(Ingredient).all() if i.name.lower() == name_lower),
+                None,
+            )
             if ing:
                 return ing.cost
 
@@ -185,10 +188,14 @@ class CatalogService:
         """
         Returns a list of active products that use this product as a sub-recipe.
         """
-        return self.session.query(Product).join(Recipe, Product.id == Recipe.product_id).filter(
-            Recipe.sub_product_id == product_id,
-            Product.is_active == True
-        ).all()
+        dependent_ids = {
+            r.product_id
+            for r in self.session.query(Recipe).filter_by(sub_product_id=product_id).all()
+        }
+        return [
+            p for p in self.session.query(Product).filter_by(is_active=True).all()
+            if p.id in dependent_ids
+        ]
 
     def delete_product(self, product_id):
         """
@@ -201,16 +208,21 @@ class CatalogService:
 
         # Check if this product is used in any other recipe
         from .exceptions import EntityInUseError
-        dependents = self.session.query(Product).join(Recipe, Product.id == Recipe.product_id).filter(
-            Recipe.sub_product_id == product_id,
-            Product.is_active == True
-        ).all()
+        dependent_ids = {
+            r.product_id
+            for r in self.session.query(Recipe).filter_by(sub_product_id=product_id).all()
+        }
+        dependents = [
+            p for p in self.session.query(Product).filter_by(is_active=True).all()
+            if p.id in dependent_ids
+        ]
 
         if dependents:
             names = ", ".join([p.name for p in dependents])
             raise EntityInUseError(f"No se puede eliminar '{product.name}' porque se usa en: {names}")
 
         product.is_active = False
+        self.session.flag_updated(product)
         self.session.commit()
         return product
 

@@ -1,14 +1,14 @@
 import streamlit as st
 from src.ui.icons import Icons
-from src.models import init_db, Session
+from src.data import init_backend, get_session_context
 from src.ui.dashboard import render_dashboard_module
 from src.ui.products import render_products_module
 from src.ui.inventory import render_inventory_module
 from src.ui.history import render_history_module
 from src.ui.settings import render_settings_module
 
-# Inicializar Base de Datos (crea tablas si no existen)
-init_db()
+# Inicializar backend de almacenamiento
+init_backend()
 
 st.set_page_config(
     page_title="Sales Manager - Panadería",
@@ -195,7 +195,7 @@ def main():
 
     # Inyección de Sesión de SQLAlchemy
     # Usamos context manager para asegurar el cierre de la sesión
-    with Session() as session:
+    with get_session_context() as session:
         try:
             if choice == "POS":
                 render_dashboard_module(session)

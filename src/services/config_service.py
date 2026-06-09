@@ -30,10 +30,11 @@ class ConfigService:
         config = self.session.query(Config).filter_by(key=key).first()
         if config:
             config.value = float(value)
+            self.session.flag_updated(config)
         else:
             config = Config(key=key, value=float(value))
             self.session.add(config)
-        
+
         self.session.commit()
         return config
 

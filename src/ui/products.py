@@ -166,6 +166,7 @@ def render_product_detail_view(product_id, session):
                 p_selected.profit_margin = new_margin
                 p_selected.labor_cost = new_labor
                 p_selected.waste_rate = new_waste
+                session.flag_updated(p_selected)
                 session.commit()
                 st.success("Parámetros actualizados")
                 st.rerun()

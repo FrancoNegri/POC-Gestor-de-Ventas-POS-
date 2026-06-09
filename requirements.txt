@@ -4,3 +4,5 @@ pandas
 openpyxl
 pytest
 python-dotenv
+gspread
+google-auth

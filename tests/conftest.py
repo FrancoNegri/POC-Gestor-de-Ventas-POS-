@@ -1,5 +1,5 @@
 import pytest
-from src.models.base import Base
+from src.models.base import Base, AppSession
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from tests.performance_utils import seed_mock_data
@@ -12,7 +12,7 @@ def db_session():
     """
     engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
-    Session = sessionmaker(bind=engine)
+    Session = sessionmaker(bind=engine, class_=AppSession)
     session = Session()
     
     yield session

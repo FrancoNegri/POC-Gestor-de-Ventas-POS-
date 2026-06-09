@@ -72,7 +72,8 @@ class InventoryService:
             ingredient.category = category
         if location is not None:
             ingredient.location = location
-            
+
+        self.session.flag_updated(ingredient)
         self.session.commit()
         return ingredient
 
@@ -89,5 +90,6 @@ class InventoryService:
         ingredient = self.session.get(Ingredient, ingredient_id)
         if ingredient:
             ingredient.is_active = False
+            self.session.flag_updated(ingredient)
             self.session.commit()
         return ingredient

@@ -2,7 +2,6 @@ from src.models import Order, Sale, Product, Config
 from .catalog_service import CatalogService
 from .exceptions import NoOpenOrdersError
 from src.config import settings
-from sqlalchemy.orm import joinedload
 from datetime import datetime, UTC
 
 class SalesService:
@@ -117,6 +116,7 @@ class SalesService:
             
             o.is_closed = 1
             total_sale_amount += (o.snapshot_unit_price * o.quantity)
+            self.session.flag_updated(o)
 
         # 3. Create sale header
         new_sale = Sale(
@@ -148,10 +148,10 @@ class SalesService:
         for o in orders:
             o.is_closed = 0
             o.sale_id = None
-            # Optionally clear snapshots
             o.snapshot_unit_price = None
             o.snapshot_unit_cost = None
-        
+            self.session.flag_updated(o)
+
         self.session.delete(sale)
         self.session.commit()
         return True
