@@ -10,8 +10,9 @@ SCOPES = [
 
 @st.cache_resource
 def get_gspread_client():
-    creds = Credentials.from_service_account_info(
-        dict(st.secrets["gcp_service_account"]),
-        scopes=SCOPES,
-    )
+    creds_dict = dict(st.secrets["gcp_service_account"])
+    # Streamlit Cloud may leave \n as a literal two-character sequence;
+    # google-auth requires actual newline characters in the private key.
+    creds_dict["private_key"] = creds_dict["private_key"].replace("\\n", "\n")
+    creds = Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
     return gspread.authorize(creds)
