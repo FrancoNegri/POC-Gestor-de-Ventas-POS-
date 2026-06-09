@@ -109,6 +109,18 @@ def render_product_detail_view(product_id, session):
         suggested_price = service.get_suggested_price(p_selected.id, _cache=dialog_cache)
 
         with st.container(border=True):
+            # Show Total Recipe Cost first if yield != 1
+            total_recipe_cost = final_cost * p_selected.yield_amount
+            if p_selected.yield_amount != 1:
+                c_yield_a, c_yield_b = st.columns([2, 1])
+                c_yield_a.write(f"Rendimiento:")
+                c_yield_b.write(f"**{p_selected.yield_amount:g} {p_selected.yield_unit}**")
+                
+                c_total_a, c_total_b = st.columns([2, 1])
+                c_total_a.write(f"Costo Total Receta:")
+                c_total_b.write(f"**${total_recipe_cost:.2f}**")
+                st.divider()
+
             c_row1_a, c_row1_b = st.columns([2, 1])
             c_row1_a.write(f"Costo MP ({p_selected.yield_unit}):")
             c_row1_b.write(f"**${final_cost:.2f}**")
@@ -136,10 +148,21 @@ def render_product_detail_view(product_id, session):
             st.error(f"#### Sugerido: ${suggested_price:.2f}")
 
         with st.expander("Editar Parámetros", expanded=True, icon=":material/settings:"):
+            # Rendimiento y Unidad
+            c_e1, c_e2 = st.columns([1, 1])
+            new_yield = c_e1.number_input("Rendimiento", value=float(p_selected.yield_amount), min_value=0.01, step=0.1)
+            
+            units_list = ["unid.", "kg", "gr", "lt", "ml", "bandeja"]
+            unit_index = units_list.index(p_selected.yield_unit) if p_selected.yield_unit in units_list else 0
+            new_unit = c_e2.selectbox("Unidad", units_list, index=unit_index)
+
             new_margin = st.number_input("Mult. Ganancia", value=p_selected.profit_margin, step=0.1)
             new_labor = st.number_input("Mano de Obra", value=p_selected.labor_cost, step=0.05)
             new_waste = st.number_input("Merma", value=p_selected.waste_rate, step=0.05)
+            
             if st.button("GUARDAR PARÁMETROS", use_container_width=True, type="primary", icon=":material/save:"):
+                p_selected.yield_amount = new_yield
+                p_selected.yield_unit = new_unit
                 p_selected.profit_margin = new_margin
                 p_selected.labor_cost = new_labor
                 p_selected.waste_rate = new_waste

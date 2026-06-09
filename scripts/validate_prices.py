@@ -76,6 +76,13 @@ def validate_prices():
     print("=" * 100)
     print(f"RESUMEN: {matches} Correctos | {errors} Discrepancias | {not_found} No encontrados en DB")
     print("=" * 100)
+    
+    if errors > 0:
+        print(f"❌ ERROR: Se detectaron {errors} discrepancias en los precios.")
+        sys.exit(1)
+    else:
+        print("✅ Validación de precios completada con éxito.")
+        sys.exit(0)
 
 if __name__ == "__main__":
     validate_prices()
