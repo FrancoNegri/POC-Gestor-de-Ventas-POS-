@@ -29,7 +29,7 @@ def test_cat_yield_boundary_cat_03(db_session):
     
     with pytest.raises(ValidationError) as exc:
         catalog.create_product_with_recipe(
-            name="Zero Yield", yield_amount=0, yield_unit="unid.",
+            name="Zero Yield", yield_amount=0, yield_unit="pc.",
             profit_margin=1.0, is_intermediate=False, recipe_items=[]
         )
     assert "Yield amount must be greater than 0" in str(exc.value)
@@ -40,13 +40,13 @@ def test_cat_naming_collision_cat_05(db_session):
     """
     catalog = CatalogService(db_session)
     catalog.create_product_with_recipe(
-        name="Unique Name", yield_amount=1, yield_unit="unid.",
+        name="Unique Name", yield_amount=1, yield_unit="pc.",
         profit_margin=1.0, is_intermediate=False, recipe_items=[]
     )
     
     with pytest.raises(ValidationError) as exc:
         catalog.create_product_with_recipe(
-            name="Unique Name", yield_amount=1, yield_unit="unid.",
+            name="Unique Name", yield_amount=1, yield_unit="pc.",
             profit_margin=1.0, is_intermediate=False, recipe_items=[]
         )
     assert "already exists" in str(exc.value)
@@ -65,7 +65,7 @@ def test_his_sale_reopening_his_03(db_session):
     
     # 1. Create Sale
     sales.add_to_order(table_number=5, product_id=prod.id, quantity=2)
-    sale_id = sales.close_sale(table_number=5, payment_method="Tarjeta")
+    sale_id = sales.close_sale(table_number=5, payment_method="Card")
     
     # Verify sale exists
     assert db_session.get(Sale, sale_id) is not None

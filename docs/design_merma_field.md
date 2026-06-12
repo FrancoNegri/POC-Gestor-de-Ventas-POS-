@@ -31,7 +31,7 @@ Update `update_profit_margins(session)`:
 ### 3.4 UI Layer: `src/ui/products.py`
 - Update `show_recipe_dialog`:
   - Show "Merma" in the cost breakdown.
-  - Add "Merma" input in the "Editar Parámetros" section.
+  - Add "Merma" input in the "Edit Parameters" section.
 - Update `render_products_module`:
   - Add "Merma" input in the "Crear Nuevo Producto" section.
 

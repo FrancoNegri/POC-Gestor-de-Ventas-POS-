@@ -7,11 +7,22 @@ from src.ui.inventory import render_inventory_module
 from src.ui.history import render_history_module
 from src.ui.settings import render_settings_module
 
-# Inicializar Base de Datos (crea tablas si no existen)
+# Initialize database (creates tables if they don't exist)
 init_db()
 
+# Self-seed on first run: on ephemeral hosts (e.g. Streamlit Community Cloud)
+# the SQLite file is not checked in, so a fresh deployment starts empty.
+def _seed_if_empty():
+    from src.models import Product
+    with Session() as s:
+        if s.query(Product).count() == 0:
+            from seed_all import seed
+            seed()
+
+_seed_if_empty()
+
 st.set_page_config(
-    page_title="Sales Manager - Panadería",
+    page_title="Sales Manager - Bakery",
     page_icon=Icons.to_data_uri(Icons.BAKERY),
     layout="wide",
     initial_sidebar_state="expanded"
@@ -97,23 +108,23 @@ st.markdown("""
         font-weight: 500 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(2) * {
-        color: #48CFAD !important; /* Pastel Teal (Productos) */
+        color: #48CFAD !important; /* Pastel Teal (Products) */
         font-weight: 500 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(3) * {
-        color: #FFCE54 !important; /* Pastel Yellow (Recetas) */
+        color: #FFCE54 !important; /* Pastel Yellow (Recipes) */
         font-weight: 500 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(4) * {
-        color: #AC92EC !important; /* Pastel Violet (Inventario) */
+        color: #AC92EC !important; /* Pastel Violet (Inventory) */
         font-weight: 500 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(5) * {
-        color: #d2691e !important; /* Pastel Red (Reportes) */
+        color: #d2691e !important; /* Pastel Red (Reports) */
         font-weight: 500 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type(6) * {
-        color: #AAB2BD !important; /* Pastel Grey (Configuración) */
+        color: #AAB2BD !important; /* Pastel Grey (Settings) */
         font-weight: 500 !important;
     }
 </style>
@@ -121,29 +132,29 @@ st.markdown("""
 
 def main():
     """
-    Orquestador principal de la aplicación.
-    Gestiona la navegación y la inyección de la sesión de base de datos.
+    Main application orchestrator.
+    Handles navigation and database session injection.
     """
     st.sidebar.markdown(f'## {Icons.render(Icons.BAKERY, 32)} Sales Manager', unsafe_allow_html=True)
     st.sidebar.markdown("---")
     
     menu = {
-        "POS": ":material/point_of_sale: Ventas",
-        "Productos": ":material/bakery_dining: Productos",
-        "Recetas": ":material/receipt_long: Recetas",
-        "Inventario": ":material/inventory_2: Inventario",
-        "Reportes": ":material/assessment: Reportes",
-        "Configuración": ":material/settings: Configuración"
+        "POS": ":material/point_of_sale: Sales",
+        "Products": ":material/bakery_dining: Products",
+        "Recipes": ":material/receipt_long: Recipes",
+        "Inventory": ":material/inventory_2: Inventory",
+        "Reports": ":material/assessment: Reports",
+        "Settings": ":material/settings: Settings"
     }
-    
+
     # Mapping for URL persistence
     menu_to_page = {
         "POS": "pos",
-        "Productos": "products",
-        "Recetas": "recipes",
-        "Inventario": "inventory",
-        "Reportes": "history",
-        "Configuración": "settings"
+        "Products": "products",
+        "Recipes": "recipes",
+        "Inventory": "inventory",
+        "Reports": "history",
+        "Settings": "settings"
     }
     page_to_menu = {v: k for k, v in menu_to_page.items()}
     
@@ -181,7 +192,7 @@ def main():
         if "i_id" in st.query_params: del st.query_params["i_id"]
 
     choice = st.sidebar.radio(
-        "Navegación", 
+        "Navigation",
         menu_items,
         index=default_index,
         format_func=lambda x: menu[x],
@@ -193,28 +204,28 @@ def main():
     if "page" not in st.query_params:
         st.query_params["page"] = menu_to_page[choice]
 
-    # Inyección de Sesión de SQLAlchemy
-    # Usamos context manager para asegurar el cierre de la sesión
+    # SQLAlchemy session injection
+    # Context manager guarantees the session is closed
     with Session() as session:
         try:
             if choice == "POS":
                 render_dashboard_module(session)
-            elif choice == "Productos":
+            elif choice == "Products":
                 render_products_module(session, only_intermediate=False)
-            elif choice == "Recetas":
+            elif choice == "Recipes":
                 render_products_module(session, only_intermediate=True)
-            elif choice == "Inventario":
+            elif choice == "Inventory":
                 render_inventory_module(session)
-            elif choice == "Reportes":
+            elif choice == "Reports":
                 render_history_module(session)
-            elif choice == "Configuración":
+            elif choice == "Settings":
                 render_settings_module(session)
         except Exception as e:
-            st.error(f"Ocurrió un error inesperado: {e}")
+            st.error(f"An unexpected error occurred: {e}")
             session.rollback()
 
     st.sidebar.markdown("---")
-    st.sidebar.caption("POC - Arquitectura en Capas v1.0")
+    st.sidebar.caption("POC - Layered Architecture v1.0")
 
 if __name__ == "__main__":
     main()

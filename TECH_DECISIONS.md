@@ -1,66 +1,66 @@
-# Especificaciones Técnicas - POC Gestor de Ventas
+# Technical Specifications - Sales Manager POC
 
-Este documento detalla las decisiones técnicas tomadas para el desarrollo del POC, incluyendo la migración hacia una arquitectura más escalable y amigable con dispositivos móviles.
+This document details the technical decisions made for the development of the POC, including the migration to a more scalable, mobile-friendly architecture.
 
-## 1. Stack Tecnológico
+## 1. Tech Stack
 
-| Componente | Tecnología | Razón de elección |
+| Component | Technology | Reason |
 | :--- | :--- | :--- |
-| **Lenguaje** | Python 3.12 | Sintaxis sencilla, alta legibilidad y gran ecosistema de librerías. |
-| **Interfaz Web** | Streamlit | Permite crear UIs funcionales y estéticas usando solo Python. |
-| **Base de Datos** | SQLite | Motor ligero, sin servidor, ideal para almacenamiento local persistente. |
-| **ORM** | SQLAlchemy 2.0 | Gestión de modelos con tipado moderno y sintaxis `session.get()`. |
-| **Contenerización** | Docker | Facilita el despliegue y asegura la consistencia del entorno. |
+| **Language** | Python 3.12 | Simple syntax, high readability and a large library ecosystem. |
+| **Web UI** | Streamlit | Enables functional, good-looking UIs using only Python. |
+| **Database** | SQLite | Lightweight, serverless engine, ideal for persistent local storage. |
+| **ORM** | SQLAlchemy 2.0 | Model management with modern typing and `session.get()` syntax. |
+| **Containerization** | Docker | Eases deployment and guarantees environment consistency. |
 
-## 2. Arquitectura de Software (Capas)
+## 2. Software Architecture (Layers)
 
-1.  **Modelos (`src/models/`):** Esquemas de datos. Se agregó el modelo `Config` para persistencia de parámetros globales.
-2.  **Servicios (`src/services/`):** 
-    *   `CatalogService`: Cálculos recursivos, prevención de ciclos y lógica de redondeo.
-    *   `ConfigService`: Abstracción para leer/escribir configuraciones en DB con fallbacks a variables de entorno.
-    *   `SalesService`: Gestión de transacciones y snapshots.
-3.  **Interfaz (`src/ui/`):** Módulos desacoplados que consumen servicios.
+1.  **Models (`src/models/`):** data schemas. The `Config` model was added for global parameter persistence.
+2.  **Services (`src/services/`):**
+    *   `CatalogService`: recursive cost calculations, cycle prevention and rounding logic.
+    *   `ConfigService`: abstraction to read/write configuration in the DB with environment-variable fallbacks.
+    *   `SalesService`: transaction management and snapshots.
+3.  **UI (`src/ui/`):** decoupled modules that consume the services.
 
-## 3. Estándares de Diseño Técnico (UX/UI)
+## 3. Technical Design Standards (UX/UI)
 
-### 3.1 Navegación Basada en Páginas (Deep Linking)
-- **Decisión:** Se eliminaron los `st.dialog` (modales) para el detalle de recetas e ingredientes, reemplazándolos por vistas de página completa controladas por `st.query_params` (`p_id`, `i_id`).
-- **Razón:** Mejora drásticamente la usabilidad en celulares, permite usar el botón "Atrás" del navegador y evita problemas de overflow en diálogos complejos.
+### 3.1 Page-based Navigation (Deep Linking)
+- **Decision:** `st.dialog` modals for recipe and ingredient detail were removed, replaced by full-page views driven by `st.query_params` (`p_id`, `i_id`).
+- **Reason:** drastically improves usability on phones, enables the browser "Back" button and avoids overflow issues in complex dialogs.
 
-### 3.2 Estrategia de Redondeo (MROUND)
-- **Decisión:** Implementación de lógica `math.floor(x/100 + 0.5) * 100`.
-- **Razón:** Alineación con el comportamiento de `MROUND(x, 100)` de Excel para mantener consistencia con los procesos contables previos del cliente.
+### 3.2 Rounding Strategy (MROUND)
+- **Decision:** implemented as `math.floor(x/100 + 0.5) * 100`.
+- **Reason:** matches Excel's `MROUND(x, 100)` behavior to stay consistent with the client's previous accounting processes.
 
-### 3.3 Manejo de Entradas Numéricas (Touch-First)
-- **Estándar:** Uso de `st.number_input` en todos los campos financieros para disparar teclados numéricos en tablets.
+### 3.3 Numeric Input Handling (Touch-First)
+- **Standard:** `st.number_input` is used in all financial fields to trigger numeric keypads on tablets.
 
-### 3.4 Descuento Extra Global en POS
-- **Decisión:** Se permite aplicar un descuento percentual extra (valor entero) al momento de cerrar una venta.
-- **Lógica:** Este descuento se suma al descuento por efectivo (si corresponde) antes de calcular el total final y generar los snapshots de precio.
-- **Razón:** Proporciona flexibilidad al operador para aplicar promociones puntuales o cortesías sin alterar el catálogo de precios base.
+### 3.4 Global Extra Discount at the POS
+- **Decision:** an extra percentage discount (integer value) can be applied when closing a sale.
+- **Logic:** this discount is added to the cash discount (when applicable) before computing the final total and generating price snapshots.
+- **Reason:** gives the operator flexibility for one-off promotions or courtesies without touching the base price catalog.
 
-### 3.5 Diseño Responsivo Sin Tablas (Tablet/Mobile)
-- **Decisión:** Reemplazo de estructuras tipo tabla (encabezados y múltiples columnas) por un diseño de "List Items" o "Cards" simplificados.
-- **Razón:** Las tablas con más de 3 columnas no escalan bien en pantallas pequeñas (se amontonan o requieren scroll horizontal). El nuevo diseño prioriza el Nombre del ítem en negrita y utiliza subtítulos (`st.caption`) para metadatos como costos y unidades, dejando un único botón de acción al final de cada fila.
-- **Beneficio:** Mayor legibilidad, mayor facilidad de toque (touch target) y consistencia visual con el tablero de Punto de Venta (POS).
+### 3.5 Table-free Responsive Design (Tablet/Mobile)
+- **Decision:** table-like structures (headers and many columns) were replaced by simplified "List Item" / "Card" layouts.
+- **Reason:** tables with more than 3 columns don't scale on small screens (they cram together or need horizontal scroll). The new design highlights the item name in bold and uses subtitles (`st.caption`) for metadata such as costs and units, with a single action button per row.
+- **Benefit:** better readability, larger touch targets and visual consistency with the POS dashboard.
 
-## 4. Lógica de Costeo y Seeding
+## 4. Costing & Seeding Logic
 
-### 4.1 Modelo de Entidad Híbrida (Sub-recetas)
-- **Decisión:** Ciertos productos (ej: Masa Madre) se cargan simultáneamente como `Product` (con receta) e `Ingredient` (con costo fijo).
-- **Precedencia:** El servicio de catálogo prioriza el cálculo dinámico de la receta. Si no hay ítems en la receta, utiliza el costo fijo del ingrediente. Esto permite flexibilidad en la carga de datos masiva.
+### 4.1 Hybrid Entity Model (Sub-recipes)
+- **Decision:** certain products (e.g. Sourdough starter) are loaded simultaneously as a `Product` (with a recipe) and an `Ingredient` (with a fixed cost).
+- **Precedence:** the catalog service prioritizes the dynamic recipe calculation. If the recipe has no items, it falls back to the ingredient's fixed cost. This allows flexibility during bulk data loading.
 
-### 4.2 Fórmula de Precio Final
-- **Fórmula:** `(Costo MP * (1 + Labor + Merma)) * Margen`.
-- **Decisión:** La labor y la merma se tratan como porcentajes adicionales sobre la materia prima antes de aplicar el multiplicador de ganancia.
+### 4.2 Final Price Formula
+- **Formula:** `(RawMaterialCost * (1 + Labor + Waste)) * Margin`.
+- **Decision:** labor and waste are treated as additional percentages over the raw material cost before applying the profit multiplier.
 
-### 4.3 Visibilidad y Edición de Rendimiento
-- **Decisión:** En la vista de detalle de productos y recetas, se muestra explícitamente el Rendimiento y el Costo Total de la Receta. Además, se permite editar el rendimiento y su unidad directamente desde el panel de parámetros.
-- **Razón:** Clarifica cómo el costo de los ingredientes se traduce al costo unitario del producto, especialmente en preparaciones por lotes (ej: una receta que rinde 50 medialunas).
+### 4.3 Yield Visibility and Editing
+- **Decision:** the product/recipe detail view explicitly shows the Yield and the Total Recipe Cost, and allows editing the yield and its unit directly from the parameters panel.
+- **Reason:** clarifies how ingredient costs translate into the product's unit cost, especially for batch preparations (e.g. a recipe that yields 50 croissants).
 
-## 5. Integridad y Seguridad
+## 5. Integrity & Safety
 
-- **Snapshots:** La tabla `Order` congela `product_name`, `unit_price` y `unit_cost` al cerrar la venta para asegurar reportes históricos inmutables.
-- **UI: Bold Prices:** Para mejorar la visibilidad en el listado de productos del catálogo, los precios sugeridos de venta se mostrarán en negrita (**$0.00**).
-- **Validación de Ciclos:** DFS (Depth-First Search) en el catálogo para evitar que un producto se use a sí mismo como ingrediente.
-- **Configuración Dinámica:** El descuento por efectivo no es `hardcoded`, se consulta en cada transacción permitiendo cambios de política sin reinicio de servicio.
+- **Snapshots:** the `Order` table freezes `product_name`, `unit_price` and `unit_cost` when the sale closes, guaranteeing immutable historical reports.
+- **UI: Bold Prices:** suggested sale prices are shown in bold (**$0.00**) for visibility in the catalog product list.
+- **Cycle Validation:** DFS (Depth-First Search) over the catalog prevents a product from using itself as an ingredient.
+- **Dynamic Configuration:** the cash discount is not hardcoded; it is read on every transaction, allowing policy changes without a service restart.

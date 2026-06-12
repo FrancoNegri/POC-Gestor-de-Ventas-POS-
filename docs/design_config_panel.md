@@ -15,7 +15,7 @@ Create a new `ConfigService` to manage settings stored in the `Config` model.
 - `get_cash_discount()`: Specific helper for the discount.
 
 ### 3.2 UI Layer: Configuration Panel
-Add a new menu item in `app.py` called "Configuración".
+Add a new menu item in `app.py` called "Settings".
 - Create `src/ui/settings.py` to host the `render_settings_module(session)` function.
 - Include a numeric input (percentage) for the cash discount.
 - Design: Large touch-friendly inputs as per `GEMINI.md`.

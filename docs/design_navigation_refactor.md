@@ -17,7 +17,7 @@ Dialogs (modals) are notoriously difficult to use on small screens. Moving to a 
 - Refactor `render_products_module`:
   - If a `product_id` is present in `st.query_params`, render the **Full Page Detail** instead of the grid.
   - Remove `@st.dialog` wrapper.
-  - Add a "Volver al Catálogo" button that clears query params.
+  - Add a "Back to Catalog" button that clears query params.
 - Support Slugs (Optional/Future): For now, we will use `product_id` for technical accuracy, but we can look up by name if a slug is provided.
 
 ### 3.3 Navigation Experience

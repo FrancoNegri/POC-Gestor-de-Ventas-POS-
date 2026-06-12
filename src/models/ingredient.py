@@ -3,7 +3,7 @@ from .base import Base
 
 class Ingredient(Base):
     """
-    Representa un ingrediente básico con su costo unitario.
+    Represents a basic ingredient with its unit cost.
     Se utiliza para calcular los costos totales de las recetas.
     """
     __tablename__ = 'ingredients'
@@ -12,8 +12,8 @@ class Ingredient(Base):
     unit = Column(String, nullable=False) # gr, kg, ml, lt, unidades
     cost = Column(Float, nullable=False) # Costo por unidad de medida
     
-    # Nuevos campos de categorización y procedencia
-    category = Column(String, nullable=True) # Frutas, Verduras, Lácteos, etc.
+    # Categorization and sourcing fields
+    category = Column(String, nullable=True) # Fruits, Vegetables, Dairy, etc.
     location = Column(String, nullable=True) # Calle 11, Proveedor X, etc.
     
     # Soft delete

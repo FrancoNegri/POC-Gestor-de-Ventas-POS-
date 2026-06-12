@@ -34,5 +34,5 @@ Validate that the migration to a page-based system (URL query parameters) is rob
 
 | ID | Case | Condition | Expected Result |
 | :--- | :--- | :--- | :--- |
-| **SEC-01** | Session Leak | Rapidly click between Product and Almacén | Each module receives its own clean service instance; no cross-contamination of data. |
+| **SEC-01** | Session Leak | Rapidly click between Product and Inventory | Each module receives its own clean service instance; no cross-contamination of data. |
 | **SEC-02** | XSS | Enter `<script>alert(1)</script>` in Name | Name is rendered as literal text; no script execution (Streamlit native protection). |

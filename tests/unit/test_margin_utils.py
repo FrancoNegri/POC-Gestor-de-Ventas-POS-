@@ -8,7 +8,7 @@ def test_margin_update_logic(db_session, tmp_path):
     Integration test for the profit margin update logic.
     """
     # 1. Create mock products in DB
-    p1 = Product(name="galletitas calabaza", profit_margin=1.0, is_intermediate=False)
+    p1 = Product(name="Pumpkin cookies", profit_margin=1.0, is_intermediate=False)
     p2 = Product(name="Missing Product", profit_margin=1.0, is_intermediate=False)
     p3 = Product(name="Intermediate Sub", profit_margin=0.0, is_intermediate=True)
     db_session.add_all([p1, p2, p3])

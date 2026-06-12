@@ -37,7 +37,7 @@ class SalesService:
         
         for s in sales:
             summary["total_revenue"] += s.total_amount
-            if s.payment_method == "Efectivo":
+            if s.payment_method == "Cash":
                 summary["cash_total"] += s.total_amount
             else:
                 summary["digital_total"] += s.total_amount
@@ -45,8 +45,8 @@ class SalesService:
             # Profit calculation from items' snapshots
             for item in s.items:
                 if item.snapshot_unit_price is not None and item.snapshot_unit_cost is not None:
-                    ganancia_unit = item.snapshot_unit_price - item.snapshot_unit_cost
-                    summary["total_profit"] += (ganancia_unit * item.quantity)
+                    unit_profit = item.snapshot_unit_price - item.snapshot_unit_cost
+                    summary["total_profit"] += (unit_profit * item.quantity)
                     
         return summary
 
@@ -95,7 +95,7 @@ class SalesService:
 
         # 1. Calculate global discount (e.g., if cash)
         cash_discount = 0.0
-        if payment_method == "Efectivo":
+        if payment_method == "Cash":
             config = self.session.query(Config).filter_by(key="cash_discount").first()
             cash_discount = config.value if config else settings.CASH_DISCOUNT
         

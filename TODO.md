@@ -5,7 +5,7 @@ This list tracks planned improvements and technical debt, prioritized for tablet
 ## 🟢 Priority: High (Tablet & Usability)
 - [x] **Product Unit Display:** In the POS view, show if a product is measured in units or grams (or other units) next to the quantity input.
 - [x] **Historical Summary Totals:** Display Total, Cash, and Bank/Digital summaries in the Sales History UI for cash reconciliation.
-- [x] **Inventory Search:** Add a global search bar to the "Almacén" view to filter ingredients by name across all providers/categories.
+- [x] **Inventory Search:** Add a global search bar to the "Inventory" view to filter ingredients by name across all providers/categories.
 - [x] **Responsive List Design:** Removed tables in Inventory and Products modules for a card-like "List Item" approach (Tablet/Mobile first).
 - [ ] **Unit Consistency:** Refine CSV seeds to include explicit `yield_unit` and `ingredient_unit` instead of relying on heuristics.
 - [ ] **Quick Quantity Toggles:** In the POS dashboard, add "+" and "-" buttons next to the quantity input for faster tablet interaction.

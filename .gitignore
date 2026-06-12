@@ -48,3 +48,6 @@ coverage.xml
 # OS
 .DS_Store
 Thumbs.db
+
+# Secrets
+.streamlit/secrets.toml

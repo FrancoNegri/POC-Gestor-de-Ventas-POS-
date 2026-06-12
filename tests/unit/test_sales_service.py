@@ -5,32 +5,32 @@ from src.services.catalog_service import CatalogService
 
 def test_close_sale_with_snapshots(db_session):
     """
-    Verifica que al cerrar una venta se guarden los snapshots de precio y costo.
+    Verifies that closing a sale stores price and cost snapshots.
     """
     sales_service = SalesService(db_session)
     # Setup
-    ing = Ingredient(name="Harina", unit="kg", cost=100)
+    ing = Ingredient(name="Flour", unit="kg", cost=100)
     # Price = Cost * 2 = 200
-    prod = Product(name="Pan", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
+    prod = Product(name="Bread", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
     db_session.add_all([ing, prod])
     db_session.commit()
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
     db_session.commit()
     
     sales_service.add_to_order(1, prod.id, 1)
-    sale_id = sales_service.close_sale(1, "Tarjeta")
+    sale_id = sales_service.close_sale(1, "Card")
     
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
-    assert order.snapshot_product_name == "Pan"
+    assert order.snapshot_product_name == "Bread"
     assert order.snapshot_unit_price == 200.0
     assert order.snapshot_unit_cost == 100.0
 
 def test_add_and_remove_from_order(db_session):
     """
-    Prueba básica de agregar y quitar items de una mesa.
+    Basic test for adding and removing items from a table.
     """
     sales_service = SalesService(db_session)
-    prod = Product(name="Factura", profit_margin=1.0, waste_rate=0.0)
+    prod = Product(name="Pastry", profit_margin=1.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
     order_id = sales_service.add_to_order(1, prod.id, 1)
@@ -46,24 +46,24 @@ def test_add_and_remove_from_order(db_session):
 
 def test_reopen_closed_sale(db_session):
     """
-    Caso: Se cobra por error y se quiere reabrir la mesa.
+    Case: A sale is charged by mistake and the table must be reopened.
     """
     sales_service = SalesService(db_session)
-    # Crear venta cerrada
+    # Create a closed sale
     prod = Product(name="Test", profit_margin=1.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
     sales_service.add_to_order(1, prod.id, 1)
-    sale_id = sales_service.close_sale(1, "Tarjeta")
+    sale_id = sales_service.close_sale(1, "Card")
     
     # Reabrir
     sales_service.reopen_sale(sale_id)
     
-    # La venta no debe existir
+    # The sale must no longer exist
     sale = db_session.get(Sale, sale_id)
     assert sale is None
     
-    # La orden debe estar abierta (is_closed=0)
+    # The order must be open (is_closed=0)
     open_orders = sales_service.get_open_orders()
     assert len(open_orders) == 1
     assert open_orders[0].table_number == 1
@@ -71,25 +71,25 @@ def test_reopen_closed_sale(db_session):
 
 def test_dynamic_cash_discount(db_session):
     """
-    Verifica que el descuento se tome de la configuración en BD.
+    Verifies the discount is taken from the configuration stored in the DB.
     """
     sales_service = SalesService(db_session)
     # Setup
-    ing = Ingredient(name="Harina", unit="kg", cost=100)
+    ing = Ingredient(name="Flour", unit="kg", cost=100)
     # Price base = 100 * 2.0 = 200
-    prod = Product(name="Pan", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
+    prod = Product(name="Bread", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) 
     db_session.add_all([ing, prod])
     db_session.commit()
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
     
-    # Configurar descuento del 20% (0.2)
+    # Configure a 20% discount (0.2)
     config = Config(key="cash_discount", value=0.2)
     db_session.add(config)
     db_session.commit()
     
-    # Venta
+    # Sale
     sales_service.add_to_order(1, prod.id, 1)
-    sale_id = sales_service.close_sale(1, "Efectivo")
+    sale_id = sales_service.close_sale(1, "Cash")
     
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
     # 200 * (1 - 0.2) = 160
@@ -97,11 +97,11 @@ def test_dynamic_cash_discount(db_session):
 
 def test_extra_manual_discount(db_session):
     """
-    Verifica que el descuento manual extra se sume al descuento por efectivo.
+    Verifies the extra manual discount is added to the cash discount.
     """
     sales_service = SalesService(db_session)
     ing = Ingredient(name="Insumo", unit="u", cost=100)
-    prod = Product(name="Prod", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) # Precio 200
+    prod = Product(name="Prod", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0) # Price 200
     db_session.add_all([ing, prod])
     db_session.commit()
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1))
@@ -109,7 +109,7 @@ def test_extra_manual_discount(db_session):
     # 10% Cash + 5% Extra = 15% Total
     sales_service.add_to_order(1, prod.id, 1)
     # Default cash discount is 0.1 (10%)
-    sale_id = sales_service.close_sale(1, "Efectivo", extra_discount_pct=5)
+    sale_id = sales_service.close_sale(1, "Cash", extra_discount_pct=5)
     
     sale = db_session.get(Sale, sale_id)
     assert sale.extra_discount == 5

@@ -3,7 +3,7 @@ from .base import Base
 
 class Config(Base):
     """
-    Parámetros de configuración global del sistema.
+    Global system configuration parameters.
     Ejemplos: 'cash_discount', 'tax_rate'.
     """
     __tablename__ = 'config'

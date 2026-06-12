@@ -9,7 +9,7 @@ def test_new_suggested_price_formula(db_session):
     catalog = CatalogService(db_session)
     
     # 1. Setup: Ingredient with cost 100
-    ing = Ingredient(name="Base", unit="unid.", cost=100.0)
+    ing = Ingredient(name="Base", unit="pc.", cost=100.0)
     db_session.add(ing)
     db_session.commit()
     
@@ -22,8 +22,8 @@ def test_new_suggested_price_formula(db_session):
     # Raw Price = 195 * 3.45 = 672.75
     # Expected Final Price = MROUND(672.75, 100) = 700.0
     prod = catalog.create_product_with_recipe(
-        "Formula Test", 1.0, "unid.", 3.45, False, 
-        [{"type": "Ingrediente", "id": ing.id, "qty": 1.0}],
+        "Formula Test", 1.0, "pc.", 3.45, False, 
+        [{"type": "Ingredient", "id": ing.id, "qty": 1.0}],
         labor_cost=0.85,
         waste_rate=0.1
     )

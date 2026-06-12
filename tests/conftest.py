@@ -8,7 +8,7 @@ from tests.performance_utils import seed_mock_data
 def db_session():
     """
     Crea una base de datos SQLite en memoria para cada test.
-    Esto asegura aislamiento total entre ejecuciones.
+    This guarantees full isolation between runs.
     """
     engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)

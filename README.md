@@ -1,66 +1,65 @@
-# POC Gestor de Ventas - Python & Streamlit
+# Bakery Sales Manager — Python & Streamlit POS
 
-Este es un Prototipo de Concepto (POC) para un sistema gestor de ventas, diseñado para evitar el uso de JavaScript y Excel, utilizando un stack moderno basado en Python.
+A point-of-sale and cost-management system for a real bakery, built entirely in Python. It replaces an Excel-based workflow with a touch-first web app: recipe costing, dynamic pricing, table management and sales reporting — no JavaScript required.
 
-## Características Principales
+![App screenshot](docs/screenshot.png)
 
-- **Tablero de Punto de Venta (POS):** Carga rápida de productos por mesa (o mostrador).
-- **Gestión de Mesas:** Control visual de cuentas abiertas en tiempo real.
-- **Recetas y Costos:** Cálculo automático de costos de producción basado en ingredientes.
-- **Métodos de Pago:** Registro de transacciones con múltiples medios (Efectivo, Tarjeta, QR, Transferencia).
-- **Historial de Ventas:** Visualización detallada de cada transacción finalizada.
-- **Base de Datos SQLite:** Almacenamiento local persistente y confiable.
+## Highlights
 
-## Requisitos Previos
+- **Point of Sale:** fast product entry per table (or counter), open-tab tracking, cash discounts and multiple payment methods (Cash, Card, QR, Transfer).
+- **Recipes & Costing:** nested recipes (a product can be an ingredient of another product) with recursive cost calculation; changing one ingredient's cost propagates to every product that uses it.
+- **Dynamic Pricing:** `Price = (RawMaterialCost * (1 + Labor% + Waste%)) * ProfitMultiplier`, rounded to the nearest 100 — replicating (and validated against) the bakery's original Excel sheets.
+- **Historical Immutability:** sale prices and costs are snapshotted at checkout, so old reports survive future price changes.
+- **Real Seed Data:** the database is seeded from the bakery's actual cost/recipe spreadsheets (~200 products, ~170 ingredients), with validation scripts asserting that computed prices match the original Excel.
+- **Layered Architecture:** SQLAlchemy models → service layer (business rules, custom exceptions) → Streamlit UI, with 69 unit/integration tests.
 
-- Python 3.12 o superior
-- Docker y Docker Compose (opcional, para despliegue en contenedor)
+## Tech Stack
 
-## Instalación y Ejecución Local
+Python 3.12 · Streamlit · SQLAlchemy · SQLite · pandas · pytest · Docker
 
-1.  **Crear un entorno virtual:**
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate  # En Linux/macOS
-    ```
+## Run Locally
 
-2.  **Instalar dependencias:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-3.  **Correr la aplicación:**
-    ```bash
-    streamlit run app.py --server.port 8084
-    ```
+The app seeds itself on first run if the database is empty. To force a fresh re-seed:
 
-## Ejecución con Docker
+```bash
+python seed_all.py
+```
 
-Para correr la aplicación de forma aislada sin instalar dependencias locales:
+## Run with Docker
 
 ```bash
 docker-compose up -d --build
 ```
 
-La aplicación estará disponible en `http://localhost:8084`.
+The application will be available at `http://localhost:8084`. The full build-seed-validate-test pipeline can be run with `./pipeline.sh`.
 
-## Estructura del Proyecto
+## Project Structure
 
-- `app.py`: Interfaz de usuario y lógica de negocio (Streamlit).
-- `database.py`: Definición de modelos y gestión de la base de datos (SQLAlchemy).
-- `TECH_DECISIONS.md`: Documentación técnica detallada.
-- `requirements.txt`: Librerías necesarias.
-- `Dockerfile` & `docker-compose.yml`: Archivos de configuración de infraestructura.
+- `app.py` — Streamlit entry point: navigation, session injection, global styling.
+- `src/models/` — SQLAlchemy models (`Ingredient`, `Product`, `Recipe`, `Order`, `Sale`, `Config`).
+- `src/services/` — business logic: catalog/costing, sales, inventory, configuration, domain exceptions.
+- `src/ui/` — Streamlit view modules (POS dashboard, products, inventory, reports, settings).
+- `seeds/` + `seed_all.py` — real-world data exported from the bakery's Excel and its import pipeline.
+- `scripts/` — post-seed validation (price and ordering consistency against the source spreadsheets).
+- `tests/` — unit and integration suites (`pytest`).
+- `FUNCTIONAL_SPEC.md` — functional single source of truth.
+- `TECH_DECISIONS.md` — architecture and technology decisions.
 
-## Documentación de Funciones Internas
+## Business Rules (summary)
 
-### `database.py`
-- `Ingredient`: Clase que representa ingredientes base con su costo unitario.
-- `Product`: Clase para productos de venta final con su precio.
-- `Recipe`: Tabla intermedia para definir la composición de productos (ingredientes/cantidades).
-- `Order`: Registro de ítems de pedido vinculados a mesas y ventas.
-- `Sale`: Cabecera de transacción con monto total y método de pago.
-- `init_db()`: Inicializa el archivo SQLite y crea las tablas necesarias.
+| Rule | Description |
+| :--- | :--- |
+| **Price formula** | `(RawMaterial * (1 + Labor + Waste)) * Multiplier`, then MROUND to 100. |
+| **Nesting** | Product A can use product B as an ingredient; costs resolve recursively with cycle prevention. |
+| **Cash discount** | A configurable global % applied automatically to cash sales. |
+| **Voiding** | Reopening a sale deletes the `Sale` record and returns its orders to the open state. |
+| **Integrity** | Ingredients used by active recipes cannot be deleted. |
 
-### `app.py`
-- `main()`: Orquestador principal de la interfaz, gestiona la navegación y renderiza los módulos de POS, Productos, Ingredientes e Historial.
+See [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md) for the full specification.

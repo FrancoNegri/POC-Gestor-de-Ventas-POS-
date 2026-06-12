@@ -14,7 +14,7 @@ The previous implementation used query parameters only for IDs (`p_id`, `i_id`),
   - "Productos y Recetas" -> `products`
   - "Inventario de Materia Prima" -> `inventory`
   - "Historial y Reportes" -> `history`
-  - "Configuración" -> `settings`
+  - "Settings" -> `settings`
 - Use `st.query_params.get("page")` to set the initial state.
 - Use `on_change` in the sidebar radio to update the URL immediately when a user clicks a menu item.
 

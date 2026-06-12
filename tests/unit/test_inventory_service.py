@@ -4,7 +4,7 @@ from src.services.inventory_service import InventoryService
 
 def test_soft_delete_ingredient(db_session):
     """
-    Caso: Borrar un ingrediente lo marca como inactivo, no lo borra físicamente.
+    Case: Deleting an ingredient marks it inactive, it is not physically deleted.
     """
     service = InventoryService(db_session)
     ing = Ingredient(name="Levadura", unit="gr", cost=10)
@@ -22,11 +22,11 @@ from src.services.exceptions import EntityInUseError
 
 def test_prevent_deletion_if_used_in_recipe(db_session):
     """
-    Caso: No se permite borrar (ni siquiera soft delete) si se usa en receta.
+    Case: Deletion (even soft delete) is not allowed if used in a recipe.
     """
     service = InventoryService(db_session)
     ing = Ingredient(name="Sal", unit="gr", cost=1)
-    prod = Product(name="Galleta")
+    prod = Product(name="Cookie")
     db_session.add_all([ing, prod])
     db_session.commit()
     

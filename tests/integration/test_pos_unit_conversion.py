@@ -14,12 +14,12 @@ def test_pos_kg_to_gr_conversion(db_session):
 
     # 1. Create a product defined in kg with a fixed price per kg
     # We need both Product and Ingredient for hybrid lookup if no recipe items exist
-    ing = Ingredient(name="Masa Madre KG", unit="kg", cost=100)
+    ing = Ingredient(name="Sourdough Starter KG", unit="kg", cost=100)
     db_session.add(ing)
     db_session.commit()
 
     # Price per kg = 200 (Cost 100 * 2.0 margin multiplier, 0 labor, 0 waste)
-    prod = Product(name="Masa Madre KG", yield_amount=1.0, yield_unit="kg", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
+    prod = Product(name="Sourdough Starter KG", yield_amount=1.0, yield_unit="kg", profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
 
@@ -45,7 +45,7 @@ def test_pos_unid_no_conversion(db_session):
     Verify that non-kg products do not get divided by 1000.
     """
     sales = SalesService(db_session)
-    prod = Product(name="Alfajor", yield_unit="unid.", profit_margin=1.0, waste_rate=0.0)
+    prod = Product(name="Alfajor", yield_unit="pc.", profit_margin=1.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
     

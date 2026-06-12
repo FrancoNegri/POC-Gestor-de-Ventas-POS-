@@ -4,7 +4,7 @@ from .base import Base
 
 class Recipe(Base):
     """
-    Tabla de unión para definir componentes de un producto.
+    Join table defining the components of a product.
     Un producto puede estar compuesto por:
     - Ingredientes base (materia prima)
     - Sub-productos (otras recetas anidadas)
@@ -13,7 +13,7 @@ class Recipe(Base):
     id = Column(Integer, primary_key=True)
     product_id = Column(Integer, ForeignKey('products.id'), nullable=False)
     
-    # Fuentes de composición (Excluyentes: usa uno u otro)
+    # Composition sources (mutually exclusive: use one or the other)
     ingredient_id = Column(Integer, ForeignKey('ingredients.id'), nullable=True)
     sub_product_id = Column(Integer, ForeignKey('products.id'), nullable=True)
     

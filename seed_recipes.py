@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Asegurar que el script vea la carpeta src
+# Make sure the script can see the src folder
 sys.path.append(os.getcwd())
 
 from src.models import init_db, Session, Ingredient, Product, Recipe
@@ -22,7 +22,7 @@ def seed_recipes():
     
     csv_path = os.path.join("seeds", "precio_recetas.csv")
     if not os.path.exists(csv_path):
-        print(f"Error: No se encuentra {csv_path}")
+        print(f"Error: {csv_path} not found")
         return
 
     with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
@@ -36,7 +36,7 @@ def seed_recipes():
         if not parts: continue
         
         name = parts[0].strip()
-        if name.lower() == "ingredientes":
+        if name.lower() == "ingredients":
             current_recipe_items = []
             current_divisor = 1.0
             continue
@@ -52,7 +52,7 @@ def seed_recipes():
             # It's an ingredient or sub-recipe
             qty = clean_value(qty_str)
             if qty == 0 and cost_str != "": 
-                qty = 1.0 # Default to 1 if qty is missing but cost is present (e.g. leche, huevos)
+                qty = 1.0 # Default to 1 if qty is missing but cost is present (e.g. milk, eggs)
             
             divisor_val = clean_value(divisor_str)
             if divisor_val > 0: 
@@ -60,7 +60,7 @@ def seed_recipes():
             
             # Search for the resource (Case-insensitive)
             # Prioritize Product ONLY if it has a recipe, otherwise prefer Ingredient
-            # (Solves the "Masa Madre" issue where it's a Product but lacks recipe items, 
+            # (Solves the "Sourdough starter" issue where it's a Product but lacks recipe items, 
             # so we use it as an Ingredient with its fixed cost).
             prod = session.query(Product).filter(func.lower(Product.name) == func.lower(name)).first()
             ing = session.query(Ingredient).filter(func.lower(Ingredient.name) == func.lower(name)).first()
@@ -80,9 +80,9 @@ def seed_recipes():
             p = session.query(Product).filter(func.lower(Product.name) == func.lower(product_name)).first()
             
             # Determine yield unit
-            yield_unit = "unid."
+            yield_unit = "pc."
             lname = product_name.lower()
-            if any(x in lname for x in ["masa", "pure", "crema", "ganache", "arenado"]):
+            if any(x in lname for x in ["dough", "puree", "cream", "ganache", "streusel"]):
                 yield_unit = "kg"
 
             if not p:
@@ -101,22 +101,22 @@ def seed_recipes():
                 else:
                     catalog_service.add_recipe_item(p.id, item["qty"], sub_product_id=item["id"])
             
-            # print(f"Receta cargada: {product_name} (Rendimiento: {current_divisor})")
+            # print(f"Recipe loaded: {product_name} (Yield: {current_divisor})")
             
             # Reset
             current_recipe_items = []
             current_divisor = 1.0
 
     session.commit()
-    print("¡Recetas populadas con éxito desde precio_recetas.csv!")
+    print("Recipes populated successfully from precio_recetas.csv!")
     
-    # Actualizar márgenes de ganancia desde ganancia.csv
+    # Update profit margins from ganancia.csv
     update_profit_margins(session)
 
 def update_profit_margins(session):
     csv_path = os.path.join("seeds", "ganancia.csv")
     if not os.path.exists(csv_path):
-        print(f"Warning: No se encuentra {csv_path}. Los márgenes se mantendrán por defecto.")
+        print(f"Warning: {csv_path} not found. Margins will keep their defaults.")
         return
 
     with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
@@ -156,16 +156,16 @@ def update_profit_margins(session):
         else:
             # Throw warning if product not found in CSV (and it's a salable product)
             if not p.is_intermediate:
-                # print(f"⚠️  WARNING: Producto '{p.name}' no encontrado en ganancia.csv. Parámetros sin actualizar.")
+                # print(f"⚠️  WARNING: Product '{p.name}' not found in ganancia.csv. Parameters left unchanged.")
                 pass
 
     session.commit()
-    print(f"📈 Parámetros de ganancia, mano de obra y orden de visualización actualizados: {matched_count} productos procesados.")
+    print(f"📈 Profit, labor and display-order parameters updated: {matched_count} products processed.")
 
 def process_recipe_file(session, catalog_service):
     csv_path = os.path.join("seeds", "precio_recetas.csv")
     if not os.path.exists(csv_path):
-        print(f"Error: No se encuentra {csv_path}")
+        print(f"Error: {csv_path} not found")
         return
 
     with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
@@ -179,7 +179,7 @@ def process_recipe_file(session, catalog_service):
         if not parts: continue
         
         name = parts[0].strip()
-        if name.lower() == "ingredientes":
+        if name.lower() == "ingredients":
             current_recipe_items = []
             current_divisor = 1.0
             continue
@@ -213,9 +213,9 @@ def process_recipe_file(session, catalog_service):
             product_name = name
             p = session.query(Product).filter(func.lower(Product.name) == func.lower(product_name)).first()
             
-            yield_unit = "unid."
+            yield_unit = "pc."
             lname = product_name.lower()
-            if any(x in lname for x in ["masa", "pure", "crema", "ganache", "arenado", "pionono", "bizcochuelo"]):
+            if any(x in lname for x in ["dough", "puree", "cream", "ganache", "streusel", "swiss roll", "sponge"]):
                 yield_unit = "kg"
 
             if not p:
@@ -242,5 +242,5 @@ def seed_recipes():
     session = Session()
     catalog_service = CatalogService(session)
     process_recipe_file(session, catalog_service)
-    print("¡Recetas populadas con éxito desde precio_recetas.csv!")
+    print("Recipes populated successfully from precio_recetas.csv!")
     update_profit_margins(session)

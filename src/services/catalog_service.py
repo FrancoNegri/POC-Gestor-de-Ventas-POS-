@@ -64,7 +64,7 @@ class CatalogService:
                 unit_cost = item.ingredient.cost
                 breakdown.append({
                     "id": item.id,
-                    "type": "Ingrediente",
+                    "type": "Ingredient",
                     "name": item.ingredient.name,
                     "quantity": item.quantity,
                     "unit": item.ingredient.unit,
@@ -76,7 +76,7 @@ class CatalogService:
                 unit_cost = self.get_product_cost(item.sub_product_id, _cache=cache)
                 breakdown.append({
                     "id": item.id,
-                    "type": "Sub-Producto",
+                    "type": "Sub-Product",
                     "name": item.sub_product.name,
                     "quantity": item.quantity,
                     "unit": item.sub_product.yield_unit,
@@ -140,7 +140,7 @@ class CatalogService:
     def create_product_with_recipe(self, name, yield_amount, yield_unit, profit_margin, is_intermediate, recipe_items, labor_cost=0.85, waste_rate=0.1):
         """
         Creates a new product and its associated recipe items in a single transaction.
-        recipe_items is a list of dicts: {"type": "Ingrediente"|"Sub-Producto", "id": id, "qty": qty}
+        recipe_items is a list of dicts: {"type": "Ingredient"|"Sub-Product", "id": id, "qty": qty}
         """
         from .exceptions import ValidationError
         
@@ -155,7 +155,7 @@ class CatalogService:
         # (Though for a NEW product, a cycle is only possible if it refers to itself, 
         # but let's be safe if ID was somehow known or for future-proofing edit logic)
         for item in recipe_items:
-            if item["type"] == "Sub-Producto":
+            if item["type"] == "Sub-Product":
                 # We don't have new_p.id yet, but we can't have a cycle with a non-existent product 
                 # UNLESS it's a self-reference by name (not handled by ID-based DFS yet)
                 pass
@@ -173,7 +173,7 @@ class CatalogService:
         self.session.flush()
 
         for item in recipe_items:
-            if item["type"] == "Ingrediente":
+            if item["type"] == "Ingredient":
                 self.add_recipe_item(new_p.id, item["qty"], ingredient_id=item["id"])
             else:
                 self.add_recipe_item(new_p.id, item["qty"], sub_product_id=item["id"])
@@ -208,7 +208,7 @@ class CatalogService:
 
         if dependents:
             names = ", ".join([p.name for p in dependents])
-            raise EntityInUseError(f"No se puede eliminar '{product.name}' porque se usa en: {names}")
+            raise EntityInUseError(f"Cannot delete '{product.name}' because it is used in: {names}")
 
         product.is_active = False
         self.session.commit()

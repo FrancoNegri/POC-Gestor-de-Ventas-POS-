@@ -14,7 +14,7 @@ def test_delete_ingredient_in_use_raises_entity_in_use_error(db_session):
     """Test that deleting an ingredient used in a recipe raises an EntityInUseError."""
     service = InventoryService(db_session)
     ing = Ingredient(name="Sal", unit="gr", cost=1)
-    prod = Product(name="Galleta")
+    prod = Product(name="Cookie")
     db_session.add_all([ing, prod])
     db_session.commit()
     

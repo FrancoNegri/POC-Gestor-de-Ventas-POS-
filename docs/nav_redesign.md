@@ -11,7 +11,7 @@ The sidebar navigation will be updated with the following labels:
 - "Productos y Recetas" -> "Productos" AND "Recetas" (split)
 - "Inventario de Materia Prima" -> "Inventario"
 - "Historial y Reportes" -> "Reportes"
-- "Configuración" (remains the same)
+- "Settings" (remains the same)
 
 ### 2.2 Module Separation
 The current `render_products_module` in `src/ui/products.py` handles both final products and intermediate recipes. It will be refactored to support filtering by `is_intermediate` status.

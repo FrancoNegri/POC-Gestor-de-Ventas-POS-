@@ -23,7 +23,7 @@ Verify that products in the UI are sorted according to the order in `seeds/ganan
 
 ## 3. Manual Verification
 - Start the application.
-- Navigate to "Catálogo de Productos".
+- Navigate to "Product Catalog".
 - Compare the visual order with the rows in `seeds/ganancia.csv`.
 - Search for a product and ensure search results still respect the sorting where possible (though filtered).
 

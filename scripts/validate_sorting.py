@@ -12,7 +12,7 @@ from src.models import Product, Base
 def validate_sorting():
     db_path = "sales_manager.db"
     if not os.path.exists(db_path):
-        print(f"❌ Error: {db_path} no encontrado.")
+        print(f"❌ Error: {db_path} not found.")
         sys.exit(1)
 
     engine = create_engine(f"sqlite:///{db_path}")
@@ -39,7 +39,7 @@ def validate_sorting():
     actual_order = [p.name.lower() for p in actual_products]
 
     # 3. Compare
-    print(f"🔍 Validando orden de {len(expected_order)} productos...")
+    print(f"🔍 Validating order of {len(expected_order)} products...")
     
     errors = []
     # We only check if the products present in ganancia.csv appear in the same relative order in the DB
@@ -50,23 +50,23 @@ def validate_sorting():
     expected_filtered = [name for name in expected_order if name in actual_order]
 
     if len(actual_filtered) != len(expected_filtered):
-        print(f"⚠️  Advertencia: Desajuste en cantidad de productos encontrados.")
-        print(f"CSV (en DB): {len(expected_filtered)}")
-        print(f"DB (en CSV): {len(actual_filtered)}")
+        print(f"⚠️  Warning: Mismatch in number of products found.")
+        print(f"CSV (in DB): {len(expected_filtered)}")
+        print(f"DB (in CSV): {len(actual_filtered)}")
 
     for i in range(min(len(actual_filtered), len(expected_filtered))):
         if actual_filtered[i] != expected_filtered[i]:
-            errors.append(f"Posición {i+1}: Se esperaba '{expected_filtered[i]}', se encontró '{actual_filtered[i]}'")
+            errors.append(f"Position {i+1}: expected '{expected_filtered[i]}', found '{actual_filtered[i]}'")
 
     if errors:
-        print("❌ ERROR DE ORDEN DETECTADO:")
+        print("❌ ORDER ERROR DETECTED:")
         for err in errors[:10]: # Show first 10
             print(f"  - {err}")
         if len(errors) > 10:
-            print(f"  ... y {len(errors)-10} errores más.")
+            print(f"  ... and {len(errors)-10} more errors.")
         sys.exit(1)
     else:
-        print("✅ El orden de los productos en la DB coincide con ganancia.csv")
+        print("✅ Product order in the DB matches ganancia.csv")
         sys.exit(0)
 
 if __name__ == "__main__":

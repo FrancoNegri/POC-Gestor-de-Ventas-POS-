@@ -25,7 +25,7 @@ def test_config_change_does_not_affect_history(db_session):
     
     # 2. Sale 1 (10% discount)
     sales_service.add_to_order(1, prod.id, 1)
-    sale_id_1 = sales_service.close_sale(1, "Efectivo")
+    sale_id_1 = sales_service.close_sale(1, "Cash")
     sale_1 = db_session.get(Sale, sale_id_1)
     # 200 * 0.9 = 180
     assert sale_1.total_amount == 180.0
@@ -35,7 +35,7 @@ def test_config_change_does_not_affect_history(db_session):
     
     # 4. Sale 2 (50% discount)
     sales_service.add_to_order(2, prod.id, 1)
-    sale_id_2 = sales_service.close_sale(2, "Efectivo")
+    sale_id_2 = sales_service.close_sale(2, "Cash")
     sale_2 = db_session.get(Sale, sale_id_2)
     # 200 * 0.5 = 100
     assert sale_2.total_amount == 100.0
@@ -62,7 +62,7 @@ def test_precision_rounding_in_snapshots(db_session):
     db_session.commit()
     
     sales_service.add_to_order(1, prod.id, 1)
-    sale_id = sales_service.close_sale(1, "Efectivo")
+    sale_id = sales_service.close_sale(1, "Cash")
     
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
     # Cost = 333.33. Labor=0, Merma=0, Margin=1.0 -> Raw Price = 333.33
@@ -88,13 +88,13 @@ def test_discount_impact_on_profit_summary(db_session):
     # Case A: No Discount (Tarjeta)
     # Price = 200. Profit should be 200 - 100 = 100
     sales_service.add_to_order(1, prod.id, 1)
-    sales_service.close_sale(1, "Tarjeta")
+    sales_service.close_sale(1, "Card")
     
     # Case B: 20% Discount (Efectivo)
     # Price = 200. Cash Price = 200 * 0.8 = 160. Profit = 160 - 100 = 60.
     config_service.set_config("cash_discount", 0.2)
     sales_service.add_to_order(2, prod.id, 1)
-    sales_service.close_sale(2, "Efectivo")
+    sales_service.close_sale(2, "Cash")
     
     summary = sales_service.get_sales_summary()
     # Total Profit: 100 (Sale A) + 60 (Sale B) = 160

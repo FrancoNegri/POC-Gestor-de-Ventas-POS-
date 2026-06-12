@@ -5,12 +5,12 @@ from .base import Base
 
 class Sale(Base):
     """
-    Cabecera de la transacción finalizada.
+    Header of a finalized transaction.
     """
     __tablename__ = 'sales'
     id = Column(Integer, primary_key=True)
     total_amount = Column(Float, nullable=False)
-    payment_method = Column(String, nullable=False, default="Efectivo")
+    payment_method = Column(String, nullable=False, default="Cash")
     extra_discount = Column(Integer, default=0, nullable=False) # % de descuento extra manual
     sale_date = Column(DateTime, default=datetime.utcnow)
     

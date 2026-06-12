@@ -27,9 +27,9 @@ def validate_prices():
         print(f"❌ Error: {csv_path} not found")
         return
 
-    print("\n🔍 Comparación de Precios: ganancia.csv vs. CatalogService")
+    print("\n🔍 Price comparison: ganancia.csv vs. CatalogService")
     print("=" * 100)
-    print(f"{'PRODUCTO':<40} | {'PRECIO CSV':<12} | {'PRECIO SERV':<12} | {'ESTADO'}")
+    print(f"{'PRODUCT':<40} | {'CSV PRICE':<12} | {'SERVICE PRICE':<12} | {'STATUS'}")
     print("-" * 100)
 
     with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
@@ -56,7 +56,7 @@ def validate_prices():
         product = session.query(Product).filter(func.lower(Product.name) == func.lower(name)).first()
         
         if not product:
-            print(f"{name[:40]:<40} | {csv_price:<12.2f} | {'NO ENCONTRADO':<12} | ⚠️")
+            print(f"{name[:40]:<40} | {csv_price:<12.2f} | {'NOT FOUND':<12} | ⚠️")
             not_found += 1
             continue
             
@@ -74,14 +74,14 @@ def validate_prices():
         print(f"{name[:40]:<40} | {csv_price:<12.2f} | {service_price:<12.2f} | {status}")
 
     print("=" * 100)
-    print(f"RESUMEN: {matches} Correctos | {errors} Discrepancias | {not_found} No encontrados en DB")
+    print(f"SUMMARY: {matches} Correct | {errors} Discrepancies | {not_found} Not found in DB")
     print("=" * 100)
     
     if errors > 0:
-        print(f"❌ ERROR: Se detectaron {errors} discrepancias en los precios.")
+        print(f"❌ ERROR: {errors} price discrepancies detected.")
         sys.exit(1)
     else:
-        print("✅ Validación de precios completada con éxito.")
+        print("✅ Price validation completed successfully.")
         sys.exit(0)
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1,02	784	799,68	32,5
-manteca pilon 	0,68	9190	6249,2	
-polvo hornear	0,02	4000	80	
-Pure calabaza	0,42	1584	665,28	
-canela	0,01	8400	84	
-Chocolate negro semiamargo Alpino x 1kgr	0,3	10000	3000	
-azucar blanca x 10kgr	0,9	830	747	
-Masa Madre	0,36	711,4	256,104	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1,02	784	799,68	32,5
+Butter Pilon	0,68	9190	6249,2	
+Baking powder	0,02	4000	80	
+Pumpkin puree	0,42	1584	665,28	
+Cinnamon	0,01	8400	84	
+Semisweet dark chocolate Alpino x 1kgr	0,3	10000	3000	
+White sugar x 10kgr	0,9	830	747	
+Sourdough starter	0,36	711,4	256,104	
 		0	0	
 		0	0	
 		0	0	
@@ -18,10 +18,10 @@ Masa Madre	0,36	711,4	256,104
 		0	0	
 		0	0	
 		0	0	
-galletitas calabaza			365,5773538	
+Pumpkin cookies			365,5773538	
 				
-ingredientes	cantidad	costo	costo final	divisor
-chipa yarará 	1	11000	11000	10
+ingredients	quantity	cost	final cost	divisor
+Chipa yarara	1	11000	11000	10
 		0	0	
 		0	0	
 		0	0	
@@ -40,17 +40,15 @@ chipa yarará 	1	11000	11000	10
 		0	0	
 		0	0	
 		0	0	
-chipa			1100	
+Chipa			1100	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	15
-grasa bovina x 500gr	0,25	2894	723,5	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	15
+Beef fat x 500gr	0,25	2894	723,5	
 		0	0	
-queso crema "lezama" x 3kg	0,100	5091,333333	509,1333333	
-sal marina x 5kg	0,025	1320	33	
-levadura "levina" x 500gr	0,015	5600	84	
-		0	0	
-		0	0	
+Cream cheese "Lezama" x 3kg	0,100	5091,333333	509,1333333	
+Sea salt x 5kg	0,025	1320	33	
+Yeast "Levina" x 500gr	0,015	5600	84	
 		0	0	
 		0	0	
 		0	0	
@@ -62,15 +60,17 @@ levadura "levina" x 500gr	0,015	5600	84
 		0	0	
 		0	0	
 		0	0	
-bizcochitos			142,2422222	
+		0	0	
+		0	0	
+Biscuits			142,2422222	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	2	414,2590909	828,5181818	8
-masa frola	2	685,9028571	1371,805714	
-arenado	2,5	569,0214286	1422,553571	
-coco rayado	0,03	3800	114	
-Nueces peladas x 1kg	0,05	15600	780	
-dulce membrillo	0,7	2292	1604,4	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	2	414,2590909	828,5181818	8
+Pasta frola dough	2	685,9028571	1371,805714	
+Streusel	2,5	569,0214286	1422,553571	
+Shredded coconut	0,03	3800	114	
+Shelled walnuts x 1kg	0,05	15600	780	
+Quince paste	0,7	2292	1604,4	
 		0	0	
 		0	0	
 		0	0	
@@ -84,18 +84,18 @@ dulce membrillo	0,7	2292	1604,4
 		0	0	
 		0	0	
 		0	0	
-crumble membrillo			765,1596834	
+Quince crumble			765,1596834	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,15	9190	1378,5	12
-azucar blanca x 10kgr	0,08	830	66,4	
-azucar negra	0,08	1098	87,84	
-huevos	4	200	800	
-harina 0000 x 25kgr	0,14	784	109,76	
-polvo hornear	0,005	4000	20	
-sal marina x 5kg	0,005	1320	6,6	
-Chocolate negro semiamargo Alpino x 1kgr	0,45	10000	4500	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,15	9190	1378,5	12
+White sugar x 10kgr	0,08	830	66,4	
+Brown sugar	0,08	1098	87,84	
+Eggs	4	200	800	
+0000 flour x 25kgr	0,14	784	109,76	
+Baking powder	0,005	4000	20	
+Sea salt x 5kg	0,005	1320	6,6	
+Semisweet dark chocolate Alpino x 1kgr	0,45	10000	4500	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
 		0	0	
 		0	0	
 		0	0	
@@ -106,20 +106,20 @@ cacao en polvo amargo mezcla promedio	0,02	9900	198
 		0	0	
 		0	0	
 		0	0	
-galleta brownie			597,2583333	
+Brownie cookie			597,2583333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,4	9190	3676	32
-azucar blanca x 10kgr	0,3	830	249	
-maicena	0,6	500	300	
-harina 0000 x 25kgr	0,4	784	313,6	
-huevos	2	200	400	
-limon 	0,15	3500	525	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-polvo hornear	0,08	4000	320	
-dulce de leche mayol x 10kg	3	2464	7392	
-coco rayado	0,2	3800	760	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,4	9190	3676	32
+White sugar x 10kgr	0,3	830	249	
+Cornstarch	0,6	500	300	
+0000 flour x 25kgr	0,4	784	313,6	
+Eggs	2	200	400	
+Lemon	0,15	3500	525	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Baking powder	0,08	4000	320	
+Dulce de leche Mayol x 10kg	3	2464	7392	
+Shredded coconut	0,2	3800	760	
 		0	0	
 		0	0	
 		0	0	
@@ -128,17 +128,17 @@ coco rayado	0,2	3800	760
 		0	0	
 		0	0	
 		0	0	
-alfajores			436,2641667	
+Alfajores			436,2641667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	10
-azucar blanca x 10kgr	0,44	830	365,2	
-harina 0000 x 25kgr	0,35	784	274,4	
-huevos	3	200	600	
-limon 	0,3	3500	1050	
-polvo hornear	0,015	4000	60	
-azucar impalpable	0,3	1970	591	
-leche	0,22	1150	253	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	10
+White sugar x 10kgr	0,44	830	365,2	
+0000 flour x 25kgr	0,35	784	274,4	
+Eggs	3	200	600	
+Lemon	0,3	3500	1050	
+Baking powder	0,015	4000	60	
+Powdered sugar	0,3	1970	591	
+Milk	0,22	1150	253	
 		0	0	
 		0	0	
 		0	0	
@@ -150,110 +150,44 @@ leche	0,22	1150	253
 		0	0	
 		0	0	
 		0	0	
-budin limon rodaja			549,11	
-				
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,44	9190	4043,6	29
-azucar blanca x 10kgr	0,64	830	531,2	
-sal marina x 5kg	0,007	1320	9,24	
-harina 0000 x 25kgr	0,96	784	752,64	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-polvo hornear	0,03	4000	120	
-huevos	4	200	800	
-colorante rojo carmin	0,0075	106666,6667	800	
-chocolate blanco Alpino x 1kg	0,25	10000	2500	
-queso crema "lezama" x 3kg	0,15	5091,333333	763,7	
-azucar impalpable	0,03	1970	59,1	
-vainillin 	0,003	432	1,296	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Galleta RV			375,0267586	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,32	9190	2940,8	50
-azucar blanca x 10kgr	0,32	830	265,6	
-sal marina x 5kg	0,007	1320	9,24	
-harina 0000 x 25kgr	0,48	784	376,32	
-cacao en polvo amargo mezcla promedio	0,025	9900	247,5	
-polvo hornear	0,015	4000	60	
-huevos	2	200	400	
-colorante rojo carmin	0,0075	106666,6667	800	
-chocolate blanco Alpino x 1kg	0,1	10000	1000	
-queso crema "lezama" x 3kg	0,23	5091,333333	1171,006667	
-azucar impalpable	0,1	1970	197	
-vainillin 		432	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Galleta RV mini			149,3493333	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,22	9190	2021,8	13
-azucar blanca x 10kgr	0,28	830	232,4	
-azucar negra	0,7	1098	768,6	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,33	784	258,72	
-durazno 	0,4	4000	1600	
-chocolate blanco Alpino x 1kg	0,15	10000	1500	
-naranja 	0,005	2500	12,5	
-polvo hornear	0,0012	4000	4,8	
-canela	0,01	8400	84	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Galleta Durazno			529,4476923	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,22	9190	2021,8	50
-azucar blanca x 10kgr	0,28	830	232,4	
-azucar negra	0,7	1098	768,6	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,33	784	258,72	
-durazno 	0,4	4000	1600	
-chocolate blanco Alpino x 1kg	0,15	10000	1500	
-naranja 	0,005	2500	12,5	
-polvo hornear	0,0012	4000	4,8	
-canela	0,01	8400	84	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Galleta Durazno mini			137,6564	
+Lemon loaf slice			549,11	
 				
 				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,44	9190	4043,6	29
+White sugar x 10kgr	0,64	830	531,2	
+Sea salt x 5kg	0,007	1320	9,24	
+0000 flour x 25kgr	0,96	784	752,64	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Baking powder	0,03	4000	120	
+Eggs	4	200	800	
+Carmine red food coloring	0,0075	106666,6667	800	
+White chocolate Alpino x 1kg	0,25	10000	2500	
+Cream cheese "Lezama" x 3kg	0,15	5091,333333	763,7	
+Powdered sugar	0,03	1970	59,1	
+Vanillin	0,003	432	1,296	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Red velvet cookie			375,0267586	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,14	784	109,76	6
-manteca pilon 	0,13	9190	1194,7	
-Chocolate negro semiamargo Alpino x 1kgr	0,32	10000	3200	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-oporto 	0,015	2053,333333	30,8	
-huevos	4	200	800	
-azucar blanca x 10kgr	0,08	830	66,4	
-azucar negra	0,08	1098	87,84	
-queso crema "lezama" x 3kg	0,3	5091,333333	1527,4	
-frutos rojos	0,1	22000	2200	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,32	9190	2940,8	50
+White sugar x 10kgr	0,32	830	265,6	
+Sea salt x 5kg	0,007	1320	9,24	
+0000 flour x 25kgr	0,48	784	376,32	
+Unsweetened cocoa powder (avg blend)	0,025	9900	247,5	
+Baking powder	0,015	4000	60	
+Eggs	2	200	400	
+Carmine red food coloring	0,0075	106666,6667	800	
+White chocolate Alpino x 1kg	0,1	10000	1000	
+Cream cheese "Lezama" x 3kg	0,23	5091,333333	1171,006667	
+Powdered sugar	0,1	1970	197	
+Vanillin		432	0	
 		0	0	
 		0	0	
 		0	0	
@@ -261,20 +195,19 @@ frutos rojos	0,1	22000	2200
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-		0	0	
-brownie cheese			1569,15	
+Mini red velvet cookie			149,3493333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,14	784	109,76	6
-manteca pilon 	0,13	9190	1194,7	
-Chocolate negro semiamargo Alpino x 1kgr	0,32	10000	3200	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-oporto 	0,015	2053,333333	30,8	
-huevos	4	200	800	
-azucar blanca x 10kgr	0,08	830	66,4	
-azucar negra	0,08	1098	87,84	
-Nueces peladas x 1kg	0,1	15600	1560	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,22	9190	2021,8	13
+White sugar x 10kgr	0,28	830	232,4	
+Brown sugar	0,7	1098	768,6	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,33	784	258,72	
+Peach	0,4	4000	1600	
+White chocolate Alpino x 1kg	0,15	10000	1500	
+Orange	0,005	2500	12,5	
+Baking powder	0,0012	4000	4,8	
+Cinnamon	0,01	8400	84	
 		0	0	
 		0	0	
 		0	0	
@@ -284,19 +217,19 @@ Nueces peladas x 1kg	0,1	15600	1560
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-brownie			1207,916667	
+Peach cookie			529,4476923	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,14	784	109,76	8
-manteca pilon 	0,13	9190	1194,7	
-Chocolate negro semiamargo Alpino x 1kgr	0,32	10000	3200	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-oporto 	0,015	2053,333333	30,8	
-huevos	5	200	1000	
-azucar blanca x 10kgr	0,23	830	190,9	
-azucar negra	0,08	1098	87,84	
-dulce de leche mayol x 10kg	0,4	2464	985,6	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,22	9190	2021,8	50
+White sugar x 10kgr	0,28	830	232,4	
+Brown sugar	0,7	1098	768,6	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,33	784	258,72	
+Peach	0,4	4000	1600	
+White chocolate Alpino x 1kg	0,15	10000	1500	
+Orange	0,005	2500	12,5	
+Baking powder	0,0012	4000	4,8	
+Cinnamon	0,01	8400	84	
 		0	0	
 		0	0	
 		0	0	
@@ -306,105 +239,105 @@ dulce de leche mayol x 10kg	0,4	2464	985,6
 		0	0	
 		0	0	
 		0	0	
-brownie c/ ddl y merengue			874,7	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1,2	784	940,8	17
-manteca pilon 	0,3	9190	2757	
-crema santa maria	0,45	5940	2673	
-queso crema "lezama" x 3kg	0,12	5091,333333	610,96	
-leche	0,6	1150	690	
-azucar blanca x 10kgr	0,18	830	149,4	
-huevos	3	200	600	
-polvo hornear	0,06	4000	240	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-scones dulces			509,48	
-				
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	10
-azucar blanca x 10kgr	0,1	830	83	
-dulce de leche mayol x 10kg	0,2	2464	492,8	
-harina 0000 x 25kgr	0,3	784	235,2	
-huevos	6	200	1200	
-polvo hornear	0,015	4000	60	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-budin ddl rodaja			482,8	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	18
-harina 0000 x 25kgr	0,66	784	517,44	
-polvo hornear	0,03	4000	120	
-sal marina x 5kg	0,012	1320	15,84	
-regianito el gauchito	0,15	11190	1678,5	
-queso pategras 	0,15	10637	1595,55	
-crema santa maria	0,3	5940	1782	
-leche	0,3	1150	345	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-triangulo de queso			489,5183333	
+Mini peach cookie			137,6564	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	2,2	414,2590909	911,37	6
-arenado	2,5	569,0214286	1422,553571	
-		0	0	
-manzana verde	1	2000	2000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,14	784	109,76	6
+Butter Pilon	0,13	9190	1194,7	
+Semisweet dark chocolate Alpino x 1kgr	0,32	10000	3200	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Port wine	0,015	2053,333333	30,8	
+Eggs	4	200	800	
+White sugar x 10kgr	0,08	830	66,4	
+Brown sugar	0,08	1098	87,84	
+Cream cheese "Lezama" x 3kg	0,3	5091,333333	1527,4	
+Red berries	0,1	22000	2200	
 		0	0	
 		0	0	
-crumble manzana porción 			722,3205952	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Brownie cheesecake			1569,15	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,14	784	109,76	6
+Butter Pilon	0,13	9190	1194,7	
+Semisweet dark chocolate Alpino x 1kgr	0,32	10000	3200	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Port wine	0,015	2053,333333	30,8	
+Eggs	4	200	800	
+White sugar x 10kgr	0,08	830	66,4	
+Brown sugar	0,08	1098	87,84	
+Shelled walnuts x 1kg	0,1	15600	1560	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Brownie			1207,916667	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,14	784	109,76	8
+Butter Pilon	0,13	9190	1194,7	
+Semisweet dark chocolate Alpino x 1kgr	0,32	10000	3200	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Port wine	0,015	2053,333333	30,8	
+Eggs	5	200	1000	
+White sugar x 10kgr	0,23	830	190,9	
+Brown sugar	0,08	1098	87,84	
+Dulce de leche Mayol x 10kg	0,4	2464	985,6	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Brownie with ddl and meringue			874,7	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1,2	784	940,8	17
+Butter Pilon	0,3	9190	2757	
+Santa Maria cream	0,45	5940	2673	
+Cream cheese "Lezama" x 3kg	0,12	5091,333333	610,96	
+Milk	0,6	1150	690	
+White sugar x 10kgr	0,18	830	149,4	
+Eggs	3	200	600	
+Baking powder	0,06	4000	240	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Sweet scones			509,48	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	21
-azucar blanca x 10kgr	0,64	830	531,2	
-manteca pilon 	0,44	9190	4043,6	
-limon 	0,3	3500	1050	
-huevos	4	200	800	
-queso crema "lezama" x 3kg	0,3	5091,333333	1527,4	
-azucar impalpable	0,06	1970	118,2	
-frutos rojos	0,15	22000	3300	
-polvo hornear	0,03	4000	120	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	10
+White sugar x 10kgr	0,1	830	83	
+Dulce de leche Mayol x 10kg	0,2	2464	492,8	
+0000 flour x 25kgr	0,3	784	235,2	
+Eggs	6	200	1200	
+Baking powder	0,015	4000	60	
 		0	0	
 		0	0	
 		0	0	
@@ -415,86 +348,20 @@ polvo hornear	0,03	4000	120
 		0	0	
 		0	0	
 		0	0	
-Galletas de limon y FR			584,4952381	
+		0	0	
+		0	0	
+		0	0	
+Dulce de leche loaf slice			482,8	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	25
-azucar blanca x 10kgr	0,1	830	83	
-miel	0,1	4650	465	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,5	784	392	
-maicena	0,1	500	50	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	0,74	2464	1823,36	
-chocolate blanco Alpino x 1kg	0,24	10000	2400	
-crema santa maria	0,2	5940	1188	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-alfajor de mar			606,8085333	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	20
-azucar blanca x 10kgr	0,1	830	83	
-miel	0,1	4650	465	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,5	784	392	
-maicena	0,1	500	50	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	1	2464	2464	
-		0	0	
-		0	0	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Alfajor XXL			611,1426667	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	50
-azucar blanca x 10kgr	0,1	830	83	
-miel	0,1	4650	465	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,5	784	392	
-maicena	0,1	500	50	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	0,5	2464	1232	
-		0	0	
-		0	0	
-Chocolate negro semiamargo Alpino x 1kgr	0,3	10000	3000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Alfajor mini			179,8170667	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,4	9190	3676	23
-azucar blanca x 10kgr	0,165	830	136,95	
-azucar blanca x 10kgr	0,165	830	136,95	
-harina 0000 x 25kgr	0,625	784	490	
-polvo hornear	0,012	4000	48	
-zanahoria	0,33	1000	330	
-huevos	4	200	800	
-canela	0,005	8400	42	
-queso crema "lezama" x 3kg	0,15	5091,333333	763,7	
-azucar impalpable	0,03	1970	59,1	
-Nueces peladas x 1kg	0,15	15600	2340	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	18
+0000 flour x 25kgr	0,66	784	517,44	
+Baking powder	0,03	4000	120	
+Sea salt x 5kg	0,012	1320	15,84	
+Reggianito "El Gauchito"	0,15	11190	1678,5	
+Pategras cheese	0,15	10637	1595,55	
+Santa Maria cream	0,3	5940	1782	
+Milk	0,3	1150	345	
 		0	0	
 		0	0	
 		0	0	
@@ -503,43 +370,17 @@ Nueces peladas x 1kg	0,15	15600	2340
 		0	0	
 		0	0	
 		0	0	
-galletas carrot			383,5956522	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,6	9190	5514	32
-azucar blanca x 10kgr	0,248	830	205,84	
-azucar blanca x 10kgr	0,248	830	205,84	
-harina 0000 x 25kgr	0,975	784	764,4	
-polvo hornear	0,3	4000	1200	
-manzana verde	0,6	2000	1200	
-huevos	6	200	1200	
-canela	0,01	8400	84	
-granola coco y miel	0,3	5038	1511,4	
-pasas de uva 	0,11	3900	429	
-Nueces peladas x 1kg	0,11	15600	1716	
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-galletitas manzana			438,4525	
+Cheese triangle			489,5183333	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,5	784	392	12
-manteca pilon 	0,19	9190	1746,1	
-azucar blanca x 10kgr	0,12	830	99,6	
-leche	0,18	1150	207	
-levadura "levina" x 500gr	0,05	5600	280	
-Pure calabaza	0,2	1584	316,8	
-huevos	1	200	200	
-azucar negra	0,12	1098	131,76	
-canela	0,005	8400	42	
-queso crema "lezama" x 3kg	0,12	5091,333333	610,96	
-azucar impalpable	0,06	1970	118,2	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	2,2	414,2590909	911,37	6
+Streusel	2,5	569,0214286	1422,553571	
+		0	0	
+Green apple	1	2000	2000	
 		0	0	
 		0	0	
 		0	0	
@@ -548,17 +389,176 @@ azucar impalpable	0,06	1970	118,2
 		0	0	
 		0	0	
 		0	0	
-Rollos de canela			345,3683333	
+		0	0	
+		0	0	
+		0	0	
+Apple crumble slice			722,3205952	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,24	784	188,16	1
-manteca pilon 	0,2	9190	1838	
-azucar blanca x 10kgr	0,15	830	124,5	
-huevos	3	200	600	
-limon 	0,05	3500	175	
-crema de limon	0,75	4547	3410,25	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	21
+White sugar x 10kgr	0,64	830	531,2	
+Butter Pilon	0,44	9190	4043,6	
+Lemon	0,3	3500	1050	
+Eggs	4	200	800	
+Cream cheese "Lezama" x 3kg	0,3	5091,333333	1527,4	
+Powdered sugar	0,06	1970	118,2	
+Red berries	0,15	22000	3300	
+Baking powder	0,03	4000	120	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Lemon and berry cookies			584,4952381	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	25
+White sugar x 10kgr	0,1	830	83	
+Honey	0,1	4650	465	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,5	784	392	
+Cornstarch	0,1	500	50	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	0,74	2464	1823,36	
+White chocolate Alpino x 1kg	0,24	10000	2400	
+Santa Maria cream	0,2	5940	1188	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Seaside alfajor			606,8085333	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	20
+White sugar x 10kgr	0,1	830	83	
+Honey	0,1	4650	465	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,5	784	392	
+Cornstarch	0,1	500	50	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	1	2464	2464	
+		0	0	
+		0	0	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+XXL alfajor			611,1426667	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	50
+White sugar x 10kgr	0,1	830	83	
+Honey	0,1	4650	465	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,5	784	392	
+Cornstarch	0,1	500	50	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
+		0	0	
+		0	0	
+Semisweet dark chocolate Alpino x 1kgr	0,3	10000	3000	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Mini alfajor			179,8170667	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,4	9190	3676	23
+White sugar x 10kgr	0,165	830	136,95	
+White sugar x 10kgr	0,165	830	136,95	
+0000 flour x 25kgr	0,625	784	490	
+Baking powder	0,012	4000	48	
+Carrot	0,33	1000	330	
+Eggs	4	200	800	
+Cinnamon	0,005	8400	42	
+Cream cheese "Lezama" x 3kg	0,15	5091,333333	763,7	
+Powdered sugar	0,03	1970	59,1	
+Shelled walnuts x 1kg	0,15	15600	2340	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Carrot cookies			383,5956522	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,6	9190	5514	32
+White sugar x 10kgr	0,248	830	205,84	
+White sugar x 10kgr	0,248	830	205,84	
+0000 flour x 25kgr	0,975	784	764,4	
+Baking powder	0,3	4000	1200	
+Green apple	0,6	2000	1200	
+Eggs	6	200	1200	
+Cinnamon	0,01	8400	84	
+Coconut and honey granola	0,3	5038	1511,4	
+Raisins	0,11	3900	429	
+Shelled walnuts x 1kg	0,11	15600	1716	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Apple cookies			438,4525	
+				
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,5	784	392	12
+Butter Pilon	0,19	9190	1746,1	
+White sugar x 10kgr	0,12	830	99,6	
+Milk	0,18	1150	207	
+Yeast "Levina" x 500gr	0,05	5600	280	
+Pumpkin puree	0,2	1584	316,8	
+Eggs	1	200	200	
+Brown sugar	0,12	1098	131,76	
+Cinnamon	0,005	8400	42	
+Cream cheese "Lezama" x 3kg	0,12	5091,333333	610,96	
+Powdered sugar	0,06	1970	118,2	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Cinnamon rolls			345,3683333	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,24	784	188,16	1
+Butter Pilon	0,2	9190	1838	
+White sugar x 10kgr	0,15	830	124,5	
+Eggs	3	200	600	
+Lemon	0,05	3500	175	
+Lemon cream	0,75	4547	3410,25	
 	0,15	0	0	
-maicena	0,06	500	30	
+Cornstarch	0,06	500	30	
 		0	0	
 		0	0	
 		0	0	
@@ -570,16 +570,16 @@ maicena	0,06	500	30
 		0	0	
 		0	0	
 		0	0	
-pepas de limon			6365,91	
+Lemon thumbprint cookies			6365,91	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,15	784	117,6	45
-manteca pilon 	0,1	9190	919	
-azucar blanca x 10kgr	0,7	830	581	
-huevos	1	200	200	
-Nueces peladas x 1kg	0,15	15600	2340	
-cacao en polvo amargo mezcla promedio	0,2	9900	1980	
-dulce de leche mayol x 10kg	0,5	2464	1232	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,15	784	117,6	45
+Butter Pilon	0,1	9190	919	
+White sugar x 10kgr	0,7	830	581	
+Eggs	1	200	200	
+Shelled walnuts x 1kg	0,15	15600	2340	
+Unsweetened cocoa powder (avg blend)	0,2	9900	1980	
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
 		0	0	
 		0	0	
 		0	0	
@@ -594,16 +594,14 @@ dulce de leche mayol x 10kg	0,5	2464	1232
 		0	0	
 			163,7688889	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1,5	414,2590909	621,3886364	4
-masa frola	1,5	685,9028571	1028,854286	
-azucar blanca x 10kgr	0,15	830	124,5	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1,5	414,2590909	621,3886364	4
+Pasta frola dough	1,5	685,9028571	1028,854286	
+White sugar x 10kgr	0,15	830	124,5	
 		0	0	
-maicena	0,02	500	10	
-Ricota 	0,5	7200	3600	
-queso crema "lezama" x 3kg	0,15	5091,333333	763,7	
-		0	0	
-		0	0	
+Cornstarch	0,02	500	10	
+Ricotta	0,5	7200	3600	
+Cream cheese "Lezama" x 3kg	0,15	5091,333333	763,7	
 		0	0	
 		0	0	
 		0	0	
@@ -614,17 +612,19 @@ queso crema "lezama" x 3kg	0,15	5091,333333	763,7
 		0	0	
 		0	0	
 		0	0	
-tarta de ricota			1537,110731	
+		0	0	
+		0	0	
+Ricotta tart			1537,110731	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,52	784	407,68	5
-azucar blanca x 10kgr	0,4	830	332	
-manteca pilon 	0,1	9190	919	
-huevos	2	200	400	
-polvo hornear	0,015	4000	60	
-Chocolate negro semiamargo Alpino x 1kgr	0,2	10000	2000	
-leche	0,5	1150	575	
-molde budin chico	5	150	750	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,52	784	407,68	5
+White sugar x 10kgr	0,4	830	332	
+Butter Pilon	0,1	9190	919	
+Eggs	2	200	400	
+Baking powder	0,015	4000	60	
+Semisweet dark chocolate Alpino x 1kgr	0,2	10000	2000	
+Milk	0,5	1150	575	
+Small loaf mold	5	150	750	
 		0	0	
 		0	0	
 		0	0	
@@ -636,175 +636,175 @@ molde budin chico	5	150	750
 		0	0	
 		0	0	
 		0	0	
-budin granizado			1088,736	
+Chocolate chip loaf cake			1088,736	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	25
-azucar blanca x 10kgr	0,2	830	166	
-miel	0,1	4650	465	
-huevos	2	200	400	
-harina 0000 x 25kgr	0,5	784	392	
-maicena	0,12	500	60	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	1	2464	2464	
-frutos rojos	0,3	22000	6600	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	25
+White sugar x 10kgr	0,2	830	166	
+Honey	0,1	4650	465	
+Eggs	2	200	400	
+0000 flour x 25kgr	0,5	784	392	
+Cornstarch	0,12	500	60	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	1	2464	2464	
+Red berries	0,3	22000	6600	
 		0	0	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-		0	0	
-		0	0	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
 		0	0	
 		0	0	
-alfajor del bosque			756,6341333	
+		0	0	
+		0	0	
+Forest alfajor			756,6341333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,6	9190	5514	35
-azucar blanca x 10kgr	0,2	830	166	
-miel	0,2	4650	930	
-huevos	4	200	800	
-harina 0000 x 25kgr	1	784	784	
-maicena	0,2	500	100	
-polvo hornear	0,02	4000	80	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	2	2464	4928	
-sabayon de cafe 	0,75	3048,373333	2286,28	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,6	9190	5514	35
+White sugar x 10kgr	0,2	830	166	
+Honey	0,2	4650	930	
+Eggs	4	200	800	
+0000 flour x 25kgr	1	784	784	
+Cornstarch	0,2	500	100	
+Baking powder	0,02	4000	80	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	2	2464	4928	
+Coffee sabayon	0,75	3048,373333	2286,28	
 		0	0	
-chocolate blanco Alpino x 1kg	0,8	10000	8000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-alfajor cafeto			698,7752381	
-				
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,44	9190	4043,6	25
-azucar blanca x 10kgr	0,64	830	531,2	
-		0	0	
-harina 0000 x 25kgr	0,96	784	752,64	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-polvo hornear	0,03	4000	120	
-huevos	4	200	800	
-Chocolate negro semiamargo Alpino x 1kgr	0,2	10000	2000	
-chocolate blanco Alpino x 1kg	0,24	10000	2400	
-crema santa maria	0,2	5940	1188	
-azucar impalpable	0,1	1970	197	
-vainillin 	0,003	432	1,296	
-dulce de leche mayol x 10kg	0,24	2464	591,36	
+White chocolate Alpino x 1kg	0,8	10000	8000	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-		0	0	
-Galletas Chocolate y ganache			524,80384	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,44	9190	4043,6	25
-azucar blanca x 10kgr	0,64	830	531,2	
-		0	0	
-harina 0000 x 25kgr	0,96	784	752,64	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-polvo hornear	0,03	4000	120	
-huevos	4	200	800	
-Chocolate negro semiamargo Alpino x 1kgr	0,45	10000	4500	
-		0	0	
-		0	0	
-azucar impalpable	0,1	1970	197	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Galletas super chocolate			457,5776	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,2	9190	1838	25
-azucar blanca x 10kgr	0,15	830	124,5	
-leche	0,25	1150	287,5	
-harina 0000 x 25kgr	0,3	784	235,2	
-huevos	3	200	600	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-churros			123,408	
+Coffee alfajor			698,7752381	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,64	784	501,76	2,5
-azucar blanca x 10kgr	0,12	830	99,6	
-huevos	3	200	600	
-manteca pilon 	0,15	9190	1378,5	
-naranja 	0,05	2500	125	
-limon 	0,05	3500	175	
-leche	0,1	1150	115	
-levadura "levina" x 500gr	0,05	5600	280	
-crema pastelera chocolate	1	2836,25	2836,25	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,44	9190	4043,6	25
+White sugar x 10kgr	0,64	830	531,2	
+		0	0	
+0000 flour x 25kgr	0,96	784	752,64	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Baking powder	0,03	4000	120	
+Eggs	4	200	800	
+Semisweet dark chocolate Alpino x 1kgr	0,2	10000	2000	
+White chocolate Alpino x 1kg	0,24	10000	2400	
+Santa Maria cream	0,2	5940	1188	
+Powdered sugar	0,1	1970	197	
+Vanillin	0,003	432	1,296	
+Dulce de leche Mayol x 10kg	0,24	2464	591,36	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Chocolate and ganache cookies			524,80384	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,44	9190	4043,6	25
+White sugar x 10kgr	0,64	830	531,2	
+		0	0	
+0000 flour x 25kgr	0,96	784	752,64	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Baking powder	0,03	4000	120	
+Eggs	4	200	800	
+Semisweet dark chocolate Alpino x 1kgr	0,45	10000	4500	
+		0	0	
+		0	0	
+Powdered sugar	0,1	1970	197	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Super chocolate cookies			457,5776	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,2	9190	1838	25
+White sugar x 10kgr	0,15	830	124,5	
+Milk	0,25	1150	287,5	
+0000 flour x 25kgr	0,3	784	235,2	
+Eggs	3	200	600	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Churros			123,408	
+				
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,64	784	501,76	2,5
+White sugar x 10kgr	0,12	830	99,6	
+Eggs	3	200	600	
+Butter Pilon	0,15	9190	1378,5	
+Orange	0,05	2500	125	
+Lemon	0,05	3500	175	
+Milk	0,1	1150	115	
+Yeast "Levina" x 500gr	0,05	5600	280	
+Chocolate pastry cream	1	2836,25	2836,25	
 	0,07	0	0	
-molde rosca	3	250	750	
+Ring mold	3	250	750	
 		0	0	
-miel	0,03	4650	139,5	
-oporto 	0,015	2053,333333	30,8	
+Honey	0,03	4650	139,5	
+Port wine	0,015	2053,333333	30,8	
 	0,1	0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-rosca pascua			2812,564	
+Easter ring bread			2812,564	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	6
-azucar blanca x 10kgr	0,44	830	365,2	
-harina 0000 x 25kgr	0,375	784	294	
-huevos	3	200	600	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	6
+White sugar x 10kgr	0,44	830	365,2	
+0000 flour x 25kgr	0,375	784	294	
+Eggs	3	200	600	
 		0	0	
-polvo hornear	0,015	4000	60	
-azucar impalpable	0,24	1970	472,8	
-leche	0,25	1150	287,5	
-frutos rojos	0,15	22000	3300	
-coco rayado	0,05	3800	190	
-queso crema "lezama" x 3kg	0,09	5091,333333	458,22	
-		0	0	
-		0	0	
+Baking powder	0,015	4000	60	
+Powdered sugar	0,24	1970	472,8	
+Milk	0,25	1150	287,5	
+Red berries	0,15	22000	3300	
+Shredded coconut	0,05	3800	190	
+Cream cheese "Lezama" x 3kg	0,09	5091,333333	458,22	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-MINI frambuesa y coco			1387,536667	
+		0	0	
+		0	0	
+Mini raspberry and coconut			1387,536667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	6
-azucar blanca x 10kgr	0,44	830	365,2	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	6
+White sugar x 10kgr	0,44	830	365,2	
 	0	0	0	
-huevos	3	200	600	
-harina 0000 x 25kgr	0,375	784	294	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-Chocolate negro semiamargo Alpino x 1kgr	0,3	10000	3000	
-leche	0,28	1150	322	
-ganache de dulce de leche	0,25	4179,36	1044,84	
-crema santa maria	0,2	5940	1188	
+Eggs	3	200	600	
+0000 flour x 25kgr	0,375	784	294	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Semisweet dark chocolate Alpino x 1kgr	0,3	10000	3000	
+Milk	0,28	1150	322	
+Dulce de leche ganache	0,25	4179,36	1044,84	
+Santa Maria cream	0,2	5940	1188	
 		0	0	
 		0	0	
 		0	0	
@@ -814,15 +814,15 @@ crema santa maria	0,2	5940	1188
 		0	0	
 		0	0	
 		0	0	
-MINI chocolate			1551,59	
+Mini chocolate			1551,59	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,24	9190	2205,6	16
-harina 0000 x 25kgr	0,9	784	705,6	
-polvo hornear	0,02	4000	80	
-sal marina x 5kg	0,012	1320	15,84	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,24	9190	2205,6	16
+0000 flour x 25kgr	0,9	784	705,6	
+Baking powder	0,02	4000	80	
+Sea salt x 5kg	0,012	1320	15,84	
 roquefort 	0,28	12800	3584	
-leche	0,46	1150	529	
+Milk	0,46	1150	529	
 		0	0	
 		0	0	
 		0	0	
@@ -836,18 +836,18 @@ leche	0,46	1150	529
 		0	0	
 		0	0	
 		0	0	
-cookie roque y verdeo			445,0025	
+Roquefort and scallion cookie			445,0025	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	4
-azucar blanca x 10kgr	0,44	830	365,2	
-harina 0000 x 25kgr	0,375	784	294	
-huevos	6	200	1200	
-naranja 	0,2	2500	500	
-polvo hornear	0,015	4000	60	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-mani pelado 	0,06	1500	90	
-leche	0,23	1150	264,5	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	4
+White sugar x 10kgr	0,44	830	365,2	
+0000 flour x 25kgr	0,375	784	294	
+Eggs	6	200	1200	
+Orange	0,2	2500	500	
+Baking powder	0,015	4000	60	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Peeled peanuts	0,06	1500	90	
+Milk	0,23	1150	264,5	
 		0	0	
 		0	0	
 		0	0	
@@ -858,18 +858,18 @@ leche	0,23	1150	264,5
 		0	0	
 		0	0	
 		0	0	
-mini choco y naranja			1391,55	
+Mini choco and orange			1391,55	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	10
-azucar blanca x 10kgr	0,44	830	365,2	
-harina 0000 x 25kgr	0,375	784	294	
-huevos	3	200	600	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	10
+White sugar x 10kgr	0,44	830	365,2	
+0000 flour x 25kgr	0,375	784	294	
+Eggs	3	200	600	
 		0	0	
-polvo hornear	0,015	4000	60	
+Baking powder	0,015	4000	60	
 		0	0	
 		0	0	
-leche	0,25	1150	287,5	
+Milk	0,25	1150	287,5	
 	0,15	0	0	
 		0	0	
 		0	0	
@@ -880,21 +880,19 @@ leche	0,25	1150	287,5
 		0	0	
 		0	0	
 		0	0	
-mini limon			390,42	
+Mini lemon			390,42	
 				
-c	cantidad	costo	costo final	divisor
-manteca pilon 	0,17	9190	1562,3	5
-harina 0000 x 25kgr	0,225	784	176,4	
-azucar blanca x 10kgr	0,32	830	265,6	
-Nueces peladas x 1kg	0,05	15600	780	
-queso crema "lezama" x 3kg	0,08	5091,333333	407,3066667	
+c	quantity	cost	final cost	divisor
+Butter Pilon	0,17	9190	1562,3	5
+0000 flour x 25kgr	0,225	784	176,4	
+White sugar x 10kgr	0,32	830	265,6	
+Shelled walnuts x 1kg	0,05	15600	780	
+Cream cheese "Lezama" x 3kg	0,08	5091,333333	407,3066667	
 		0	0	
-huevos	4,00	200	800	
-polvo hornear	0,007	4000	28	
-arenado	1,50	569,0214286	853,5321429	
-manzana verde	0,50	2000	1000	
-		0	0	
-		0	0	
+Eggs	4,00	200	800	
+Baking powder	0,007	4000	28	
+Streusel	1,50	569,0214286	853,5321429	
+Green apple	0,50	2000	1000	
 		0	0	
 		0	0	
 		0	0	
@@ -902,15 +900,17 @@ manzana verde	0,50	2000	1000
 		0	0	
 		0	0	
 		0	0	
-mini de manzana			1174,627762	
+		0	0	
+		0	0	
+Mini apple cake			1174,627762	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,44	9190	4043,6	24
-azucar blanca x 10kgr	0,54	830	448,2	
-harina 0000 x 25kgr	1	784	784	
-huevos	4	200	800	
-naranja 	0,25	2500	625	
-crema bariloche	8	4179,36	33434,88	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,44	9190	4043,6	24
+White sugar x 10kgr	0,54	830	448,2	
+0000 flour x 25kgr	1	784	784	
+Eggs	4	200	800	
+Orange	0,25	2500	625	
+Bariloche cream	8	4179,36	33434,88	
 		0	0	
 		0	0	
 		0	0	
@@ -924,77 +924,77 @@ crema bariloche	8	4179,36	33434,88
 		0	0	
 		0	0	
 		0	0	
-alfajor de naranja y choco			1672,32	
+Orange and choco alfajor			1672,32	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,6	9190	5514	30
-azucar blanca x 10kgr	0,2	830	166	
-miel	0,2	4650	930	
-huevos	4	200	800	
-harina 0000 x 25kgr	1	784	784	
-maicena	0,2	500	100	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-dulce de leche mayol x 10kg	1,5	2464	3696	
-crema caramelo 	3	959,775	2879,325	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,6	9190	5514	30
+White sugar x 10kgr	0,2	830	166	
+Honey	0,2	4650	930	
+Eggs	4	200	800	
+0000 flour x 25kgr	1	784	784	
+Cornstarch	0,2	500	100	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Dulce de leche Mayol x 10kg	1,5	2464	3696	
+Caramel cream	3	959,775	2879,325	
 		0	0	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-		0	0	
-		0	0	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
 		0	0	
 		0	0	
-alfajor caramelo			692,6059444	
+		0	0	
+		0	0	
+Caramel alfajor			692,6059444	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,6	9190	5514	30
-azucar blanca x 10kgr	0,6	830	498	
-miel	0,2	4650	930	
-huevos	4	200	800	
-harina 0000 x 25kgr	1	784	784	
-maicena	0,2	500	100	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-vainillin 	0,01	432	4,32	
-oporto 	0,01	2053,333333	20,53333333	
-crema santa maria	0,24	5940	1425,6	
-dulce de leche mayol x 10kg	0,3	2464	739,2	
-chocolate blanco Alpino x 1kg	0,24	10000	2400	
-frutos rojos	0,15	22000	3300	
-azucar impalpable	0,3	1970	591	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,6	9190	5514	30
+White sugar x 10kgr	0,6	830	498	
+Honey	0,2	4650	930	
+Eggs	4	200	800	
+0000 flour x 25kgr	1	784	784	
+Cornstarch	0,2	500	100	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Vanillin	0,01	432	4,32	
+Port wine	0,01	2053,333333	20,53333333	
+Santa Maria cream	0,24	5940	1425,6	
+Dulce de leche Mayol x 10kg	0,3	2464	739,2	
+White chocolate Alpino x 1kg	0,24	10000	2400	
+Red berries	0,15	22000	3300	
+Powdered sugar	0,3	1970	591	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-alfajor Primavera			579,8884444	
+Spring alfajor			579,8884444	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,24	9190	2205,6	50
-azucar blanca x 10kgr	0,1	830	83	
-miel	0,16	4650	744	
-huevos	4	200	800	
-harina 0000 x 25kgr	0,3	784	235,2	
-maicena	0,1	500	50	
-polvo hornear	0,01	4000	40	
-naranja 	0,1	2500	250	
-vainillin 	0,01	432	4,32	
-zanahoria	0,4	1000	400	
-chocolate blanco Alpino x 1kg	0,2	10000	2000	
-queso crema "lezama" x 3kg	0,23	5091,333333	1171,006667	
-azucar impalpable	0,1	1970	197	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,24	9190	2205,6	50
+White sugar x 10kgr	0,1	830	83	
+Honey	0,16	4650	744	
+Eggs	4	200	800	
+0000 flour x 25kgr	0,3	784	235,2	
+Cornstarch	0,1	500	50	
+Baking powder	0,01	4000	40	
+Orange	0,1	2500	250	
+Vanillin	0,01	432	4,32	
+Carrot	0,4	1000	400	
+White chocolate Alpino x 1kg	0,2	10000	2000	
+Cream cheese "Lezama" x 3kg	0,23	5091,333333	1171,006667	
+Powdered sugar	0,1	1970	197	
 		0	0	
-Nueces peladas x 1kg	0,1	15600	1560	
-		0	0	
-		0	0	
+Shelled walnuts x 1kg	0,1	15600	1560	
 		0	0	
 		0	0	
-alfajor carrot mini			194,8025333	
+		0	0	
+		0	0	
+Mini carrot alfajor			194,8025333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa frola	3	685,9028571	2057,708571	4
-dulce membrillo	0,7	2292	1604,4	
+ingredients	quantity	cost	final cost	divisor
+Pasta frola dough	3	685,9028571	2057,708571	4
+Quince paste	0,7	2292	1604,4	
 		0	0	
 		0	0	
 		0	0	
@@ -1012,15 +1012,15 @@ dulce membrillo	0,7	2292	1604,4
 		0	0	
 		0	0	
 		0	0	
-pastafrola			915,5271429	
+Pasta frola			915,5271429	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,255	9190	2343,45	2
-harina 0000 x 25kgr	0,345	784	270,48	
-azucar blanca x 10kgr	0,48	830	398,4	
-queso crema "lezama" x 3kg	0,12	5091,333333	610,96	
-manzana verde	0,7	2000	1400	
-huevos	6	200	1200	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,255	9190	2343,45	2
+0000 flour x 25kgr	0,345	784	270,48	
+White sugar x 10kgr	0,48	830	398,4	
+Cream cheese "Lezama" x 3kg	0,12	5091,333333	610,96	
+Green apple	0,7	2000	1400	
+Eggs	6	200	1200	
 		0	0	
 		0	0	
 		0	0	
@@ -1034,9 +1034,7 @@ huevos	6	200	1200
 		0	0	
 		0	0	
 		0	0	
-invertida de manzana			3111,645	
-				
-				
+Apple upside-down cake			3111,645	
 				
 				
 				
@@ -1052,57 +1050,17 @@ invertida de manzana			3111,645
 				
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina 5 * x 25kg	0,5	624	312	2
-harina 0000 x 25kgr	0,5	784	392	
-manteca pilon 	0,05	9190	459,5	
-sal marina x 5kg	0,02	1320	26,4	
-Aceite de girasol x 5lt	0,05	1750	87,5	
-leche	0,275	1150	316,25	
-azucar blanca x 10kgr	0,02	830	16,6	
-levadura "levina" x 500gr	0,04	5600	224	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-lactal molde			917,125	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,66	1422,8	939,048	1,7
-Harina 5 * x 25kg	0,36	624	224,64	
-sal marina x 5kg	0,024	1320	31,68	
-Masa Madre	0,15	711,4	106,71	
-mix de semillas	0,08	1714,75	137,18	
-agua red	0,765	0,05	0,03825	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-int molde			846,6448529	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,66	1422,8	939,048	3
-Harina 5 * x 25kg	0,36	624	224,64	
-sal marina x 5kg	0,024	1320	31,68	
-Masa Madre	0,15	711,4	106,71	
-mix de semillas	0,08	1714,75	137,18	
-agua red	0,765	0,05	0,03825	
+ingredients	quantity	cost	final cost	divisor
+5-star flour x 25kg	0,5	624	312	2
+0000 flour x 25kgr	0,5	784	392	
+Butter Pilon	0,05	9190	459,5	
+Sea salt x 5kg	0,02	1320	26,4	
+Sunflower oil x 5lt	0,05	1750	87,5	
+Milk	0,275	1150	316,25	
+White sugar x 10kgr	0,02	830	16,6	
+Yeast "Levina" x 500gr	0,04	5600	224	
 		0	0	
 		0	0	
 		0	0	
@@ -1114,17 +1072,15 @@ agua red	0,765	0,05	0,03825
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-		0	0	
-int barra			479,7654167	
+Sliced pan bread			917,125	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,66	1422,8	939,048	3
-Harina 5 * x 25kg	0,36	624	224,64	
-sal marina x 5kg	0,024	1320	31,68	
-Masa Madre	0,15	711,4	106,71	
-mix de semillas	0,08	1714,75	137,18	
-agua red	0,765	0,05	0,03825	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,66	1422,8	939,048	1,7
+5-star flour x 25kg	0,36	624	224,64	
+Sea salt x 5kg	0,024	1320	31,68	
+Sourdough starter	0,15	711,4	106,71	
+Seed mix	0,08	1714,75	137,18	
+Tap water	0,765	0,05	0,03825	
 		0	0	
 		0	0	
 		0	0	
@@ -1138,15 +1094,15 @@ agua red	0,765	0,05	0,03825
 		0	0	
 		0	0	
 		0	0	
-int molde chico			479,7654167	
+Whole wheat pan loaf			846,6448529	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,05	1422,8	71,14	4,4
-Harina 5 * x 25kg	0,8	624	499,2	
-sal marina x 5kg	0,02	1320	26,4	
-Masa Madre	0,3	711,4	213,42	
-levadura seca x 500gr	0,001	7180	7,18	
-agua red	0,6	0,05	0,03	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,66	1422,8	939,048	3
+5-star flour x 25kg	0,36	624	224,64	
+Sea salt x 5kg	0,024	1320	31,68	
+Sourdough starter	0,15	711,4	106,71	
+Seed mix	0,08	1714,75	137,18	
+Tap water	0,765	0,05	0,03825	
 		0	0	
 		0	0	
 		0	0	
@@ -1160,15 +1116,15 @@ agua red	0,6	0,05	0,03
 		0	0	
 		0	0	
 		0	0	
-blanco barra			185,7659091	
+Whole wheat loaf			479,7654167	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,05	1422,8	71,14	2
-Harina 5 * x 25kg	0,8	624	499,2	
-sal marina x 5kg	0,02	1320	26,4	
-Masa Madre	0,3	711,4	213,42	
-levadura seca x 500gr	0,001	7180	7,18	
-agua red	0,6	0,05	0,03	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,66	1422,8	939,048	3
+5-star flour x 25kg	0,36	624	224,64	
+Sea salt x 5kg	0,024	1320	31,68	
+Sourdough starter	0,15	711,4	106,71	
+Seed mix	0,08	1714,75	137,18	
+Tap water	0,765	0,05	0,03825	
 		0	0	
 		0	0	
 		0	0	
@@ -1182,20 +1138,64 @@ agua red	0,6	0,05	0,03
 		0	0	
 		0	0	
 		0	0	
-blanco hogaza			408,685	
+Small whole wheat pan loaf			479,7654167	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,05	1422,8	71,14	4
-Harina 5 * x 25kg	0,8	624	499,2	
-sal marina x 5kg	0,02	1320	26,4	
-Masa Madre	0,15	711,4	106,71	
-levadura seca x 500gr	0,001	7180	7,18	
-Aceite de oliva "yancanelo" x 5lt	0,05	14100	705	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,05	1422,8	71,14	4,4
+5-star flour x 25kg	0,8	624	499,2	
+Sea salt x 5kg	0,02	1320	26,4	
+Sourdough starter	0,3	711,4	213,42	
+Dry yeast x 500gr	0,001	7180	7,18	
+Tap water	0,6	0,05	0,03	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+White loaf			185,7659091	
+				
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,05	1422,8	71,14	2
+5-star flour x 25kg	0,8	624	499,2	
+Sea salt x 5kg	0,02	1320	26,4	
+Sourdough starter	0,3	711,4	213,42	
+Dry yeast x 500gr	0,001	7180	7,18	
+Tap water	0,6	0,05	0,03	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+White boule			408,685	
+				
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,05	1422,8	71,14	4
+5-star flour x 25kg	0,8	624	499,2	
+Sea salt x 5kg	0,02	1320	26,4	
+Sourdough starter	0,15	711,4	106,71	
+Dry yeast x 500gr	0,001	7180	7,18	
+Olive oil "Yancanelo" x 5lt	0,05	14100	705	
 roquefort 	0,06	12800	768	
-queso pategras 	0,1	10637	1063,7	
-regianito el gauchito	0,1	11190	1119	
-tomate perita	0,04	3000	120	
-agua red	0,65	0,05	0,0325	
+Pategras cheese	0,1	10637	1063,7	
+Reggianito "El Gauchito"	0,1	11190	1119	
+Roma tomatoes	0,04	3000	120	
+Tap water	0,65	0,05	0,0325	
 		0	0	
 		0	0	
 		0	0	
@@ -1204,17 +1204,17 @@ agua red	0,65	0,05	0,0325
 		0	0	
 		0	0	
 		0	0	
-focaccia porcion			1121,590625	
+Focaccia slice			1121,590625	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784		4
-harina 0000 x 25kgr	1	784	784	
-Aceite de girasol x 5lt	0,200	1750	350	
-huevos	4,000	200	800	
-agua red	0,800	0,05	0,04	
-sal marina x 5kg	0,040	1320	52,8	
-levadura "levina" x 500gr	0,024	5600	134,4	
-azucar blanca x 10kgr	0,200	830	166	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784		4
+0000 flour x 25kgr	1	784	784	
+Sunflower oil x 5lt	0,200	1750	350	
+Eggs	4,000	200	800	
+Tap water	0,800	0,05	0,04	
+Sea salt x 5kg	0,040	1320	52,8	
+Yeast "Levina" x 500gr	0,024	5600	134,4	
+White sugar x 10kgr	0,200	830	166	
 		0	0	
 		0	0	
 		0	0	
@@ -1225,17 +1225,17 @@ azucar blanca x 10kgr	0,200	830	166
 		0	0	
 		0	0	
 		0	0	
-trenza grande			767,81	
+Large braided bread			767,81	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	8 
-harina 0000 x 25kgr	1	784	784	
-Aceite de girasol x 5lt	0,200	1750	350	
-huevos	4,000	200	800	
-agua red	0,800	0,05	0,04	
-sal marina x 5kg	0,040	1320	52,8	
-levadura "levina" x 500gr	0,024	5600	134,4	
-azucar blanca x 10kgr	0,200	830	166	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	8 
+0000 flour x 25kgr	1	784	784	
+Sunflower oil x 5lt	0,200	1750	350	
+Eggs	4,000	200	800	
+Tap water	0,800	0,05	0,04	
+Sea salt x 5kg	0,040	1320	52,8	
+Yeast "Levina" x 500gr	0,024	5600	134,4	
+White sugar x 10kgr	0,200	830	166	
 		0	0	
 		0	0	
 		0	0	
@@ -1246,19 +1246,19 @@ azucar blanca x 10kgr	0,200	830	166
 		0	0	
 		0	0	
 		0	0	
-trenza chica			383,905	
+Small braided bread			383,905	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	24
-harina 0000 x 25kgr	1	784	784	
-Aceite de girasol x 5lt	0,200	1750	350	
-huevos	4,000	200	800	
-agua red	0,800	0,05	0,04	
-sal marina x 5kg	0,040	1320	52,8	
-levadura "levina" x 500gr	0,024	5600	134,4	
-azucar blanca x 10kgr	0,200	830	166	
-manteca pilon 	0,720	9190	6616,8	
-ajo 	0,5	2000	1000	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	24
+0000 flour x 25kgr	1	784	784	
+Sunflower oil x 5lt	0,200	1750	350	
+Eggs	4,000	200	800	
+Tap water	0,800	0,05	0,04	
+Sea salt x 5kg	0,040	1320	52,8	
+Yeast "Levina" x 500gr	0,024	5600	134,4	
+White sugar x 10kgr	0,200	830	166	
+Butter Pilon	0,720	9190	6616,8	
+Garlic	0,5	2000	1000	
 		0	0	
 		0	0	
 		0	0	
@@ -1268,16 +1268,16 @@ ajo 	0,5	2000	1000
 		0	0	
 		0	0	
 		0	0	
-pan de ajo			445,335	
+Garlic bread			445,335	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	2,125	1422,8	3023,45	5
-Harina 5 * x 25kg	0,3	624	187,2	
-levadura "levina" x 500gr	0,060	5600	336	
-agua red	1,850	0,05	0,0925	
-Aceite de girasol x 5lt	0,125	1750	218,75	
-sal marina x 5kg	0,045	1320	59,4	
-mix de semillas	0,150	1714,75	257,2125	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	2,125	1422,8	3023,45	5
+5-star flour x 25kg	0,3	624	187,2	
+Yeast "Levina" x 500gr	0,060	5600	336	
+Tap water	1,850	0,05	0,0925	
+Sunflower oil x 5lt	0,125	1750	218,75	
+Sea salt x 5kg	0,045	1320	59,4	
+Seed mix	0,150	1714,75	257,2125	
 		0	0	
 		0	0	
 		0	0	
@@ -1290,16 +1290,16 @@ mix de semillas	0,150	1714,75	257,2125
 		0	0	
 		0	0	
 		0	0	
-int salvado G			816,421	
+Bran wheat loaf (large)			816,421	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	2,125	1422,8	3023,45	10
-Harina 5 * x 25kg	0,3	624	187,2	
-levadura "levina" x 500gr	0,060	5600	336	
-agua red	1,850	0,05	0,0925	
-Aceite de girasol x 5lt	0,125	1750	218,75	
-sal marina x 5kg	0,045	1320	59,4	
-mix de semillas	0,150	1714,75	257,2125	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	2,125	1422,8	3023,45	10
+5-star flour x 25kg	0,3	624	187,2	
+Yeast "Levina" x 500gr	0,060	5600	336	
+Tap water	1,850	0,05	0,0925	
+Sunflower oil x 5lt	0,125	1750	218,75	
+Sea salt x 5kg	0,045	1320	59,4	
+Seed mix	0,150	1714,75	257,2125	
 		0	0	
 		0	0	
 		0	0	
@@ -1312,19 +1312,19 @@ mix de semillas	0,150	1714,75	257,2125
 		0	0	
 		0	0	
 		0	0	
-int salvado C			408,2105	
+Bran wheat loaf (small)			408,2105	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,1	1422,8	142,28	9
-Harina 5 * x 25kg	1,6	624	998,4	
-sal marina x 5kg	0,04	1320	52,8	
-levadura seca x 500gr	0,001	7180	7,18	
-Aceite de oliva "yancanelo" x 5lt	0,1	14100	1410	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,1	1422,8	142,28	9
+5-star flour x 25kg	1,6	624	998,4	
+Sea salt x 5kg	0,04	1320	52,8	
+Dry yeast x 500gr	0,001	7180	7,18	
+Olive oil "Yancanelo" x 5lt	0,1	14100	1410	
 				
 				
 				
 				
-agua red	1,35	0,05	0,0675	
+Tap water	1,35	0,05	0,0675	
 		0	0	
 		0	0	
 		0	0	
@@ -1333,14 +1333,14 @@ agua red	1,35	0,05	0,0675
 		0	0	
 		0	0	
 		0	0	
-ciabata			290,0808333	
+Ciabatta			290,0808333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina de centeno	0,51	3125	1593,75	1
-sal marina x 5kg	0,012	1320	15,84	
-agua red	0,45	0,05	0,0225	
-miel	0,05	4650	232,5	
-Masa Madre	0,1	711,4	71,14	
+ingredients	quantity	cost	final cost	divisor
+Rye flour	0,51	3125	1593,75	1
+Sea salt x 5kg	0,012	1320	15,84	
+Tap water	0,45	0,05	0,0225	
+Honey	0,05	4650	232,5	
+Sourdough starter	0,1	711,4	71,14	
 		0	0	
 				
 				
@@ -1355,18 +1355,18 @@ Masa Madre	0,1	711,4	71,14
 		0	0	
 		0	0	
 		0	0	
-molde centeno			1913,2525	
+Rye pan loaf			1913,2525	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 000	1	#N/A	#N/A	50
-harina 0000 x 25kgr	1	784	784	
-manteca pilon 	0,1	9190	919	
-Aceite de girasol x 5lt	0,1	1750	175	
-agua red	0,55	0,05	0,0275	
-leche	0,55	1150	632,5	
-azucar blanca x 10kgr	0,04			
-sal marina x 5kg	0,04			
-levadura "levina" x 500gr	0,04			
+ingredients	quantity	cost	final cost	divisor
+000 flour	1	#N/A	#N/A	50
+0000 flour x 25kgr	1	784	784	
+Butter Pilon	0,1	9190	919	
+Sunflower oil x 5lt	0,1	1750	175	
+Tap water	0,55	0,05	0,0275	
+Milk	0,55	1150	632,5	
+White sugar x 10kgr	0,04			
+Sea salt x 5kg	0,04			
+Yeast "Levina" x 500gr	0,04			
 				
 		0	0	
 		0	0	
@@ -1377,15 +1377,15 @@ levadura "levina" x 500gr	0,04
 		0	0	
 		0	0	
 		0	0	
-pancitos bici 1/50			#N/A	
+Mini buns 1/50			#N/A	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	10
-huevos	2	200	400	
-agua red	0,4	0,05	0,02	
-Aceite de girasol x 5lt	0,1	1750	175	
-azucar blanca x 10kgr	0,1	830	83	
-levadura "levina" x 500gr	0,04	5600	224	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	10
+Eggs	2	200	400	
+Tap water	0,4	0,05	0,02	
+Sunflower oil x 5lt	0,1	1750	175	
+White sugar x 10kgr	0,1	830	83	
+Yeast "Levina" x 500gr	0,04	5600	224	
 				
 				
 				
@@ -1399,14 +1399,14 @@ levadura "levina" x 500gr	0,04	5600	224
 		0	0	
 		0	0	
 		0	0	
-pebete			166,602	
+Pebete bun			166,602	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina espelta	0,51	4310	2198,1	1
-sal marina x 5kg	0,012	1320	15,84	
-agua red	0,5	0,05	0,025	
-miel	0,015	4650	69,75	
-Masa Madre	0,1	711,4	71,14	
+ingredients	quantity	cost	final cost	divisor
+Spelt flour	0,51	4310	2198,1	1
+Sea salt x 5kg	0,012	1320	15,84	
+Tap water	0,5	0,05	0,025	
+Honey	0,015	4650	69,75	
+Sourdough starter	0,1	711,4	71,14	
 		0	0	
 				
 				
@@ -1421,20 +1421,20 @@ Masa Madre	0,1	711,4	71,14
 		0	0	
 		0	0	
 		0	0	
-molde espelta			2354,855	
+Spelt pan loaf			2354,855	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,1	1422,8	142,28	3
-Harina 5 * x 25kg	1,6	624	998,4	
-sal marina x 5kg	0,04	1320	52,8	
-Masa Madre		711,4	0	
-levadura seca x 500gr	0,001	7180	7,18	
-Aceite de oliva "yancanelo" x 5lt	0,1	14100	1410	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,1	1422,8	142,28	3
+5-star flour x 25kg	1,6	624	998,4	
+Sea salt x 5kg	0,04	1320	52,8	
+Sourdough starter		711,4	0	
+Dry yeast x 500gr	0,001	7180	7,18	
+Olive oil "Yancanelo" x 5lt	0,1	14100	1410	
 				
 				
 				
 				
-agua red	1,35	0,05	0,0675	
+Tap water	1,35	0,05	0,0675	
 		0	0	
 		0	0	
 		0	0	
@@ -1443,20 +1443,20 @@ agua red	1,35	0,05	0,0675
 		0	0	
 		0	0	
 		0	0	
-panzote (biga)			870,2425	
+Panzote (biga)			870,2425	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,05	1422,8	71,14	8
-Harina 5 * x 25kg	0,8	624	499,2	
-sal marina x 5kg	0,02	1320	26,4	
-Masa Madre	0,15	711,4	106,71	
-levadura seca x 500gr	0,001	7180	7,18	
-Aceite de oliva "yancanelo" x 5lt	0,05	14100	705	
-tomate triturado  x 950l	0,15	1490	223,5	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,05	1422,8	71,14	8
+5-star flour x 25kg	0,8	624	499,2	
+Sea salt x 5kg	0,02	1320	26,4	
+Sourdough starter	0,15	711,4	106,71	
+Dry yeast x 500gr	0,001	7180	7,18	
+Olive oil "Yancanelo" x 5lt	0,05	14100	705	
+Crushed tomatoes x 950l	0,15	1490	223,5	
 		0	0	
-regianito el gauchito	0,1	11190	1119	
+Reggianito "El Gauchito"	0,1	11190	1119	
 		0	0	
-agua red	0,65	0,05	0,0325	
+Tap water	0,65	0,05	0,0325	
 		0	0	
 		0	0	
 		0	0	
@@ -1465,20 +1465,20 @@ agua red	0,65	0,05	0,0325
 		0	0	
 		0	0	
 		0	0	
-pizaccia			344,7703125	
+Pizaccia			344,7703125	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,425	1422,8	604,69	11,2
-Harina 5 * x 25kg	1,7	624	1060,8	
-sal marina x 5kg	0,06	1320	79,2	
-Masa Madre	0,15	711,4	106,71	
-levadura seca x 500gr	0,001	7180	7,18	
-harina de centeno	0,2125	3125	664,0625	
-Harina espelta	0,2125	4310	915,875	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,425	1422,8	604,69	11,2
+5-star flour x 25kg	1,7	624	1060,8	
+Sea salt x 5kg	0,06	1320	79,2	
+Sourdough starter	0,15	711,4	106,71	
+Dry yeast x 500gr	0,001	7180	7,18	
+Rye flour	0,2125	3125	664,0625	
+Spelt flour	0,2125	4310	915,875	
 		0	0	
 		0	0	
 		0	0	
-agua red	1,8	0,05	0,09	
+Tap water	1,8	0,05	0,09	
 		0	0	
 		0	0	
 		0	0	
@@ -1487,15 +1487,15 @@ agua red	1,8	0,05	0,09
 		0	0	
 		0	0	
 		0	0	
-multicereal barra			307,0185268	
+Multigrain loaf			307,0185268	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Integral Lilen	1	836	836	5
-Harina 5 * x 25kg	1,32	624	823,68	
-sal marina x 5kg	0,02	1320	26,4	
-levadura "levina" x 500gr	0,025	5600	140	
-agua red	1,5	0,05	0,075	
-miel	0,1	4650	465	
+ingredients	quantity	cost	final cost	divisor
+Lilen whole wheat	1	836	836	5
+5-star flour x 25kg	1,32	624	823,68	
+Sea salt x 5kg	0,02	1320	26,4	
+Yeast "Levina" x 500gr	0,025	5600	140	
+Tap water	1,5	0,05	0,075	
+Honey	0,1	4650	465	
 		0	0	
 		0	0	
 		0	0	
@@ -1509,7 +1509,7 @@ miel	0,1	4650	465
 		0	0	
 		0	0	
 		0	0	
-integral poli			458,231	
+Poli whole wheat			458,231	
 				
 				
 				
@@ -1518,18 +1518,18 @@ integral poli			458,231
 				
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,425	1422,8	604,69	5
-Harina 5 * x 25kg	1,7	624	1060,8	
-sal marina x 5kg	0,06	1320	79,2	
-Masa Madre	0,15	711,4	106,71	
-levadura seca x 500gr	0,001	7180	7,18	
-harina de centeno	0,2125	3125	664,0625	
-Harina espelta	0,2125	4310	915,875	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,425	1422,8	604,69	5
+5-star flour x 25kg	1,7	624	1060,8	
+Sea salt x 5kg	0,06	1320	79,2	
+Sourdough starter	0,15	711,4	106,71	
+Dry yeast x 500gr	0,001	7180	7,18	
+Rye flour	0,2125	3125	664,0625	
+Spelt flour	0,2125	4310	915,875	
 		0	0	
 		0	0	
 		0	0	
-agua red	1,8	0,05	0,09	
+Tap water	1,8	0,05	0,09	
 		0	0	
 		0	0	
 		0	0	
@@ -1538,12 +1538,12 @@ agua red	1,8	0,05	0,09
 		0	0	
 		0	0	
 		0	0	
-multicereal hogaza			687,7215	
+Multigrain boule			687,7215	
 				
 				
 				
 				
-tartas		promedio ->	1460,562398	
+Tarts		average ->	1460,562398	
 				
 				
 				
@@ -1551,15 +1551,15 @@ tartas		promedio ->	1460,562398
 				
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-queso cremoso "punta de agua"	0,06	6275	376,5	1
-queso crema "lezama" x 3kg	0,03	5091,333333	152,74	
-huevos	0,5	200	100	
-zapallito zukini	0,1	2000	200	
-Masa tartas	1	122,482398	122,482398	
-zanahoria	0,100	1000	100	
-lata de choclo	0,040	3375	135	
-cebolla blanca	0,100	700	70	
+ingredients	quantity	cost	final cost	divisor
+Soft cheese "Punta de Agua"	0,06	6275	376,5	1
+Cream cheese "Lezama" x 3kg	0,03	5091,333333	152,74	
+Eggs	0,5	200	100	
+Zucchini	0,1	2000	200	
+Tart dough	1	122,482398	122,482398	
+Carrot	0,100	1000	100	
+Canned corn	0,040	3375	135	
+White onion	0,100	700	70	
 		0	0	
 		0	0	
 		0	0	
@@ -1571,12 +1571,12 @@ cebolla blanca	0,100	700	70
 		0	0	
 		0	0	
 		0	0	
-tarta vegetales			1256,722398	
+Vegetable tart			1256,722398	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Masa tartas	1	122,482398	122,482398	1
-queso cremoso "punta de agua"	0,2	6275	1255	
-tomate perita	0,1	3000	300	
+ingredients	quantity	cost	final cost	divisor
+Tart dough	1	122,482398	122,482398	1
+Soft cheese "Punta de Agua"	0,2	6275	1255	
+Roma tomatoes	0,1	3000	300	
 		0	0	
 		0	0	
 		0	0	
@@ -1593,12 +1593,12 @@ tomate perita	0,1	3000	300
 		0	0	
 		0	0	
 		0	0	
-tarta tomate			1677,482398	
+Tomato tart			1677,482398	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Masa tartas	1	122,482398	122,482398	1
-queso cremoso "punta de agua"	0,2	6275	1255	
-cebolla blanca	0,1	700	70	
+ingredients	quantity	cost	final cost	divisor
+Tart dough	1	122,482398	122,482398	1
+Soft cheese "Punta de Agua"	0,2	6275	1255	
+White onion	0,1	700	70	
 		0	0	
 		0	0	
 		0	0	
@@ -1615,15 +1615,15 @@ cebolla blanca	0,1	700	70
 		0	0	
 		0	0	
 		0	0	
-tarta cebolla			1447,482398	
+Onion tart			1447,482398	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,2	9190	1838	12
-queso crema "lezama" x 3kg	0,2	5091,333333	1018,266667	
-leche	0,1	1150	115	
-jamon coc.nat.mont.v	0,35	8100	2835	
-queso de maquina cayelac	0,8	10700	8560	
-miga	6,000	780	4680	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,2	9190	1838	12
+Cream cheese "Lezama" x 3kg	0,2	5091,333333	1018,266667	
+Milk	0,1	1150	115	
+Cooked ham (natural)	0,35	8100	2835	
+Deli cheese Cayelac	0,8	10700	8560	
+Crustless bread	6,000	780	4680	
 		0	0	
 		0	0	
 		0	0	
@@ -1637,12 +1637,12 @@ miga	6,000	780	4680
 		0	0	
 		0	0	
 		0	0	
-sandwich miga			1587,188889	
+Crustless sandwich			1587,188889	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-cabutia	1,5	1000	1500	1
-canela	0,01	8400	84	
+ingredients	quantity	cost	final cost	divisor
+Kabocha squash	1,5	1000	1500	1
+Cinnamon	0,01	8400	84	
 		0	0	
 		0	0	
 		0	0	
@@ -1660,15 +1660,15 @@ canela	0,01	8400	84
 		0	0	
 		0	0	
 		0	0	
-Pure calabaza			1584	
+Pumpkin puree			1584	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,8	784	627,2	9,8
-agua red	0,4	0,05	0,02	
-Harina integral  x 25kgr	0,2	1422,8	284,56	
-Aceite de girasol x 5lt	0,140	1750	245	
-sal marina x 5kg	0,020	1320	26,4	
-mix de semillas	0,010	1714,75	17,1475	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,8	784	627,2	9,8
+Tap water	0,4	0,05	0,02	
+Whole wheat flour x 25kgr	0,2	1422,8	284,56	
+Sunflower oil x 5lt	0,140	1750	245	
+Sea salt x 5kg	0,020	1320	26,4	
+Seed mix	0,010	1714,75	17,1475	
 		0	0	
 		0	0	
 		0	0	
@@ -1682,11 +1682,11 @@ mix de semillas	0,010	1714,75	17,1475
 		0	0	
 		0	0	
 		0	0	
-masa tartas			122,482398	
+Tart dough			122,482398	
 				
-ingredientes	cantidad	costo	costo final	divisor
-cafe	0,015	24000	360	1
-agua bidon	0,125	#N/A	#N/A	
+ingredients	quantity	cost	final cost	divisor
+Coffee	0,015	24000	360	1
+Bottled water	0,125	#N/A	#N/A	
 		0	0	
 		0	0	
 		0	0	
@@ -1704,13 +1704,13 @@ agua bidon	0,125	#N/A	#N/A
 		0	0	
 		0	0	
 		0	0	
-cafe			#N/A	
+Coffee			#N/A	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,12	784	94,08	1
-azucar blanca x 10kgr	0,12	830	99,6	
-huevos	6	200	1200	
-miel	0,04	4650	186	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,12	784	94,08	1
+White sugar x 10kgr	0,12	830	99,6	
+Eggs	6	200	1200	
+Honey	0,04	4650	186	
 		0	0	
 		0	0	
 		0	0	
@@ -1726,13 +1726,13 @@ miel	0,04	4650	186
 		0	0	
 		0	0	
 		0	0	
-pionono basico			1579,68	
+Basic swiss roll			1579,68	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	6	200	1200	1
-harina 0000 x 25kgr	0,12	784	94,08	
-azucar blanca x 10kgr	0,12	830	99,6	
-vainillin 	0,01	432	4,32	
+ingredients	quantity	cost	final cost	divisor
+Eggs	6	200	1200	1
+0000 flour x 25kgr	0,12	784	94,08	
+White sugar x 10kgr	0,12	830	99,6	
+Vanillin	0,01	432	4,32	
 		0	0	
 		0	0	
 		0	0	
@@ -1748,14 +1748,14 @@ vainillin 	0,01	432	4,32
 		0	0	
 		0	0	
 		0	0	
-bizcochuelo basico			1398	
+Basic sponge cake			1398	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	6	200	1200	1
-limon 	0,5	3500	1750	
-azucar blanca x 10kgr	0,25	830	207,5	
-manteca pilon 	0,15	9190	1378,5	
-maicena	0,022	500	11	
+ingredients	quantity	cost	final cost	divisor
+Eggs	6	200	1200	1
+Lemon	0,5	3500	1750	
+White sugar x 10kgr	0,25	830	207,5	
+Butter Pilon	0,15	9190	1378,5	
+Cornstarch	0,022	500	11	
 		0	0	
 		0	0	
 		0	0	
@@ -1770,13 +1770,13 @@ maicena	0,022	500	11
 		0	0	
 		0	0	
 		0	0	
-crema de limon			4547	
+Lemon cream			4547	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	6	200	1200	1
-leche	0,45	1150	517,5	
-azucar blanca x 10kgr	0,125	830	103,75	
-maicena	0,03	500	15	
+ingredients	quantity	cost	final cost	divisor
+Eggs	6	200	1200	1
+Milk	0,45	1150	517,5	
+White sugar x 10kgr	0,125	830	103,75	
+Cornstarch	0,03	500	15	
 		0	0	
 		0	0	
 		0	0	
@@ -1792,14 +1792,14 @@ maicena	0,03	500	15
 		0	0	
 		0	0	
 		0	0	
-crema pastelera			1836,25	
+Pastry cream			1836,25	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	6	200	1200	1
-leche	0,45	1150	517,5	
-azucar blanca x 10kgr	0,125	830	103,75	
-maicena	0,03	500	15	
-Chocolate negro semiamargo Alpino x 1kgr	0,1	10000	1000	
+ingredients	quantity	cost	final cost	divisor
+Eggs	6	200	1200	1
+Milk	0,45	1150	517,5	
+White sugar x 10kgr	0,125	830	103,75	
+Cornstarch	0,03	500	15	
+Semisweet dark chocolate Alpino x 1kgr	0,1	10000	1000	
 		0	0	
 		0	0	
 		0	0	
@@ -1814,15 +1814,15 @@ Chocolate negro semiamargo Alpino x 1kgr	0,1	10000	1000
 		0	0	
 		0	0	
 		0	0	
-crema pastelera chocolate			2836,25	
+Chocolate pastry cream			2836,25	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	5	200	1000	1
-cafe	0,005	24000	120	
-azucar blanca x 10kgr	0,1	830	83	
-crema santa maria	0,15	5940	891	
-queso crema "lezama" x 3kg	0,13	5091,333333	661,8733333	
-gelatina sin sabor	0,005	58500	292,5	
+ingredients	quantity	cost	final cost	divisor
+Eggs	5	200	1000	1
+Coffee	0,005	24000	120	
+White sugar x 10kgr	0,1	830	83	
+Santa Maria cream	0,15	5940	891	
+Cream cheese "Lezama" x 3kg	0,13	5091,333333	661,8733333	
+Unflavored gelatin	0,005	58500	292,5	
 		0	0	
 		0	0	
 		0	0	
@@ -1836,14 +1836,14 @@ gelatina sin sabor	0,005	58500	292,5
 		0	0	
 		0	0	
 		0	0	
-sabayon de cafe			3048,373333	
+Coffee sabayon			3048,373333	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	3	200	600	11
-harina 0000 x 25kgr	0,75	784	588	
-azucar blanca x 10kgr	0,405	830	336,15	
-manteca pilon 	0,33	9190	3032,7	
+ingredients	quantity	cost	final cost	divisor
+Eggs	3	200	600	11
+0000 flour x 25kgr	0,75	784	588	
+White sugar x 10kgr	0,405	830	336,15	
+Butter Pilon	0,33	9190	3032,7	
 		0	0	
 		0	0	
 		0	0	
@@ -1859,12 +1859,12 @@ manteca pilon 	0,33	9190	3032,7
 		0	0	
 		0	0	
 		0	0	
-masa sucre			414,2590909	
+Sweet pastry dough			414,2590909	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,475	784	372,4	7
-azucar blanca x 10kgr	0,475	830	394,25	
-manteca pilon 	0,35	9190	3216,5	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,475	784	372,4	7
+White sugar x 10kgr	0,475	830	394,25	
+Butter Pilon	0,35	9190	3216,5	
 		0	0	
 		0	0	
 		0	0	
@@ -1880,11 +1880,11 @@ manteca pilon 	0,35	9190	3216,5
 		0	0	
 		0	0	
 		0	0	
-arenado			569,0214286	
+Streusel			569,0214286	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Chocolate negro semiamargo Alpino x 1kgr	0,35	10000	3500	1
-Aceite de girasol x 5lt	0,015	1750	26,25	
+ingredients	quantity	cost	final cost	divisor
+Semisweet dark chocolate Alpino x 1kgr	0,35	10000	3500	1
+Sunflower oil x 5lt	0,015	1750	26,25	
 		0	0	
 		0	0	
 		0	0	
@@ -1902,12 +1902,12 @@ Aceite de girasol x 5lt	0,015	1750	26,25
 		0	0	
 		0	0	
 		0	0	
-baño chocolate			3526,25	
+Chocolate glaze			3526,25	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Chocolate negro semiamargo Alpino x 1kgr	0,24	10000	2400	1
-crema santa maria	0,200	5940	1188	
-dulce de leche mayol x 10kg	0,24	2464	591,36	
+ingredients	quantity	cost	final cost	divisor
+Semisweet dark chocolate Alpino x 1kgr	0,24	10000	2400	1
+Santa Maria cream	0,200	5940	1188	
+Dulce de leche Mayol x 10kg	0,24	2464	591,36	
 		0	0	
 		0	0	
 		0	0	
@@ -1924,12 +1924,12 @@ dulce de leche mayol x 10kg	0,24	2464	591,36
 		0	0	
 		0	0	
 		0	0	
-crema bariloche			4179,36	
+Bariloche cream			4179,36	
 				
-ingredientes	cantidad	costo	costo final	divisor
-azucar blanca x 10kgr	0,12	830	99,6	4
-gelatina sin sabor	0,003	58500	175,5	
-crema santa maria	0,6	5940	3564	
+ingredients	quantity	cost	final cost	divisor
+White sugar x 10kgr	0,12	830	99,6	4
+Unflavored gelatin	0,003	58500	175,5	
+Santa Maria cream	0,6	5940	3564	
 		0	0	
 		0	0	
 		0	0	
@@ -1946,15 +1946,15 @@ crema santa maria	0,6	5940	3564
 		0	0	
 		0	0	
 		0	0	
-crema caramelo 			959,775	
+Caramel cream			959,775	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	2	200	400	7
-harina 0000 x 25kgr	0,48	784	376,32	
-azucar blanca x 10kgr	0,3	830	249	
-manteca pilon 	0,4	9190	3676	
-maicena	0,12	500	60	
-polvo hornear	0,01	4000	40	
+ingredients	quantity	cost	final cost	divisor
+Eggs	2	200	400	7
+0000 flour x 25kgr	0,48	784	376,32	
+White sugar x 10kgr	0,3	830	249	
+Butter Pilon	0,4	9190	3676	
+Cornstarch	0,12	500	60	
+Baking powder	0,01	4000	40	
 		0	0	
 		0	0	
 		0	0	
@@ -1968,7 +1968,7 @@ polvo hornear	0,01	4000	40
 		0	0	
 		0	0	
 		0	0	
-masa frola			685,9028571	
+Pasta frola dough			685,9028571	
 				
 				
 				
@@ -1977,13 +1977,13 @@ masa frola			685,9028571
 				
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-queso crema "lezama" x 3kg	0,4	5091,333333	2036,533333	1
-crema santa maria	0,2	5940	1188	
-azucar blanca x 10kgr	0,1	830	83	
-frutos rojos	0,15	22000	3300	
-chocolate blanco Alpino x 1kg	0,15	10000	1500	
-pionono basico	1	1579,68	1579,68	
+ingredients	quantity	cost	final cost	divisor
+Cream cheese "Lezama" x 3kg	0,4	5091,333333	2036,533333	1
+Santa Maria cream	0,2	5940	1188	
+White sugar x 10kgr	0,1	830	83	
+Red berries	0,15	22000	3300	
+White chocolate Alpino x 1kg	0,15	10000	1500	
+Basic swiss roll	1	1579,68	1579,68	
 		0	0	
 		0	0	
 		0	0	
@@ -1997,15 +1997,15 @@ pionono basico	1	1579,68	1579,68
 		0	0	
 		0	0	
 		0	0	
-pionono mascarpone			9687,213333	
+Mascarpone swiss roll			9687,213333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-crema santa maria	0,4	5940	2376	1
-azucar blanca x 10kgr	0,02	830	16,6	
-Chocolate negro semiamargo Alpino x 1kgr	0,25	10000	2500	
-dulce de leche mayol x 10kg	0,55	2464	1355,2	
-durazno 	0,2	4000	800	
-bizcochuelo basico	1	1398	1398	
+ingredients	quantity	cost	final cost	divisor
+Santa Maria cream	0,4	5940	2376	1
+White sugar x 10kgr	0,02	830	16,6	
+Semisweet dark chocolate Alpino x 1kgr	0,25	10000	2500	
+Dulce de leche Mayol x 10kg	0,55	2464	1355,2	
+Peach	0,2	4000	800	
+Basic sponge cake	1	1398	1398	
 		0	0	
 		0	0	
 		0	0	
@@ -2019,43 +2019,43 @@ bizcochuelo basico	1	1398	1398
 		0	0	
 		0	0	
 		0	0	
-bizcochuelo ddl, crema  y durazno			8445,8	
+Sponge cake ddl, cream and peach			8445,8	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,5	9190	4595	2
-harina 0000 x 25kgr	0,75	784	588	
-azucar blanca x 10kgr	0,5	830	415	
-oporto 	0,2	2053,333333	410,6666667	
-huevos	10	200	2000	
-miel	0,06	4650	279	
-polvo hornear	0,04	4000	160	
-pasas de uva 	0,2	3900	780	
-Nueces peladas x 1kg	0,175	15600	2730	
-avellanas	0,1	18500	1850	
-almendras	0,1	19500	1950	
-Chocolate negro semiamargo Alpino x 1kgr	0,25	10000	2500	
-dulce de leche mayol x 10kg	0,15	2464	369,6	
-chocolate blanco Alpino x 1kg	0,1	10000	1000	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,5	9190	4595	2
+0000 flour x 25kgr	0,75	784	588	
+White sugar x 10kgr	0,5	830	415	
+Port wine	0,2	2053,333333	410,6666667	
+Eggs	10	200	2000	
+Honey	0,06	4650	279	
+Baking powder	0,04	4000	160	
+Raisins	0,2	3900	780	
+Shelled walnuts x 1kg	0,175	15600	2730	
+Hazelnuts	0,1	18500	1850	
+Almonds	0,1	19500	1950	
+Semisweet dark chocolate Alpino x 1kgr	0,25	10000	2500	
+Dulce de leche Mayol x 10kg	0,15	2464	369,6	
+White chocolate Alpino x 1kg	0,1	10000	1000	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-budin ingles			9813,633333	
+English fruitcake			9813,633333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,4	9190	3676	1
-harina 0000 x 25kgr	0,56	784	439,04	
-azucar blanca x 10kgr	0,4	830	332	
-oporto 	0,12	2053,333333	246,4	
-huevos	6	200	1200	
-miel	0,06	4650	279	
-polvo hornear	0,04	4000	160	
-Chocolate negro semiamargo Alpino x 1kgr	0,4	10000	4000	
-Nueces peladas x 1kg	0,3	15600	4680	
-huevos	2	200	400	
-azucar blanca x 10kgr	0,1	830	83	
-manteca pilon 	0,11	9190	1010,9	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,4	9190	3676	1
+0000 flour x 25kgr	0,56	784	439,04	
+White sugar x 10kgr	0,4	830	332	
+Port wine	0,12	2053,333333	246,4	
+Eggs	6	200	1200	
+Honey	0,06	4650	279	
+Baking powder	0,04	4000	160	
+Semisweet dark chocolate Alpino x 1kgr	0,4	10000	4000	
+Shelled walnuts x 1kg	0,3	15600	4680	
+Eggs	2	200	400	
+White sugar x 10kgr	0,1	830	83	
+Butter Pilon	0,11	9190	1010,9	
 		0	0	
 		0	0	
 		0	0	
@@ -2063,7 +2063,7 @@ manteca pilon 	0,11	9190	1010,9
 		0	0	
 		0	0	
 		0	0	
-budin hamburgues			16506,34	
+Hamburg loaf cake			16506,34	
 				
 				
 				
@@ -2072,12 +2072,12 @@ budin hamburgues			16506,34
 				
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-dulce de leche mayol x 10kg	0,35	2464	862,4	
-crema santa maria	0,3	5940	1782	
-Chocolate negro semiamargo Alpino x 1kgr	0,35	10000	3500	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Dulce de leche Mayol x 10kg	0,35	2464	862,4	
+Santa Maria cream	0,3	5940	1782	
+Semisweet dark chocolate Alpino x 1kgr	0,35	10000	3500	
 		0	0	
 		0	0	
 		0	0	
@@ -2092,16 +2092,16 @@ Chocolate negro semiamargo Alpino x 1kgr	0,35	10000	3500
 		0	0	
 		0	0	
 		0	0	
-bizcochuelo con crema bariloche			7839,4	
+Sponge cake with Bariloche cream			7839,4	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,25	784	196	6
-manteca pilon 	0,13	9190	1194,7	
-azucar blanca x 10kgr	0,765	830	634,95	
-limon 	0,2	3500	700	
-maicena	0,035	500	17,5	
-huevos	5	200	1000	
-agua red	0,23	0,05	0,0115	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,25	784	196	6
+Butter Pilon	0,13	9190	1194,7	
+White sugar x 10kgr	0,765	830	634,95	
+Lemon	0,2	3500	700	
+Cornstarch	0,035	500	17,5	
+Eggs	5	200	1000	
+Tap water	0,23	0,05	0,0115	
 		0	0	
 		0	0	
 		0	0	
@@ -2114,14 +2114,14 @@ agua red	0,23	0,05	0,0115
 		0	0	
 		0	0	
 		0	0	
-lemon pie			623,86025	
+Lemon pie			623,86025	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	7	200	1400	6
-harina 0000 x 25kgr	0,5	784	392	
-dulce de leche mayol x 10kg	1	2464	2464	
-manteca pilon 	0,02	9190	183,8	
-azucar blanca x 10kgr	0,6	830	498	
+ingredients	quantity	cost	final cost	divisor
+Eggs	7	200	1400	6
+0000 flour x 25kgr	0,5	784	392	
+Dulce de leche Mayol x 10kg	1	2464	2464	
+Butter Pilon	0,02	9190	183,8	
+White sugar x 10kgr	0,6	830	498	
 		0	0	
 		0	0	
 		0	0	
@@ -2136,14 +2136,14 @@ azucar blanca x 10kgr	0,6	830	498
 		0	0	
 		0	0	
 		0	0	
-rogel			822,9666667	
+Rogel			822,9666667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	7	200	1400	72
-harina 0000 x 25kgr	0,5	784	392	
-dulce de leche mayol x 10kg	1	2464	2464	
-manteca pilon 	0,02	9190	183,8	
-azucar blanca x 10kgr	0,6	830	498	
+ingredients	quantity	cost	final cost	divisor
+Eggs	7	200	1400	72
+0000 flour x 25kgr	0,5	784	392	
+Dulce de leche Mayol x 10kg	1	2464	2464	
+Butter Pilon	0,02	9190	183,8	
+White sugar x 10kgr	0,6	830	498	
 		0	0	
 		0	0	
 		0	0	
@@ -2158,16 +2158,16 @@ azucar blanca x 10kgr	0,6	830	498
 		0	0	
 		0	0	
 		0	0	
-rogelito			68,58055556	
+Mini rogel			68,58055556	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1	414,2590909	414,2590909	1
-arenado	1	569,0214286	569,0214286	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1	414,2590909	414,2590909	1
+Streusel	1	569,0214286	569,0214286	
 		0	0	
 		0	0	
 		0	0	
-manzana verde	0,25	2000	500	
-crema pastelera	0,1	1836,25	183,625	
+Green apple	0,25	2000	500	
+Pastry cream	0,1	1836,25	183,625	
 		0	0	
 		0	0	
 		0	0	
@@ -2180,16 +2180,16 @@ crema pastelera	0,1	1836,25	183,625
 		0	0	
 		0	0	
 		0	0	
-mble manzana individual			1666,905519	
+Individual apple crumble			1666,905519	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	3	414,2590909	1242,777273	3
-arenado	3	569,0214286	1707,064286	
-manzana verde	0,3	2000	600	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	3	414,2590909	1242,777273	3
+Streusel	3	569,0214286	1707,064286	
+Green apple	0,3	2000	600	
 		0	0	
-ciruela	0,5	3500	1750	
+Plum	0,5	3500	1750	
 		0	0	
-crema pastelera	0,3	1836,25	550,875	
+Pastry cream	0,3	1836,25	550,875	
 		0	0	
 		0	0	
 		0	0	
@@ -2202,39 +2202,39 @@ crema pastelera	0,3	1836,25	550,875
 		0	0	
 		0	0	
 		0	0	
-mble ciruela y pastelera			1950,238853	
+Plum and custard crumble			1950,238853	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,5	784	392	1
-polvo hornear	0,02	4000	80	
-cacao en polvo amargo mezcla promedio	0,045	9900	445,5	
-manteca pilon 	0,333	9190	3060,27	
-azucar blanca x 10kgr	0,44	830	365,2	
-huevos	3	200	600	
-naranja 	0,2	2500	500	
-colorante rojo carmin	0,007	106666,6667	746,6666667	
-leche	0,495	1150	569,25	
-limon 	0,1	3500	350	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,5	784	392	1
+Baking powder	0,02	4000	80	
+Unsweetened cocoa powder (avg blend)	0,045	9900	445,5	
+Butter Pilon	0,333	9190	3060,27	
+White sugar x 10kgr	0,44	830	365,2	
+Eggs	3	200	600	
+Orange	0,2	2500	500	
+Carmine red food coloring	0,007	106666,6667	746,6666667	
+Milk	0,495	1150	569,25	
+Lemon	0,1	3500	350	
 		0	0	
-queso crema "lezama" x 3kg	0,8	5091,333333	4073,066667	
-manteca pilon 	0,38	9190	3492,2	
-azucar impalpable	0,38	1970	748,6	
+Cream cheese "Lezama" x 3kg	0,8	5091,333333	4073,066667	
+Butter Pilon	0,38	9190	3492,2	
+Powdered sugar	0,38	1970	748,6	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-torta red velvet			15422,75333	
+Red velvet cake			15422,75333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,03	784	23,52	4
-azucar blanca x 10kgr	0,15	830	124,5	
-manteca pilon 	0,05	9190	459,5	
-huevos	2	200	400	
-dulce de leche mayol x 10kg	0,5	2464	1232	
-coco rayado	0,13	3800	494	
-polvo hornear	0,04	4000	160	
-masa frola	2	685,9028571	1371,805714	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,03	784	23,52	4
+White sugar x 10kgr	0,15	830	124,5	
+Butter Pilon	0,05	9190	459,5	
+Eggs	2	200	400	
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
+Shredded coconut	0,13	3800	494	
+Baking powder	0,04	4000	160	
+Pasta frola dough	2	685,9028571	1371,805714	
 		0	0	
 		0	0	
 		0	0	
@@ -2246,16 +2246,16 @@ masa frola	2	685,9028571	1371,805714
 		0	0	
 		0	0	
 		0	0	
-tarta de coco y ddl			1066,331429	
+Coconut and ddl tart			1066,331429	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,04	784	31,36	6
-azucar blanca x 10kgr	0,15	830	124,5	
-huevos	6	200	1200	
-queso crema "lezama" x 3kg	0,6	5091,333333	3054,8	
-crema santa maria	0,45	5940	2673	
-gelatina sin sabor	0,015	58500	877,5	
-frutos rojos	0,1	22000	2200	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,04	784	31,36	6
+White sugar x 10kgr	0,15	830	124,5	
+Eggs	6	200	1200	
+Cream cheese "Lezama" x 3kg	0,6	5091,333333	3054,8	
+Santa Maria cream	0,45	5940	2673	
+Unflavored gelatin	0,015	58500	877,5	
+Red berries	0,1	22000	2200	
 		0	0	
 		0	0	
 		0	0	
@@ -2268,14 +2268,14 @@ frutos rojos	0,1	22000	2200
 		0	0	
 		0	0	
 		0	0	
-cheesecake con FR			1693,526667	
+Cheesecake with berries			1693,526667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-dulce de leche mayol x 10kg	0,5	2464	1232	
-crema santa maria	0,25	5940	1485	
-azucar blanca x 10kgr	0,05	830	41,5	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
+Santa Maria cream	0,25	5940	1485	
+White sugar x 10kgr	0,05	830	41,5	
 		0	0	
 		0	0	
 		0	0	
@@ -2290,16 +2290,16 @@ azucar blanca x 10kgr	0,05	830	41,5
 		0	0	
 		0	0	
 		0	0	
-Bizcochuelo cumpleaños ddl y crema			4651,5	
+Birthday sponge cake ddl and cream			4651,5	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-crema santa maria	0,2	5940	1188	
-frutos rojos	0,075	22000	1650	
-azucar blanca x 10kgr	0,2	830	166	
-maicena	0,015	500	7,5	
-dulce de leche mayol x 10kg	0,15	2464	369,6	
-huevos	2	200	400	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Santa Maria cream	0,2	5940	1188	
+Red berries	0,075	22000	1650	
+White sugar x 10kgr	0,2	830	166	
+Cornstarch	0,015	500	7,5	
+Dulce de leche Mayol x 10kg	0,15	2464	369,6	
+Eggs	2	200	400	
 		0	0	
 		0	0	
 		0	0	
@@ -2312,16 +2312,16 @@ huevos	2	200	400
 		0	0	
 		0	0	
 		0	0	
-Bizcochuelo cumpleaños crema y FR			5179,1	
+Birthday sponge cake cream and berries			5179,1	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	3	414,2590909	1242,777273	3
-arenado	3	569,0214286	1707,064286	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	3	414,2590909	1242,777273	3
+Streusel	3	569,0214286	1707,064286	
 		0	0	
 		0	0	
-pera	0,5	2000	1000	
+Pear	0,5	2000	1000	
 		0	0	
-crema pastelera	0,3	1836,25	550,875	
+Pastry cream	0,3	1836,25	550,875	
 		0	0	
 		0	0	
 		0	0	
@@ -2334,17 +2334,17 @@ crema pastelera	0,3	1836,25	550,875
 		0	0	
 		0	0	
 		0	0	
-mble pera y pastelera			1500,238853	
+Pear and custard crumble			1500,238853	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Chocolate negro semiamargo Alpino x 1kgr	0,2	10000	2000	6
-huevos	6	200	1200	
-azucar blanca x 10kgr	0,11	830	91,3	
-manteca pilon 	0,01	9190	91,9	
-leche	0,125	1150	143,75	
-gelatina sin sabor	0,005	58500	292,5	
-Nueces peladas x 1kg	0,08	15600	1248	
-crema santa maria	0,15	5940	891	
+ingredients	quantity	cost	final cost	divisor
+Semisweet dark chocolate Alpino x 1kgr	0,2	10000	2000	6
+Eggs	6	200	1200	
+White sugar x 10kgr	0,11	830	91,3	
+Butter Pilon	0,01	9190	91,9	
+Milk	0,125	1150	143,75	
+Unflavored gelatin	0,005	58500	292,5	
+Shelled walnuts x 1kg	0,08	15600	1248	
+Santa Maria cream	0,15	5940	891	
 		0	0	
 		0	0	
 		0	0	
@@ -2356,15 +2356,15 @@ crema santa maria	0,15	5940	891
 		0	0	
 		0	0	
 		0	0	
-torta mousse de chocolate			993,075	
+Chocolate mousse cake			993,075	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1	414,2590909	414,2590909	1
-arenado	1	569,0214286	569,0214286	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1	414,2590909	414,2590909	1
+Streusel	1	569,0214286	569,0214286	
 		0	0	
 		0	0	
-frutos rojos	0,1	22000	2200	
-crema pastelera	0,1	1836,25	183,625	
+Red berries	0,1	22000	2200	
+Pastry cream	0,1	1836,25	183,625	
 		0	0	
 		0	0	
 		0	0	
@@ -2378,17 +2378,17 @@ crema pastelera	0,1	1836,25	183,625
 		0	0	
 		0	0	
 		0	0	
-mble pastelera y frutos rojos 			3366,905519	
+Custard and red berry crumble			3366,905519	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1	414,2590909	414,2590909	1
-arenado	1	569,0214286	569,0214286	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1	414,2590909	414,2590909	1
+Streusel	1	569,0214286	569,0214286	
 		0	0	
 		0	0	
 		0	0	
-Nueces peladas x 1kg	0,015	15600	234	
-coco rayado	0,01	3800	38	
-dulce membrillo	0,25	2292	573	
+Shelled walnuts x 1kg	0,015	15600	234	
+Shredded coconut	0,01	3800	38	
+Quince paste	0,25	2292	573	
 		0	0	
 		0	0	
 		0	0	
@@ -2400,18 +2400,18 @@ dulce membrillo	0,25	2292	573
 		0	0	
 		0	0	
 		0	0	
-mble membrillo individual			1828,280519	
+Individual quince crumble			1828,280519	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	3,7	414,2590909	1532,758636	2
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	3,7	414,2590909	1532,758636	2
 		0	0	
 		0	0	
-manteca pilon 	0,01	9190	91,9	
-azucar blanca x 10kgr	0,075	830	62,25	
-Ricota 	0,25	7200	1800	
-huevos	1	200	200	
-queso crema "lezama" x 3kg	0,1	5091,333333	509,1333333	
-maicena	0,02	500	10	
+Butter Pilon	0,01	9190	91,9	
+White sugar x 10kgr	0,075	830	62,25	
+Ricotta	0,25	7200	1800	
+Eggs	1	200	200	
+Cream cheese "Lezama" x 3kg	0,1	5091,333333	509,1333333	
+Cornstarch	0,02	500	10	
 		0	0	
 		0	0	
 		0	0	
@@ -2422,17 +2422,17 @@ maicena	0,02	500	10
 		0	0	
 		0	0	
 		0	0	
-ricota individual			2103,020985	
+Individual ricotta cake			2103,020985	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,4	9190	3676	21
-azucar blanca x 10kgr	0,16	830	132,8	
-azucar negra	0,16	1098	175,68	
-Nueces peladas x 1kg	0,15	15600	2340	
-Chocolate negro semiamargo Alpino x 1kgr	0,15	10000	1500	
-harina 0000 x 25kgr	0,64	784	501,76	
-huevos	4	200	800	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,4	9190	3676	21
+White sugar x 10kgr	0,16	830	132,8	
+Brown sugar	0,16	1098	175,68	
+Shelled walnuts x 1kg	0,15	15600	2340	
+Semisweet dark chocolate Alpino x 1kgr	0,15	10000	1500	
+0000 flour x 25kgr	0,64	784	501,76	
+Eggs	4	200	800	
 		0	0	
 		0	0	
 		0	0	
@@ -2445,17 +2445,17 @@ huevos	4	200	800
 		0	0	
 		0	0	
 		0	0	
-galleta choco y nuez			434,5828571	
+Choco and walnut cookie			434,5828571	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	0,75	1398	1048,5	1
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	0,75	1398	1048,5	1
 		0	0	
-dulce de leche mayol x 10kg	0,25	2464	616	
-crema santa maria	0,4	5940	2376	
-azucar blanca x 10kgr	0,1	830	83	
-frutos rojos	0,08	22000	1760	
-maicena	0,01	500	5	
-bandejas torta dorada N 28	1	250	250	
+Dulce de leche Mayol x 10kg	0,25	2464	616	
+Santa Maria cream	0,4	5940	2376	
+White sugar x 10kgr	0,1	830	83	
+Red berries	0,08	22000	1760	
+Cornstarch	0,01	500	5	
+Gold cake boards No. 28	1	250	250	
 		0	0	
 		0	0	
 		0	0	
@@ -2467,19 +2467,19 @@ bandejas torta dorada N 28	1	250	250
 		0	0	
 		0	0	
 		0	0	
-Bizcochuelo cumpleaños para 6			6138,5	
+Birthday sponge cake (serves 6)			6138,5	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,24	784	188,16	1
-azucar blanca x 10kgr	0,35	830	290,5	
-huevos	3	200	600	
-Aceite de girasol x 5lt	0,188	1750	329	
-zanahoria	0,24	1000	240	
-polvo hornear	0,02	4000	80	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,24	784	188,16	1
+White sugar x 10kgr	0,35	830	290,5	
+Eggs	3	200	600	
+Sunflower oil x 5lt	0,188	1750	329	
+Carrot	0,24	1000	240	
+Baking powder	0,02	4000	80	
 	6	0	0	
-canela	0,005	8400	42	
-azucar impalpable	0,3	1970	591	
-Nueces peladas x 1kg	0,15	15600	2340		
+Cinnamon	0,005	8400	42	
+Powdered sugar	0,3	1970	591	
+Shelled walnuts x 1kg	0,15	15600	2340		
 		0	0	
 		0	0	
 		0	0	
@@ -2488,21 +2488,19 @@ Nueces peladas x 1kg	0,15	15600	2340
 		0	0	
 		0	0	
 		0	0	
-carrot grande			4700,66	
+Large carrot cake			4700,66	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,16	784	125,44	2
-azucar blanca x 10kgr	0,233	830	193,39	
-huevos	2	200	400	
-Aceite de girasol x 5lt	0,125	1750	218,75	
-zanahoria	0,16	1000	160	
-polvo hornear	0,02	4000	80	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,16	784	125,44	2
+White sugar x 10kgr	0,233	830	193,39	
+Eggs	2	200	400	
+Sunflower oil x 5lt	0,125	1750	218,75	
+Carrot	0,16	1000	160	
+Baking powder	0,02	4000	80	
 		0	0	
-canela	0,005	8400	42	
-molde budin chico	2	150	300	
-azucar impalpable	0,2	1970	394	
-		0	0	
-		0	0	
+Cinnamon	0,005	8400	42	
+Small loaf mold	2	150	300	
+Powdered sugar	0,2	1970	394	
 		0	0	
 		0	0	
 		0	0	
@@ -2510,66 +2508,68 @@ azucar impalpable	0,2	1970	394
 		0	0	
 		0	0	
 		0	0	
-carrot sin Fruta 			956,79	
+		0	0	
+		0	0	
+Carrot cake without fruit			956,79	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,32	784	250,88	5
-azucar blanca x 10kgr	0,466	830	386,78	
-huevos	4	200	800	
-Aceite de girasol x 5lt	0,25	1750	437,5	
-zanahoria	0,5	1000	500	
-polvo hornear	0,02	4000	80	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,32	784	250,88	5
+White sugar x 10kgr	0,466	830	386,78	
+Eggs	4	200	800	
+Sunflower oil x 5lt	0,25	1750	437,5	
+Carrot	0,5	1000	500	
+Baking powder	0,02	4000	80	
 		0	0	
-canela	0,005	8400	42	
-almendras	0		19500	0	
-Nueces peladas x 1kg	0,15	15600	2340	
-castañas de caju	0		16000	0	
-molde budin chico	0		150	0	
-azucar impalpable	0,4	1970	788	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-carrot con fruta			1125,032	
-				
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,3	784	235,2	1
-cacao en polvo amargo mezcla promedio	0,09	9900	891	
-huevos	3	200	600	
-azucar impalpable	0,45	1970	886,5	
-leche	0,18	1150	207	
-		0	0	
-manteca pilon 	0,18	9190	1654,2	
-crema bariloche	2,1	4179,36	8776,656	
-crema santa maria	0,25	5940	1485	
-azucar blanca x 10kgr	0,03	830	24,9	
+Cinnamon	0,005	8400	42	
+Almonds	0		19500	0	
+Shelled walnuts x 1kg	0,15	15600	2340	
+Cashews	0		16000	0	
+Small loaf mold	0		150	0	
+Powdered sugar	0,4	1970	788	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-		0	0	
-		0	0	
-		0	0	
-selva negra			14760,456	
+Carrot cake with fruit			1125,032	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,1	784	78,4	6
-huevos	8	200	1600	
-azucar blanca x 10kgr	0,25	830	207,5	
-azucar impalpable	0,1	1970	197	
-queso crema "lezama" x 3kg	0,8	5091,333333	4073,066667	
-gelatina sin sabor	0,015	58500	877,5	
-crema santa maria	0,2	5940	1188	
-oporto 	0,02	2053,333333	41,06666667	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,3	784	235,2	1
+Unsweetened cocoa powder (avg blend)	0,09	9900	891	
+Eggs	3	200	600	
+Powdered sugar	0,45	1970	886,5	
+Milk	0,18	1150	207	
+		0	0	
+Butter Pilon	0,18	9190	1654,2	
+Bariloche cream	2,1	4179,36	8776,656	
+Santa Maria cream	0,25	5940	1485	
+White sugar x 10kgr	0,03	830	24,9	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Black forest cake			14760,456	
+				
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,1	784	78,4	6
+Eggs	8	200	1600	
+White sugar x 10kgr	0,25	830	207,5	
+Powdered sugar	0,1	1970	197	
+Cream cheese "Lezama" x 3kg	0,8	5091,333333	4073,066667	
+Unflavored gelatin	0,015	58500	877,5	
+Santa Maria cream	0,2	5940	1188	
+Port wine	0,02	2053,333333	41,06666667	
 		0	0	
 	0,06	0	0	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
 		0	0	
 		0	0	
 		0	0	
@@ -2578,15 +2578,15 @@ cacao en polvo amargo mezcla promedio	0,05	9900	495
 		0	0	
 		0	0	
 		0	0	
-tiramisú			1459,588889	
+Tiramisu			1459,588889	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	3	414,2590909	1242,777273	3
-dulce de leche mayol x 10kg	0,45	2464	1108,8	
-coco rayado	0,13	3800	494	
-azucar blanca x 10kgr	0,15	830	124,5	
-huevos	3	200	600	
-vainillin 	0,01	432	4,32	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	3	414,2590909	1242,777273	3
+Dulce de leche Mayol x 10kg	0,45	2464	1108,8	
+Shredded coconut	0,13	3800	494	
+White sugar x 10kgr	0,15	830	124,5	
+Eggs	3	200	600	
+Vanillin	0,01	432	4,32	
 		0	0	
 		0	0	
 		0	0	
@@ -2600,18 +2600,18 @@ vainillin 	0,01	432	4,32
 		0	0	
 		0	0	
 		0	0	
-coco y dll individual 			1191,465758	
+Individual coconut and ddl			1191,465758	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,17	784	133,28	6
-manteca pilon 	0,18	9190	1654,2	
-huevos	6	200	1200	
-Chocolate negro semiamargo Alpino x 1kgr	0,18	10000	1800	
-cacao en polvo amargo mezcla promedio	0,025	9900	247,5	
-Ricota 	0,40	7200	2880	
-mandarina 	0,5	1500	750	
-queso crema "lezama" x 3kg	0,25	5091,333333	1272,833333	
-azucar blanca x 10kgr	0,45	830	373,5	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,17	784	133,28	6
+Butter Pilon	0,18	9190	1654,2	
+Eggs	6	200	1200	
+Semisweet dark chocolate Alpino x 1kgr	0,18	10000	1800	
+Unsweetened cocoa powder (avg blend)	0,025	9900	247,5	
+Ricotta	0,40	7200	2880	
+Tangerine	0,5	1500	750	
+Cream cheese "Lezama" x 3kg	0,25	5091,333333	1272,833333	
+White sugar x 10kgr	0,45	830	373,5	
 		0	0	
 		0	0	
 		0	0	
@@ -2622,13 +2622,13 @@ azucar blanca x 10kgr	0,45	830	373,5
 		0	0	
 		0	0	
 		0	0	
-mandarina y chocolate			1718,552222	
+Tangerine and chocolate			1718,552222	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1	414,2590909	414,2590909	1
-cacao en polvo amargo mezcla promedio	0,005	9900	49,5	
-crema bariloche	1	4179,36	4179,36	
-crema caramelo 	1	959,775	959,775	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1	414,2590909	414,2590909	1
+Unsweetened cocoa powder (avg blend)	0,005	9900	49,5	
+Bariloche cream	1	4179,36	4179,36	
+Caramel cream	1	959,775	959,775	
 		0	0	
 		0	0	
 		0	0	
@@ -2644,20 +2644,20 @@ crema caramelo 	1	959,775	959,775
 		0	0	
 		0	0	
 		0	0	
-tarta bombon			5602,894091	
+Bonbon tart			5602,894091	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	3	200	600	1
-azucar blanca x 10kgr	0,540	830	448,2	
-manteca pilon 	0,250	9190	2297,5	
-harina 0000 x 25kgr	0,375	784	294	
-coco rayado	0,03	3800	114	
-leche	0,23	1150	264,5	
-queso crema "lezama" x 3kg	0,3	5091,333333	1527,4	
-crema santa maria	0,5	5940	2970	
-frutos rojos	0,2	22000	4400	
-chocolate blanco Alpino x 1kg	0,1	10000	1000	
-polvo hornear	0,015	4000	60	
+ingredients	quantity	cost	final cost	divisor
+Eggs	3	200	600	1
+White sugar x 10kgr	0,540	830	448,2	
+Butter Pilon	0,250	9190	2297,5	
+0000 flour x 25kgr	0,375	784	294	
+Shredded coconut	0,03	3800	114	
+Milk	0,23	1150	264,5	
+Cream cheese "Lezama" x 3kg	0,3	5091,333333	1527,4	
+Santa Maria cream	0,5	5940	2970	
+Red berries	0,2	22000	4400	
+White chocolate Alpino x 1kg	0,1	10000	1000	
+Baking powder	0,015	4000	60	
 		0	0	
 		0	0	
 		0	0	
@@ -2666,18 +2666,18 @@ polvo hornear	0,015	4000	60
 		0	0	
 		0	0	
 		0	0	
-Torta de coco FR y mascarpone			13975,6	
+Coconut berry and mascarpone cake			13975,6	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,315	9190	2894,85	1
-azucar blanca x 10kgr	0,080	830	66,4	
-harina 0000 x 25kgr	0,250	784	196	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-Chocolate negro semiamargo Alpino x 1kgr	0,15	10000	1500	
-crema santa maria	0,5	5940	2970	
-huevos	4	200	800	
-azucar negra	0,25	1098	274,5	
-azucar impalpable	0,03	1970	59,1	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,315	9190	2894,85	1
+White sugar x 10kgr	0,080	830	66,4	
+0000 flour x 25kgr	0,250	784	196	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+Semisweet dark chocolate Alpino x 1kgr	0,15	10000	1500	
+Santa Maria cream	0,5	5940	2970	
+Eggs	4	200	800	
+Brown sugar	0,25	1098	274,5	
+Powdered sugar	0,03	1970	59,1	
 		0	0	
 		0	0	
 		0	0	
@@ -2688,16 +2688,16 @@ azucar impalpable	0,03	1970	59,1
 		0	0	
 		0	0	
 		0	0	
-missisipi			9354,85	
+Mississippi			9354,85	
 				
-ingredientes	cantidad	costo	costo final	divisor
-arenado	1	569,0214286	569,0214286	5
-crema santa maria	0,270	5940	1603,8	
-queso crema "lezama" x 3kg	1,125	5091,333333	5727,75	
-azucar blanca x 10kgr	0,225	830	186,75	
-maicena	0,03	500	15	
-huevos	4	200	800	
-frutos rojos	0,3	22000	6600	
+ingredients	quantity	cost	final cost	divisor
+Streusel	1	569,0214286	569,0214286	5
+Santa Maria cream	0,270	5940	1603,8	
+Cream cheese "Lezama" x 3kg	1,125	5091,333333	5727,75	
+White sugar x 10kgr	0,225	830	186,75	
+Cornstarch	0,03	500	15	
+Eggs	4	200	800	
+Red berries	0,3	22000	6600	
 		0	0	
 		0	0	
 		0	0	
@@ -2710,395 +2710,395 @@ frutos rojos	0,3	22000	6600
 		0	0	
 		0	0	
 		0	0	
-mini chesse			3100,464286	
-				
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,34	784	266,56	6
-almendras	0,05	19500	975	
-azucar blanca x 10kgr	0,15	830	124,5	
-azucar negra	0,065	1098	71,37	
-manteca pilon 	0,22	9190	2021,8	
-crema santa maria	0,12	5940	712,8	
-huevos	2	200	400	
-frutilla	0,2	2000	400	
-Aceite de girasol x 5lt	0,025	1750	43,75	
-leche	0,025	1150	28,75	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-frutilla y almendra			840,755	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1,5	784	1176	60
-manteca pilon 	1	9190	9190	
-azucar blanca x 10kgr	0,5	830	415	
-Chocolate negro semiamargo Alpino x 1kgr	0,2	10000	2000	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-galletas niños			213,0166667	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,5	784	392	12
-manteca pilon 	0,12	9190	1102,8	
-huevos	4	200	800	
-azucar blanca x 10kgr	0,4	830	332	
-almendras	0,38	19500	7410	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-biscotti de almendras			836,4	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,5	784	392	9
-manteca pilon 	0,12	9190	1102,8	
-huevos	4	200	800	
-azucar blanca x 10kgr	0,4	830	332	
-almendras	0,08	19500	1560	
-naranja 	0,15	2500	375	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-biscotti Clasico			506,8666667	
-				
-ingredientes	cantidad	costo	costo final	divisor
-trenza chica	1	383,905	383,905	6
-huevos	7	200	1400	
-azucar blanca x 10kgr	0,5	830	415	
-leche	0,7	1150	805	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-budin de pan			500,6508333	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manzana verde	1	2000	2000	1
-manteca pilon 	0,08	9190	735,2	
-harina 0000 x 25kgr	0,08	784	62,72	
-azucar blanca x 10kgr	0,08	830	66,4	
-huevos	0,5	200	100	
-leche	0,025	1150	28,75	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-milhojas de manzana			2993,07	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manzana verde	2,5	2000	5000	40
-manteca pilon 	0,2	9190	1838	
-harina 0000 x 25kgr	0,2	784	156,8	
-azucar blanca x 10kgr	0,2	830	166	
-huevos	2	200	400	
-leche	0,1	1150	115	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-milhojas de manzana mini			191,895	
-				
-ingredientes	cantidad	costo	costo final	divisor
-Chocolate negro semiamargo Alpino x 1kgr	0,7	10000	7000	12
-manteca pilon 	0,6	9190	5514	
-dulce de leche mayol x 10kg	0,6	2464	1478,4	
-avena gruesa	0,3	1694	508,2	
-mani pelado 	0,2	1500	300	
-galletitas de agua	1,45	900	1305	
-coco rayado	0,1	3800	380	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-turron cuaker			1373,8	
-				
-ingredientes	cantidad	costo	costo final	divisor
-zanahoria	0,4	1000	400	6
-azucar blanca x 10kgr	0,25	830	207,5	
-azucar negra	0,1	1098	109,8	
-azucar impalpable	0,2	1970	394	
-huevos	3	200	600	
-harina 0000 x 25kgr	0,25	784	196	
-Aceite de girasol x 5lt	0,188	1750	329	
-Nueces peladas x 1kg	0,12	15600	1872	
-queso crema "lezama" x 3kg	0,1	5091,333333	509,1333333	
-manteca pilon 	0,05	9190	459,5	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-cuadrado carrot			846,1555556	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,6	784	470,4	8
-Integral Lilen	0,4	836	334,4	
-sal marina x 5kg	0,04	1320	52,8	
-Aceite de girasol x 5lt	0,14	1750	245	
-avena gruesa	0,1	1694	169,4	
-mix de semillas	0,2	1714,75	342,95	
-Masa Madre	0,15	711,4	106,71	
-polvo hornear	0,01	4000	40	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-talita integral			220,2075	
-				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,2	9190	1838	10
-harina 0000 x 25kgr	0,5	784	392	
-maicena	0,2	500	100	
-huevos	5	200	1000	
-azucar blanca x 10kgr	0,5	830	415	
-azucar impalpable	0,5	1970	985	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-cacao en polvo amargo mezcla promedio	0,05	9900	495	
-membrillo	0,15	1000	150	
-Nueces peladas x 1kg	0,05	15600	780	
-zanahoria	0,1	1000	100	
-dulce de leche mayol x 10kg	0,25	2464	616	
-crema santa maria	0,08	5940	475,2	
-limon 	0,1	3500	350	
-frutos rojos	0,08	22000	1760	
-coco rayado	0,05	3800	190	
-caja chica		110	0	
-		0	0	
-		0	0	
-cajita día de la madre			1464,62	
-				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	2,6	414,2590909	1077,073636	4
-crema santa maria	0,35	5940	2079	
-azucar blanca x 10kgr	0,06	830	49,8	
-frutilla	0,25	2000	500	
-gelatina de frutilla	0,5	600	300	
-tartera aluminio chica	4	116	464	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-Frutilla y gelatina			1117,468409	
-				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	7	200	1400	13
-azucar blanca x 10kgr	0,12	830	99,6	
-harina 0000 x 25kgr	0,12	784	94,08	
-crema bariloche	8	4179,36	33434,88	
-miel	0,03	4650	139,5	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-piono cafe y choco			2705,235385	
-				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	1,06	414,2590909	439,1146364	2
-huevos	1	200	200	
-azucar blanca x 10kgr	0,2	830	166	
-limon 	0,1	3500	350	
-tartera aluminio chica	2	116	232	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-lemon chico			693,5573182	
-				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,25	784	196	6
-azucar blanca x 10kgr	0,2	830	166	
-limon 	0,2	3500	700	
-manteca pilon 	0,15	9190	1378,5	
-huevos	2	200	400	
-Aceite de girasol x 5lt	0,05	1750	87,5	
-frutos rojos	0,13	22000	2860	
-chocolate blanco Alpino x 1kg	0,15	10000	1500	
-azucar impalpable	0,2	1970	394	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
-lemonies			1280,333333	
+Mini cheesecake			3100,464286	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,6	784	470,4	11
-leche	0,14	1150	161	
-levadura seca x 500gr	0,013	7180	93,34	
-huevos	4	200	800	
-miel	0,03	4650	139,5	
-manteca pilon 	0,15	9190	1378,5	
-azucar blanca x 10kgr	0,12	830	99,6	
-pasas de uva 	0,1	3900	390	
-almendras	0,1	19500	1950	
-castañas	0,1	9000	900	
-Nueces peladas x 1kg	0,1	15600	1560	
-oporto 	0,1	2053,333333	205,3333333	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,34	784	266,56	6
+Almonds	0,05	19500	975	
+White sugar x 10kgr	0,15	830	124,5	
+Brown sugar	0,065	1098	71,37	
+Butter Pilon	0,22	9190	2021,8	
+Santa Maria cream	0,12	5940	712,8	
+Eggs	2	200	400	
+Strawberry	0,2	2000	400	
+Sunflower oil x 5lt	0,025	1750	43,75	
+Milk	0,025	1150	28,75	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Strawberry and almond			840,755	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1,5	784	1176	60
+Butter Pilon	1	9190	9190	
+White sugar x 10kgr	0,5	830	415	
+Semisweet dark chocolate Alpino x 1kgr	0,2	10000	2000	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Kids cookies			213,0166667	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,5	784	392	12
+Butter Pilon	0,12	9190	1102,8	
+Eggs	4	200	800	
+White sugar x 10kgr	0,4	830	332	
+Almonds	0,38	19500	7410	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Almond biscotti			836,4	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,5	784	392	9
+Butter Pilon	0,12	9190	1102,8	
+Eggs	4	200	800	
+White sugar x 10kgr	0,4	830	332	
+Almonds	0,08	19500	1560	
+Orange	0,15	2500	375	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Classic biscotti			506,8666667	
+				
+ingredients	quantity	cost	final cost	divisor
+Small braided bread	1	383,905	383,905	6
+Eggs	7	200	1400	
+White sugar x 10kgr	0,5	830	415	
+Milk	0,7	1150	805	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Bread pudding			500,6508333	
+				
+ingredients	quantity	cost	final cost	divisor
+Green apple	1	2000	2000	1
+Butter Pilon	0,08	9190	735,2	
+0000 flour x 25kgr	0,08	784	62,72	
+White sugar x 10kgr	0,08	830	66,4	
+Eggs	0,5	200	100	
+Milk	0,025	1150	28,75	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Apple mille-feuille			2993,07	
+				
+ingredients	quantity	cost	final cost	divisor
+Green apple	2,5	2000	5000	40
+Butter Pilon	0,2	9190	1838	
+0000 flour x 25kgr	0,2	784	156,8	
+White sugar x 10kgr	0,2	830	166	
+Eggs	2	200	400	
+Milk	0,1	1150	115	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Mini apple mille-feuille			191,895	
+				
+ingredients	quantity	cost	final cost	divisor
+Semisweet dark chocolate Alpino x 1kgr	0,7	10000	7000	12
+Butter Pilon	0,6	9190	5514	
+Dulce de leche Mayol x 10kg	0,6	2464	1478,4	
+Rolled oats	0,3	1694	508,2	
+Peeled peanuts	0,2	1500	300	
+Water crackers	1,45	900	1305	
+Shredded coconut	0,1	3800	380	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Quaker oat nougat			1373,8	
+				
+ingredients	quantity	cost	final cost	divisor
+Carrot	0,4	1000	400	6
+White sugar x 10kgr	0,25	830	207,5	
+Brown sugar	0,1	1098	109,8	
+Powdered sugar	0,2	1970	394	
+Eggs	3	200	600	
+0000 flour x 25kgr	0,25	784	196	
+Sunflower oil x 5lt	0,188	1750	329	
+Shelled walnuts x 1kg	0,12	15600	1872	
+Cream cheese "Lezama" x 3kg	0,1	5091,333333	509,1333333	
+Butter Pilon	0,05	9190	459,5	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Carrot cake square			846,1555556	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,6	784	470,4	8
+Lilen whole wheat	0,4	836	334,4	
+Sea salt x 5kg	0,04	1320	52,8	
+Sunflower oil x 5lt	0,14	1750	245	
+Rolled oats	0,1	1694	169,4	
+Seed mix	0,2	1714,75	342,95	
+Sourdough starter	0,15	711,4	106,71	
+Baking powder	0,01	4000	40	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Whole wheat crackers			220,2075	
+				
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,2	9190	1838	10
+0000 flour x 25kgr	0,5	784	392	
+Cornstarch	0,2	500	100	
+Eggs	5	200	1000	
+White sugar x 10kgr	0,5	830	415	
+Powdered sugar	0,5	1970	985	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
+Unsweetened cocoa powder (avg blend)	0,05	9900	495	
+Quince	0,15	1000	150	
+Shelled walnuts x 1kg	0,05	15600	780	
+Carrot	0,1	1000	100	
+Dulce de leche Mayol x 10kg	0,25	2464	616	
+Santa Maria cream	0,08	5940	475,2	
+Lemon	0,1	3500	350	
+Red berries	0,08	22000	1760	
+Shredded coconut	0,05	3800	190	
+Small box		110	0	
+		0	0	
+		0	0	
+Mother's Day gift box			1464,62	
+				
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	2,6	414,2590909	1077,073636	4
+Santa Maria cream	0,35	5940	2079	
+White sugar x 10kgr	0,06	830	49,8	
+Strawberry	0,25	2000	500	
+Strawberry gelatin	0,5	600	300	
+Small aluminum pie pan	4	116	464	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Strawberry and gelatin			1117,468409	
+				
+ingredients	quantity	cost	final cost	divisor
+Eggs	7	200	1400	13
+White sugar x 10kgr	0,12	830	99,6	
+0000 flour x 25kgr	0,12	784	94,08	
+Bariloche cream	8	4179,36	33434,88	
+Honey	0,03	4650	139,5	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Coffee and chocolate roulade			2705,235385	
+				
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	1,06	414,2590909	439,1146364	2
+Eggs	1	200	200	
+White sugar x 10kgr	0,2	830	166	
+Lemon	0,1	3500	350	
+Small aluminum pie pan	2	116	232	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Small lemon cake			693,5573182	
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,25	784	196	6
+White sugar x 10kgr	0,2	830	166	
+Lemon	0,2	3500	700	
+Butter Pilon	0,15	9190	1378,5	
+Eggs	2	200	400	
+Sunflower oil x 5lt	0,05	1750	87,5	
+Red berries	0,13	22000	2860	
+White chocolate Alpino x 1kg	0,15	10000	1500	
+Powdered sugar	0,2	1970	394	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Lemonies			1280,333333	
+				
+				
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,6	784	470,4	11
+Milk	0,14	1150	161	
+Dry yeast x 500gr	0,013	7180	93,34	
+Eggs	4	200	800	
+Honey	0,03	4650	139,5	
+Butter Pilon	0,15	9190	1378,5	
+White sugar x 10kgr	0,12	830	99,6	
+Raisins	0,1	3900	390	
+Almonds	0,1	19500	1950	
+Chestnuts	0,1	9000	900	
+Shelled walnuts x 1kg	0,1	15600	1560	
+Port wine	0,1	2053,333333	205,3333333	
 	0,1	0	0	
-azucar impalpable	0,25	1970	492,5	
-limon 	0,15	3500	525	
+Powdered sugar	0,25	1970	492,5	
+Lemon	0,15	3500	525	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-pan dulce mini			833,1975758	
+Mini panettone			833,1975758	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,6	784	470,4	3
-leche	0,14	1150	161	
-levadura seca x 500gr	0,013	7180	93,34	
-huevos	4	200	800	
-manteca pilon 	0,15	9190	1378,5	
-azucar blanca x 10kgr	0,12	830	99,6	
-miel	0,03	4650	139,5	
-Nueces peladas x 1kg	0,16	15600	2496	
-almendras	0,12	19500	2340	
-castañas	0,12	9000	1080	
-pasas de uva 	0,125	3900	487,5	
-azucar impalpable	0,25	1970	492,5	
-limon 	0,15	3500	525	
-molde pan dulce 500gr	3	110	330	
-oporto 	0,15	2053,333333	308	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,6	784	470,4	3
+Milk	0,14	1150	161	
+Dry yeast x 500gr	0,013	7180	93,34	
+Eggs	4	200	800	
+Butter Pilon	0,15	9190	1378,5	
+White sugar x 10kgr	0,12	830	99,6	
+Honey	0,03	4650	139,5	
+Shelled walnuts x 1kg	0,16	15600	2496	
+Almonds	0,12	19500	2340	
+Chestnuts	0,12	9000	1080	
+Raisins	0,125	3900	487,5	
+Powdered sugar	0,25	1970	492,5	
+Lemon	0,15	3500	525	
+Panettone paper mold 500gr	3	110	330	
+Port wine	0,15	2053,333333	308	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-pan dulce FS			3733,78	
+Panettone with dried fruit			3733,78	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,6	784	470,4	3
-leche	0,14	1150	161	
-levadura seca x 500gr	0,013	7180	93,34	
-azucar blanca x 10kgr	0,12	830	99,6	
-huevos	4	200	800	
-miel	0,03	4650	139,5	
-manteca pilon 	0,15	9190	1378,5	
-limon 	0,1	3500	350	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-chocolate blanco Alpino x 1kg	0,3	10000	3000	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,6	784	470,4	3
+Milk	0,14	1150	161	
+Dry yeast x 500gr	0,013	7180	93,34	
+White sugar x 10kgr	0,12	830	99,6	
+Eggs	4	200	800	
+Honey	0,03	4650	139,5	
+Butter Pilon	0,15	9190	1378,5	
+Lemon	0,1	3500	350	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
+White chocolate Alpino x 1kg	0,3	10000	3000	
 		0	0	
 		0	0	
 		0	0	
@@ -3108,16 +3108,16 @@ chocolate blanco Alpino x 1kg	0,3	10000	3000
 		0	0	
 		0	0	
 		0	0	
-pan dulce chocolate			3830,78	
+Chocolate panettone			3830,78	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,06	9190	551,4	6
-crema santa maria	0,165	5940	980,1	
-queso crema "lezama" x 3kg	0,51	5091,333333	2596,58	
-huevos	4	200	800	
-azucar blanca x 10kgr	0,35	830	290,5	
-galletita lincoln	1,5	780	1170	
-frutos rojos	0,15	22000	3300	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,06	9190	551,4	6
+Santa Maria cream	0,165	5940	980,1	
+Cream cheese "Lezama" x 3kg	0,51	5091,333333	2596,58	
+Eggs	4	200	800	
+White sugar x 10kgr	0,35	830	290,5	
+Lincoln cookie	1,5	780	1170	
+Red berries	0,15	22000	3300	
 		0	0	
 		0	0	
 		0	0	
@@ -3130,16 +3130,16 @@ frutos rojos	0,15	22000	3300
 		0	0	
 		0	0	
 		0	0	
-cheese naranja y FR			1614,763333	
+Orange and berry cheesecake			1614,763333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	4	200	800	5
-harina 0000 x 25kgr	0,55	784	431,2	
-azucar blanca x 10kgr	0,55	830	456,5	
-leche	0,28	1150	322	
-Aceite de girasol x 5lt	0,24	1750	420	
-polvo hornear	0,015	4000	60	
-molde budin chico	5	150	750	
+ingredients	quantity	cost	final cost	divisor
+Eggs	4	200	800	5
+0000 flour x 25kgr	0,55	784	431,2	
+White sugar x 10kgr	0,55	830	456,5	
+Milk	0,28	1150	322	
+Sunflower oil x 5lt	0,24	1750	420	
+Baking powder	0,015	4000	60	
+Small loaf mold	5	150	750	
 		0	0	
 		0	0	
 		0	0	
@@ -3152,21 +3152,21 @@ molde budin chico	5	150	750
 		0	0	
 		0	0	
 		0	0	
-budín matero			647,94	
+Mate loaf cake			647,94	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,23	784	180,32	6
-azucar blanca x 10kgr	0,14	830	116,2	
-azucar negra	0,08	1098	87,84	
-manteca pilon 	0,12	9190	1102,8	
-cacao en polvo amargo mezcla promedio	0,07	9900	693	
-Chocolate negro semiamargo Alpino x 1kgr	0,1	10000	1000	
-leche	0,25	1150	287,5	
-crema bariloche	2,5	4179,36	10448,4	
-dulce de leche mayol x 10kg	0,2	2464	492,8	
-crema santa maria	0,2	5940	1188	
-chocolate blanco Alpino x 1kg	0,2	10000	2000	
-huevos	1	200	200	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,23	784	180,32	6
+White sugar x 10kgr	0,14	830	116,2	
+Brown sugar	0,08	1098	87,84	
+Butter Pilon	0,12	9190	1102,8	
+Unsweetened cocoa powder (avg blend)	0,07	9900	693	
+Semisweet dark chocolate Alpino x 1kgr	0,1	10000	1000	
+Milk	0,25	1150	287,5	
+Bariloche cream	2,5	4179,36	10448,4	
+Dulce de leche Mayol x 10kg	0,2	2464	492,8	
+Santa Maria cream	0,2	5940	1188	
+White chocolate Alpino x 1kg	0,2	10000	2000	
+Eggs	1	200	200	
 		0	0	
 		0	0	
 		0	0	
@@ -3174,12 +3174,12 @@ huevos	1	200	200
 		0	0	
 		0	0	
 		0	0	
-chocolate y ganache			2966,143333	
+Chocolate and ganache			2966,143333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-dulce de leche mayol x 10kg	0,24	2464	591,36	1
-crema santa maria	0,2	5940	1188	
-chocolate blanco Alpino x 1kg	0,24	10000	2400	
+ingredients	quantity	cost	final cost	divisor
+Dulce de leche Mayol x 10kg	0,24	2464	591,36	1
+Santa Maria cream	0,2	5940	1188	
+White chocolate Alpino x 1kg	0,24	10000	2400	
 		0	0	
 		0	0	
 		0	0	
@@ -3196,13 +3196,13 @@ chocolate blanco Alpino x 1kg	0,24	10000	2400
 		0	0	
 		0	0	
 		0	0	
-ganache de dulce de leche			4179,36	
+Dulce de leche ganache			4179,36	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,225	9190	2067,75	1
-azucar blanca x 10kgr	0,2	830	166	
-huevos	4	200	800	
-colorante rojo carmin	0,004	106666,6667	426,6666667	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,225	9190	2067,75	1
+White sugar x 10kgr	0,2	830	166	
+Eggs	4	200	800	
+Carmine red food coloring	0,004	106666,6667	426,6666667	
 		0	0	
 		0	0	
 		0	0	
@@ -3218,12 +3218,12 @@ colorante rojo carmin	0,004	106666,6667	426,6666667
 		0	0	
 		0	0	
 		0	0	
-crema de manteca			3460,416667	
+Buttercream			3460,416667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-crema santa maria	0,15	5940	891	1
-queso crema "lezama" x 3kg	0,25	5091,333333	1272,833333	
-azucar blanca x 10kgr	0,025	830	20,75	
+ingredients	quantity	cost	final cost	divisor
+Santa Maria cream	0,15	5940	891	1
+Cream cheese "Lezama" x 3kg	0,25	5091,333333	1272,833333	
+White sugar x 10kgr	0,025	830	20,75	
 		0	0	
 		0	0	
 		0	0	
@@ -3240,14 +3240,14 @@ azucar blanca x 10kgr	0,025	830	20,75
 		0	0	
 		0	0	
 		0	0	
-crema mascarpone			2184,583333	
+Mascarpone cream			2184,583333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-mantequilla de mani	0,9	9278,350515	8350,515464	12
-huevos	4	200	800	
-azucar blanca x 10kgr	0,6	830	498	
-cacao en polvo amargo mezcla promedio	0,03	9900	297	
-miel	0,16	4650	744	
+ingredients	quantity	cost	final cost	divisor
+Peanut butter	0,9	9278,350515	8350,515464	12
+Eggs	4	200	800	
+White sugar x 10kgr	0,6	830	498	
+Unsweetened cocoa powder (avg blend)	0,03	9900	297	
+Honey	0,16	4650	744	
 		0	0	
 		0	0	
 		0	0	
@@ -3262,14 +3262,14 @@ miel	0,16	4650	744
 		0	0	
 		0	0	
 		0	0	
-mantecol			890,7929553	
+Mantecol			890,7929553	
 				
-ingredientes	cantidad	costo	costo final	divisor
-pionono basico	0,5	1579,68	789,84	4
-dulce de leche mayol x 10kg	0,3	2464	739,2	
-crema santa maria	0,4	5940	2376	
-azucar blanca x 10kgr	0,1	830	83	
-almendras	0,1	19500	1950	
+ingredients	quantity	cost	final cost	divisor
+Basic swiss roll	0,5	1579,68	789,84	4
+Dulce de leche Mayol x 10kg	0,3	2464	739,2	
+Santa Maria cream	0,4	5940	2376	
+White sugar x 10kgr	0,1	830	83	
+Almonds	0,1	19500	1950	
 		0	0	
 		0	0	
 		0	0	
@@ -3284,17 +3284,17 @@ almendras	0,1	19500	1950
 		0	0	
 		0	0	
 		0	0	
-imperial ruso			1484,51	
+Russian imperial cake			1484,51	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,585	9190	5376,15	1
-huevos	3	200	600	
-harina 0000 x 25kgr	0,3	784	235,2	
-cacao en polvo amargo mezcla promedio	0,145	9900	1435,5	
-azucar blanca x 10kgr	0,93	830	771,9	
-leche	0,18	1150	207	
-crema santa maria	0,54	5940	3207,6	
-Chocolate negro semiamargo Alpino x 1kgr	0,24	10000	2400	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,585	9190	5376,15	1
+Eggs	3	200	600	
+0000 flour x 25kgr	0,3	784	235,2	
+Unsweetened cocoa powder (avg blend)	0,145	9900	1435,5	
+White sugar x 10kgr	0,93	830	771,9	
+Milk	0,18	1150	207	
+Santa Maria cream	0,54	5940	3207,6	
+Semisweet dark chocolate Alpino x 1kgr	0,24	10000	2400	
 		0	0	
 		0	0	
 		0	0	
@@ -3306,15 +3306,15 @@ Chocolate negro semiamargo Alpino x 1kgr	0,24	10000	2400
 		0	0	
 		0	0	
 		0	0	
-matilda			14233,35	
+Matilda			14233,35	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,25	9190	2297,5	6
-azucar blanca x 10kgr	0,44	830	365,2	
-huevos	3	200	600	
-leche	0,22	1150	253	
-harina 0000 x 25kgr	0,375	784	294	
-ciruela	0,35	3500	1225	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,25	9190	2297,5	6
+White sugar x 10kgr	0,44	830	365,2	
+Eggs	3	200	600	
+Milk	0,22	1150	253	
+0000 flour x 25kgr	0,375	784	294	
+Plum	0,35	3500	1225	
 		0	0	
 		0	0	
 		0	0	
@@ -3328,16 +3328,16 @@ ciruela	0,35	3500	1225
 		0	0	
 		0	0	
 		0	0	
-pastel de ciruela			839,1166667	
+Plum pie			839,1166667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	19
-grasa bovina x 500gr	0,25	2894	723,5	
-queso crema "lezama" x 3kg	0,1	5091,333333	509,1333333	
-sal marina x 5kg	0,02	1320	26,4	
-levadura "levina" x 500gr	0,25	5600	1400	
-queso pategras 	0,15	10637	1595,55	
-semillas de sesamo integral	0,03	2099	62,97	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	19
+Beef fat x 500gr	0,25	2894	723,5	
+Cream cheese "Lezama" x 3kg	0,1	5091,333333	509,1333333	
+Sea salt x 5kg	0,02	1320	26,4	
+Yeast "Levina" x 500gr	0,25	5600	1400	
+Pategras cheese	0,15	10637	1595,55	
+Whole sesame seeds	0,03	2099	62,97	
 		0	0	
 		0	0	
 		0	0	
@@ -3350,15 +3350,15 @@ semillas de sesamo integral	0,03	2099	62,97
 		0	0	
 		0	0	
 		0	0	
-bizcochitos de queso			268,502807	
+Cheese biscuits			268,502807	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1,5	1398	2097	1
-crema bariloche	1	4179,36	4179,36	
-crema santa maria	0,3	5940	1782	
-azucar blanca x 10kgr	0,03	830	24,9	
-Chocolate negro semiamargo Alpino x 1kgr	0,3	10000	3000	
-crema santa maria	0,3	5940	1782	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1,5	1398	2097	1
+Bariloche cream	1	4179,36	4179,36	
+Santa Maria cream	0,3	5940	1782	
+White sugar x 10kgr	0,03	830	24,9	
+Semisweet dark chocolate Alpino x 1kgr	0,3	10000	3000	
+Santa Maria cream	0,3	5940	1782	
 		0	0	
 		0	0	
 		0	0	
@@ -3372,17 +3372,17 @@ crema santa maria	0,3	5940	1782
 		0	0	
 		0	0	
 		0	0	
-torta personalizada			12865,26	
+Custom cake			12865,26	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manzana verde	0,5	2000	1000	4
-harina 0000 x 25kgr	0,225	784	176,4	
-huevos	6	200	1200	
-azucar blanca x 10kgr	0,47	830	390,1	
-queso crema "lezama" x 3kg	0,08	5091,333333	407,3066667	
-manteca pilon 	0,245	9190	2251,55	
-arenado	1	569,0214286	569,0214286	
-naranja 	0,1	2500	250	
+ingredients	quantity	cost	final cost	divisor
+Green apple	0,5	2000	1000	4
+0000 flour x 25kgr	0,225	784	176,4	
+Eggs	6	200	1200	
+White sugar x 10kgr	0,47	830	390,1	
+Cream cheese "Lezama" x 3kg	0,08	5091,333333	407,3066667	
+Butter Pilon	0,245	9190	2251,55	
+Streusel	1	569,0214286	569,0214286	
+Orange	0,1	2500	250	
 		0	0	
 		0	0	
 		0	0	
@@ -3394,17 +3394,17 @@ naranja 	0,1	2500	250
 		0	0	
 		0	0	
 		0	0	
-budín de manzana y naranja			1561,094524	
+Apple and orange loaf cake			1561,094524	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,4	9190	3676	14
-azucar negra	0,24	1098	263,52	
-azucar blanca x 10kgr	0,8	830	664	
-huevos	4	200	800	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-harina 0000 x 25kgr	0,6	784	470,4	
-almendras	0,12	19500	2340	
-naranja 	0,15	2500	375	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,4	9190	3676	14
+Brown sugar	0,24	1098	263,52	
+White sugar x 10kgr	0,8	830	664	
+Eggs	4	200	800	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+0000 flour x 25kgr	0,6	784	470,4	
+Almonds	0,12	19500	2340	
+Orange	0,15	2500	375	
 		0	0	
 		0	0	
 		0	0	
@@ -3416,15 +3416,15 @@ naranja 	0,15	2500	375
 		0	0	
 		0	0	
 		0	0	
-galleta cafe			655,9228571	
+Coffee cookie			655,9228571	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,9	784	705,6	6
-manteca pilon 	0,2	9190	1838	
-huevos	2	200	400	
-parmesano 	0,1	9000	900	
-aceitunas	0,1	8030	803	
-sal marina x 5kg	0,02	1320	26,4	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,9	784	705,6	6
+Butter Pilon	0,2	9190	1838	
+Eggs	2	200	400	
+Parmesan	0,1	9000	900	
+Olives	0,1	8030	803	
+Sea salt x 5kg	0,02	1320	26,4	
 		0	0	
 		0	0	
 		0	0	
@@ -3438,15 +3438,15 @@ sal marina x 5kg	0,02	1320	26,4
 		0	0	
 		0	0	
 		0	0	
-moneditas de aceitunas			778,8333333	
+Olive coin crackers			778,8333333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	5	414,2590909	2071,295455	15
-crema santa maria	0,3	5940	1782	
-dulce de leche mayol x 10kg	0,2	2464	492,8	
-chocolate blanco Alpino x 1kg	0,15	10000	1500	
-azucar blanca x 10kgr	0,1	830	83	
-frutos rojos	0,25	22000	5500	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	5	414,2590909	2071,295455	15
+Santa Maria cream	0,3	5940	1782	
+Dulce de leche Mayol x 10kg	0,2	2464	492,8	
+White chocolate Alpino x 1kg	0,15	10000	1500	
+White sugar x 10kgr	0,1	830	83	
+Red berries	0,25	22000	5500	
 		0	0	
 		0	0	
 		0	0	
@@ -3460,16 +3460,16 @@ frutos rojos	0,25	22000	5500
 		0	0	
 		0	0	
 		0	0	
-Alfajor corazon			761,939697	
+Heart alfajor			761,939697	
 				
-ingredientes	cantidad	costo	costo final	divisor
-pionono basico	1	1579,68	1579,68	12
-crema santa maria	0,4	5940	2376	
-dulce de leche mayol x 10kg	0,3	2464	739,2	
-frutilla	0,2	2000	400	
-azucar blanca x 10kgr	0,025	830	20,75	
-Chocolate negro semiamargo Alpino x 1kgr	0,5	10000	5000	
-almendras	0,1	19500	1950	
+ingredients	quantity	cost	final cost	divisor
+Basic swiss roll	1	1579,68	1579,68	12
+Santa Maria cream	0,4	5940	2376	
+Dulce de leche Mayol x 10kg	0,3	2464	739,2	
+Strawberry	0,2	2000	400	
+White sugar x 10kgr	0,025	830	20,75	
+Semisweet dark chocolate Alpino x 1kgr	0,5	10000	5000	
+Almonds	0,1	19500	1950	
 		0	0	
 		0	0	
 		0	0	
@@ -3482,18 +3482,18 @@ almendras	0,1	19500	1950
 		0	0	
 		0	0	
 		0	0	
-Postre helado FR			1005,469167	
+Frozen berry dessert			1005,469167	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-chocolate blanco Alpino x 1kg	0,7	10000	7000	
-crema santa maria	0,235	5940	1395,9	
-frutos rojos	0,1	22000	2200	
-colorante rojo carmin	0,015	106666,6667	1600	
-azucar blanca x 10kgr	0,05	830	41,5	
-crema bariloche	1,5	4179,36	6269,04	
-bandeja madera torta	1	2500	2500	
-caja torta	1	2000	2000	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+White chocolate Alpino x 1kg	0,7	10000	7000	
+Santa Maria cream	0,235	5940	1395,9	
+Red berries	0,1	22000	2200	
+Carmine red food coloring	0,015	106666,6667	1600	
+White sugar x 10kgr	0,05	830	41,5	
+Bariloche cream	1,5	4179,36	6269,04	
+Wooden cake board	1	2500	2500	
+Cake box	1	2000	2000	
 		0	0	
 		0	0	
 		0	0	
@@ -3504,18 +3504,18 @@ caja torta	1	2000	2000
 		0	0	
 		0	0	
 		0	0	
-torta corazon			24404,44	
+Heart cake			24404,44	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-chocolate blanco Alpino x 1kg	0,7	10000	7000	
-crema santa maria	0,235	5940	1395,9	
-frutos rojos		22000	0	
-colorante rojo carmin	0,015	106666,6667	1600	
-azucar blanca x 10kgr		830	0	
-crema bariloche	1,5	4179,36	6269,04	
-bandeja madera torta	1	2500	2500	
-caja torta	1	2000	2000	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+White chocolate Alpino x 1kg	0,7	10000	7000	
+Santa Maria cream	0,235	5940	1395,9	
+Red berries		22000	0	
+Carmine red food coloring	0,015	106666,6667	1600	
+White sugar x 10kgr		830	0	
+Bariloche cream	1,5	4179,36	6269,04	
+Wooden cake board	1	2500	2500	
+Cake box	1	2000	2000	
 		0	0	
 		0	0	
 		0	0	
@@ -3526,20 +3526,18 @@ caja torta	1	2000	2000
 		0	0	
 		0	0	
 		0	0	
-torta corazon sin fr			22162,94	
+Heart cake without berries			22162,94	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-chocolate blanco Alpino x 1kg	0,6	10000	6000	
-crema santa maria	0,2	5940	1188	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+White chocolate Alpino x 1kg	0,6	10000	6000	
+Santa Maria cream	0,2	5940	1188	
 		0	0	
-colorante rojo carmin	0,015	106666,6667	1600	
+Carmine red food coloring	0,015	106666,6667	1600	
 		0	0	
-crema bariloche	2,5	4179,36	10448,4	
-bandeja madera torta	1	2500	2500	
-caja torta	1	2000	2000	
-		0	0	
-		0	0	
+Bariloche cream	2,5	4179,36	10448,4	
+Wooden cake board	1	2500	2500	
+Cake box	1	2000	2000	
 		0	0	
 		0	0	
 		0	0	
@@ -3548,18 +3546,20 @@ caja torta	1	2000	2000
 		0	0	
 		0	0	
 		0	0	
-torta corazon solo crema bar			25134,4	
+		0	0	
+		0	0	
+Heart cake Bariloche cream only			25134,4	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-manteca pilon 	0,225	9190	2067,75	
-huevos	2	200	400	
-azucar blanca x 10kgr	0,25	830	207,5	
-colorante rojo carmin	0,015	106666,6667	1600	
-crema santa maria	0,1	5940	594	
-chocolate blanco Alpino x 1kg	0,3	10000	3000	
-bandeja madera torta	1	2500	2500	
-frutos rojos	0,15	22000	3300	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Butter Pilon	0,225	9190	2067,75	
+Eggs	2	200	400	
+White sugar x 10kgr	0,25	830	207,5	
+Carmine red food coloring	0,015	106666,6667	1600	
+Santa Maria cream	0,1	5940	594	
+White chocolate Alpino x 1kg	0,3	10000	3000	
+Wooden cake board	1	2500	2500	
+Red berries	0,15	22000	3300	
 	1		0	
 		0	0	
 		0	0	
@@ -3570,38 +3570,36 @@ frutos rojos	0,15	22000	3300
 		0	0	
 		0	0	
 		0	0	
-torta corazon con butter			15067,25	
+Heart cake with butter frosting			15067,25	
 				
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,17	9190	1562,3	5
-harina 0000 x 25kgr	0,375	784	294	
-azucar blanca x 10kgr	0,45	830	373,5	
-huevos	4	200	800	
-queso crema "lezama" x 3kg	0,16	5091,333333	814,6133333	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,17	9190	1562,3	5
+0000 flour x 25kgr	0,375	784	294	
+White sugar x 10kgr	0,45	830	373,5	
+Eggs	4	200	800	
+Cream cheese "Lezama" x 3kg	0,16	5091,333333	814,6133333	
 		0	0	
 		0	0	
 		0	0	
-pera	0,5	2000	1000	
-azucar impalpable	0,2	1970	394	
-		0	0	
-		0	0	
-		0	0	
-		0	0	
+Pear	0,5	2000	1000	
+Powdered sugar	0,2	1970	394	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
 		0	0	
-mini pera			1047,682667	
+		0	0	
+		0	0	
+		0	0	
+		0	0	
+Mini pear			1047,682667	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,2	784	156,8	3,5
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,2	784	156,8	3,5
 		0	0	
-sal marina x 5kg	0,01	1320	13,2	
-Aceite de oliva "yancanelo" x 5lt	0,05	14100	705	
-		0	0	
-		0	0	
+Sea salt x 5kg	0,01	1320	13,2	
+Olive oil "Yancanelo" x 5lt	0,05	14100	705	
 		0	0	
 		0	0	
 		0	0	
@@ -3615,16 +3613,18 @@ Aceite de oliva "yancanelo" x 5lt	0,05	14100	705
 		0	0	
 		0	0	
 		0	0	
-talitas de maiz			250	
+		0	0	
+		0	0	
+Corn crackers			250	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,375	784	294	7
-manteca pilon 	0,37	9190	3400,3	
-huevos	7	200	1400	
-leche	0,22	1150	253	
-azucar blanca x 10kgr	0,75	830	622,5	
-limon 	0,2	3500	700	
-maicena	0,022	500	11	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,375	784	294	7
+Butter Pilon	0,37	9190	3400,3	
+Eggs	7	200	1400	
+Milk	0,22	1150	253	
+White sugar x 10kgr	0,75	830	622,5	
+Lemon	0,2	3500	700	
+Cornstarch	0,022	500	11	
 		0	0	
 		0	0	
 		0	0	
@@ -3637,13 +3637,13 @@ maicena	0,022	500	11
 		0	0	
 		0	0	
 		0	0	
-flor de limon			954,4	
+Lemon blossom			954,4	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,25	784	196	5
-azucar blanca x 10kgr	0,15	830	124,5	
-huevos	4	200	800	
-Aceite de girasol x 5lt	0,04	1750	70	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,25	784	196	5
+White sugar x 10kgr	0,15	830	124,5	
+Eggs	4	200	800	
+Sunflower oil x 5lt	0,04	1750	70	
 		0	0	
 		0	0	
 		0	0	
@@ -3659,13 +3659,13 @@ Aceite de girasol x 5lt	0,04	1750	70
 		0	0	
 		0	0	
 		0	0	
-bay biscuit			238,1	
+Bay biscuit			238,1	
 				
-ingredientes	cantidad	costo	costo final	divisor
-leche	1	1150	1150	10
-azucar blanca x 10kgr	0,5	830	415	
-huevos	12	200	2400	
-molde flan	10	130	1300	
+ingredients	quantity	cost	final cost	divisor
+Milk	1	1150	1150	10
+White sugar x 10kgr	0,5	830	415	
+Eggs	12	200	2400	
+Flan mold	10	130	1300	
 		0	0	
 		0	0	
 		0	0	
@@ -3681,16 +3681,16 @@ molde flan	10	130	1300
 		0	0	
 		0	0	
 		0	0	
-flan			526,5	
+Flan			526,5	
 				
-ingredientes	cantidad	costo	costo final	divisor
-mandarina 	0,5	1500	750	7
-Aceite de girasol x 5lt	0,15	1750	262,5	
-huevos	3	200	600	
-harina 0000 x 25kgr	0,375	784	294	
-azucar blanca x 10kgr	0,3	830	249	
-chocolate blanco Alpino x 1kg	0,015	10000	150	
-polvo hornear		4000	0	
+ingredients	quantity	cost	final cost	divisor
+Tangerine	0,5	1500	750	7
+Sunflower oil x 5lt	0,15	1750	262,5	
+Eggs	3	200	600	
+0000 flour x 25kgr	0,375	784	294	
+White sugar x 10kgr	0,3	830	249	
+White chocolate Alpino x 1kg	0,015	10000	150	
+Baking powder		4000	0	
 		0	0	
 		0	0	
 		0	0	
@@ -3703,14 +3703,14 @@ polvo hornear		4000	0
 		0	0	
 		0	0	
 		0	0	
-rodaja mandarina			329,3571429	
+Tangerine cake slice			329,3571429	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-dulce de leche mayol x 10kg	0,5	2464	1232	
-Chocolate negro semiamargo Alpino x 1kgr	0,3	10000	3000	
-caja torta	1	2000	2000	
-bandejas torta dorada N 28	1	250	250	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
+Semisweet dark chocolate Alpino x 1kgr	0,3	10000	3000	
+Cake box	1	2000	2000	
+Gold cake boards No. 28	1	250	250	
 		0	0	
 		0	0	
 		0	0	
@@ -3725,17 +3725,17 @@ bandejas torta dorada N 28	1	250	250
 		0	0	
 		0	0	
 		0	0	
-bizcochuelo ddl y choco			7880	
+Sponge cake ddl and choco			7880	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,375	784	294	6
-huevos	3	200	600	
-azucar blanca x 10kgr	0,44	830	365,2	
-manteca pilon 	0,25	9190	2297,5	
-leche	0,25	1150	287,5	
-crema santa maria	0,3	5940	1782	
-dulce de leche mayol x 10kg	0,36	2464	887,04	
-chocolate blanco Alpino x 1kg	0,36	10000	3600	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,375	784	294	6
+Eggs	3	200	600	
+White sugar x 10kgr	0,44	830	365,2	
+Butter Pilon	0,25	9190	2297,5	
+Milk	0,25	1150	287,5	
+Santa Maria cream	0,3	5940	1782	
+Dulce de leche Mayol x 10kg	0,36	2464	887,04	
+White chocolate Alpino x 1kg	0,36	10000	3600	
 		0	0	
 		0	0	
 		0	0	
@@ -3747,19 +3747,19 @@ chocolate blanco Alpino x 1kg	0,36	10000	3600
 		0	0	
 		0	0	
 		0	0	
-pastel de ganache			1685,54	
+Ganache pie			1685,54	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,25	784	196	19
-manteca pilon 	0,15	9190	1378,5	
-azucar blanca x 10kgr	0,05	830	41,5	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-huevos	1	200	200	
-miel	0,06	4650	279	
-maicena	0,05	500	25	
-Chocolate negro semiamargo Alpino x 1kgr	0,585	10000	5850	
-crema santa maria	0,1	5940	594	
-leche	0,03	1150	34,5	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,25	784	196	19
+Butter Pilon	0,15	9190	1378,5	
+White sugar x 10kgr	0,05	830	41,5	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Eggs	1	200	200	
+Honey	0,06	4650	279	
+Cornstarch	0,05	500	25	
+Semisweet dark chocolate Alpino x 1kgr	0,585	10000	5850	
+Santa Maria cream	0,1	5940	594	
+Milk	0,03	1150	34,5	
 		0	0	
 		0	0	
 		0	0	
@@ -3769,15 +3769,15 @@ leche	0,03	1150	34,5
 		0	0	
 		0	0	
 		0	0	
-alfajor mousse 			462,9736842	
+Mousse alfajor			462,9736842	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,4	784	313,6	30
-huevos	5	200	1000	
-manteca pilon 	0,08	9190	735,2	
-dulce de leche mayol x 10kg	0,6	2464	1478,4	
-azucar blanca x 10kgr	0,3	830	249	
-azucar impalpable	0,3	1970	591	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,4	784	313,6	30
+Eggs	5	200	1000	
+Butter Pilon	0,08	9190	735,2	
+Dulce de leche Mayol x 10kg	0,6	2464	1478,4	
+White sugar x 10kgr	0,3	830	249	
+Powdered sugar	0,3	1970	591	
 		0	0	
 		0	0	
 		0	0	
@@ -3791,17 +3791,17 @@ azucar impalpable	0,3	1970	591
 		0	0	
 		0	0	
 		0	0	
-alfajor santafe			145,5733333	
+Santa Fe alfajor			145,5733333	
 				
-ingredientes	cantidad	costo	costo final	divisor
-frutos rojos	0,12	22000	2640	11
-manteca pilon 	0,34	9190	3124,6	
-azucar blanca x 10kgr	0,302	830	250,66	
-harina 0000 x 25kgr	0,335	784	262,64	
-huevos	1	200	200	
-crema santa maria	0,021	5940	124,74	
-polvo hornear	0,004	4000	16	
-copos de maiz	0,094	4660	438,04	
+ingredients	quantity	cost	final cost	divisor
+Red berries	0,12	22000	2640	11
+Butter Pilon	0,34	9190	3124,6	
+White sugar x 10kgr	0,302	830	250,66	
+0000 flour x 25kgr	0,335	784	262,64	
+Eggs	1	200	200	
+Santa Maria cream	0,021	5940	124,74	
+Baking powder	0,004	4000	16	
+Corn flakes	0,094	4660	438,04	
 		0	0	
 		0	0	
 		0	0	
@@ -3813,18 +3813,18 @@ copos de maiz	0,094	4660	438,04
 		0	0	
 		0	0	
 		0	0	
-cookies frambuesa			641,5163636	
+Raspberry cookies			641,5163636	
 				
-ingredientes	cantidad	costo	costo final	divisor
-avena gruesa	0,44	1694	745,36	16
-miel	0,4	4650	1860	
-mantequilla de mani	0,1	9278,350515	927,8350515	
-Nueces peladas x 1kg	0,08	15600	1248	
-almendras	0,14	19500	2730	
-pasas de uva 	0,07	3900	273	
-mix de semillas	0,16	1714,75	274,36	
-datiles	0,075	6050	453,75	
-arándanos secos	0,07	17000	1190	
+ingredients	quantity	cost	final cost	divisor
+Rolled oats	0,44	1694	745,36	16
+Honey	0,4	4650	1860	
+Peanut butter	0,1	9278,350515	927,8350515	
+Shelled walnuts x 1kg	0,08	15600	1248	
+Almonds	0,14	19500	2730	
+Raisins	0,07	3900	273	
+Seed mix	0,16	1714,75	274,36	
+Dates	0,075	6050	453,75	
+Dried cranberries	0,07	17000	1190	
 		0	0	
 		0	0	
 		0	0	
@@ -3835,18 +3835,18 @@ arándanos secos	0,07	17000	1190
 		0	0	
 		0	0	
 		0	0	
-barritas de cereales			606,3940657	
+Cereal bars			606,3940657	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,6	784	470,4	20
-manteca pilon 	0,15	9190	1378,5	
-leche	0,14	1150	161	
-azucar blanca x 10kgr	0,12	830	99,6	
-huevos	3	200	600	
-miel	0,03	4650	139,5	
-levadura "levina" x 500gr	0,007	5600	39,2	
-crema pastelera	0,3	1836,25	550,875	
-dulce de leche mayol x 10kg	0,5	2464	1232	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,6	784	470,4	20
+Butter Pilon	0,15	9190	1378,5	
+Milk	0,14	1150	161	
+White sugar x 10kgr	0,12	830	99,6	
+Eggs	3	200	600	
+Honey	0,03	4650	139,5	
+Yeast "Levina" x 500gr	0,007	5600	39,2	
+Pastry cream	0,3	1836,25	550,875	
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
 		0	0	
 		0	0	
 		0	0	
@@ -3857,20 +3857,20 @@ dulce de leche mayol x 10kg	0,5	2464	1232
 		0	0	
 		0	0	
 		0	0	
-facturas			233,55375	
+Pastries			233,55375	
 				
-ingredientes	cantidad	costo	costo final	divisor
-avena gruesa	0,5	1694	847	4
-Nueces peladas x 1kg	0,1	15600	1560	
-almendras	0,1	19500	1950	
-mix de semillas	0,16	1714,75	274,36	
-copos de maiz	0,2	4660	932	
-pasas de uva 	0,08	3900	312	
+ingredients	quantity	cost	final cost	divisor
+Rolled oats	0,5	1694	847	4
+Shelled walnuts x 1kg	0,1	15600	1560	
+Almonds	0,1	19500	1950	
+Seed mix	0,16	1714,75	274,36	
+Corn flakes	0,2	4660	932	
+Raisins	0,08	3900	312	
 	0,08	0	0	
-arándanos secos	0,075	17000	1275	
-miel	0,2	4650	930	
+Dried cranberries	0,075	17000	1275	
+Honey	0,2	4650	930	
 	0,1	0	0	
-coco rayado	0,05	3800	190	
+Shredded coconut	0,05	3800	190	
 		0	0	
 		0	0	
 		0	0	
@@ -3879,20 +3879,20 @@ coco rayado	0,05	3800	190
 		0	0	
 		0	0	
 		0	0	
-granola			2067,59	
+Granola			2067,59	
 				
-ingredientes	cantidad	costo	costo final	divisor
-manteca pilon 	0,3	9190	2757	20
-harina 0000 x 25kgr	0,4	784	313,6	
-azucar blanca x 10kgr	0,1	830	83	
-huevos	2	200	400	
-miel	0,1	4650	465	
-maicena	0,1	500	50	
-Chocolate negro semiamargo Alpino x 1kgr	0,57	10000	5700	
-Nueces peladas x 1kg	0,27	15600	4212	
-crema santa maria	0,3	5940	1782	
-leche	0,09	1150	103,5	
-chocolate blanco Alpino x 1kg	0,75	10000	7500	
+ingredients	quantity	cost	final cost	divisor
+Butter Pilon	0,3	9190	2757	20
+0000 flour x 25kgr	0,4	784	313,6	
+White sugar x 10kgr	0,1	830	83	
+Eggs	2	200	400	
+Honey	0,1	4650	465	
+Cornstarch	0,1	500	50	
+Semisweet dark chocolate Alpino x 1kgr	0,57	10000	5700	
+Shelled walnuts x 1kg	0,27	15600	4212	
+Santa Maria cream	0,3	5940	1782	
+Milk	0,09	1150	103,5	
+White chocolate Alpino x 1kg	0,75	10000	7500	
 		0	0	
 		0	0	
 		0	0	
@@ -3901,17 +3901,17 @@ chocolate blanco Alpino x 1kg	0,75	10000	7500
 		0	0	
 		0	0	
 		0	0	
-alfajor de nuez			1168,305	
+Walnut alfajor			1168,305	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Chocolate negro semiamargo Alpino x 1kgr	0,32	10000	3200	8
-manteca pilon 	0,13	9190	1194,7	
-azucar blanca x 10kgr	0,08	830	66,4	
-azucar negra	0,08	1098	87,84	
-harina 0000 x 25kgr	0,14	784	109,76	
-huevos	4	200	800	
-crema bariloche	1,5	4179,36	6269,04	
-oporto 	0,015	2053,333333	30,8	
+ingredients	quantity	cost	final cost	divisor
+Semisweet dark chocolate Alpino x 1kgr	0,32	10000	3200	8
+Butter Pilon	0,13	9190	1194,7	
+White sugar x 10kgr	0,08	830	66,4	
+Brown sugar	0,08	1098	87,84	
+0000 flour x 25kgr	0,14	784	109,76	
+Eggs	4	200	800	
+Bariloche cream	1,5	4179,36	6269,04	
+Port wine	0,015	2053,333333	30,8	
 		0	0	
 		0	0	
 		0	0	
@@ -3923,18 +3923,18 @@ oporto 	0,015	2053,333333	30,8
 		0	0	
 		0	0	
 		0	0	
-brownie bariloche			1469,8175	
+Bariloche brownie			1469,8175	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,14	784	109,76	1
-azucar blanca x 10kgr	0,08	830	66,4	
-azucar negra	0,08	1098	87,84	
-manteca pilon 	0,13	9190	1194,7	
-Chocolate negro semiamargo Alpino x 1kgr	0,32	10000	3200	
-huevos	4	200	800	
-Nueces peladas x 1kg	0,15	15600	2340	
-dulce de leche mayol x 10kg	0,25	2464	616	
-crema santa maria	0,4	5940	2376	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,14	784	109,76	1
+White sugar x 10kgr	0,08	830	66,4	
+Brown sugar	0,08	1098	87,84	
+Butter Pilon	0,13	9190	1194,7	
+Semisweet dark chocolate Alpino x 1kgr	0,32	10000	3200	
+Eggs	4	200	800	
+Shelled walnuts x 1kg	0,15	15600	2340	
+Dulce de leche Mayol x 10kg	0,25	2464	616	
+Santa Maria cream	0,4	5940	2376	
 		0	0	
 		0	0	
 		0	0	
@@ -3944,16 +3944,16 @@ crema santa maria	0,4	5940	2376
 		0	0	
 		0	0	
 		0	0	
-torta brownie			10790,7	
+Brownie cake			10790,7	
 				
-ingredientes	cantidad	costo	costo final	divisor
-bizcochuelo basico	1	1398	1398	1
-dulce de leche mayol x 10kg	0,5	2464	1232	
-crema santa maria	0,24	5940	1425,6	
-Chocolate negro semiamargo Alpino x 1kgr	0,106	10000	1060	
-cacao en polvo amargo mezcla promedio	0,02	9900	198	
-manteca pilon 	0,18	9190	1654,2	
-azucar blanca x 10kgr	0,213	830	176,79	
+ingredients	quantity	cost	final cost	divisor
+Basic sponge cake	1	1398	1398	1
+Dulce de leche Mayol x 10kg	0,5	2464	1232	
+Santa Maria cream	0,24	5940	1425,6	
+Semisweet dark chocolate Alpino x 1kgr	0,106	10000	1060	
+Unsweetened cocoa powder (avg blend)	0,02	9900	198	
+Butter Pilon	0,18	9190	1654,2	
+White sugar x 10kgr	0,213	830	176,79	
 		0	0	
 		0	0	
 		0	0	
@@ -3966,14 +3966,14 @@ azucar blanca x 10kgr	0,213	830	176,79
 		0	0	
 		0	0	
 		0	0	
-torta david 			7144,59	
+David cake			7144,59	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	1	784	784	24
-manteca pilon 	0,7	9190	6433	
-sal marina x 5kg	0,024	1320	31,68	
-azucar blanca x 10kgr	0,12	830	99,6	
-levadura "levina" x 500gr	0,05	5600	280	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	1	784	784	24
+Butter Pilon	0,7	9190	6433	
+Sea salt x 5kg	0,024	1320	31,68	
+White sugar x 10kgr	0,12	830	99,6	
+Yeast "Levina" x 500gr	0,05	5600	280	
 		0	0	
 		0	0	
 		0	0	
@@ -3987,19 +3987,19 @@ levadura "levina" x 500gr	0,05	5600	280
 		0	0	
 		0	0	
 		0	0	
-medialuna			317,845	
+Medialuna croissant			317,845	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	3,5	414,2590909	1449,906818	6
-manteca pilon 	0,16	9190	1470,4	
-Chocolate negro semiamargo Alpino x 1kgr	0,13	10000	1300	
-huevos	6	200	1200	
-harina 0000 x 25kgr	0,1	784	78,4	
-azucar blanca x 10kgr	0,1	830	83	
-azucar negra	0,15	1098	164,7	
-crema santa maria	0,25	5940	1485	
-frutilla	0,1	2000	200	
-arandanos	0,1	16000	1600	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	3,5	414,2590909	1449,906818	6
+Butter Pilon	0,16	9190	1470,4	
+Semisweet dark chocolate Alpino x 1kgr	0,13	10000	1300	
+Eggs	6	200	1200	
+0000 flour x 25kgr	0,1	784	78,4	
+White sugar x 10kgr	0,1	830	83	
+Brown sugar	0,15	1098	164,7	
+Santa Maria cream	0,25	5940	1485	
+Strawberry	0,1	2000	200	
+Blueberries	0,1	16000	1600	
 		0	0	
 		0	0	
 		0	0	
@@ -4009,21 +4009,19 @@ arandanos	0,1	16000	1600
 		0	0	
 		0	0	
 		0	0	
-tarta chocolate			1505,23447	
+Chocolate tart			1505,23447	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	2	200	400	5
-harina 0000 x 25kgr	0,25	784	196	
-azucar blanca x 10kgr	0,1	830	83	
-Nueces peladas x 1kg	0,13	15600	2028	
-crema santa maria	0,1	5940	594	
+ingredients	quantity	cost	final cost	divisor
+Eggs	2	200	400	5
+0000 flour x 25kgr	0,25	784	196	
+White sugar x 10kgr	0,1	830	83	
+Shelled walnuts x 1kg	0,13	15600	2028	
+Santa Maria cream	0,1	5940	594	
 banana	0,4	2800	1120	
-manteca pilon 	0,23	9190	2113,7	
-dulce de leche mayol x 10kg	0,3	2464	739,2	
+Butter Pilon	0,23	9190	2113,7	
+Dulce de leche Mayol x 10kg	0,3	2464	739,2	
 		0	0	
-azucar negra	0,065	1098	71,37	
-		0	0	
-		0	0	
+Brown sugar	0,065	1098	71,37	
 		0	0	
 		0	0	
 		0	0	
@@ -4031,16 +4029,18 @@ azucar negra	0,065	1098	71,37
 		0	0	
 		0	0	
 		0	0	
-mini banana			1469,054	
+		0	0	
+		0	0	
+Mini banana cake			1469,054	
 				
-ingredientes	cantidad	costo	costo final	divisor
-crema santa maria	0,525	5940	3118,5	6
-maracuya 	0,35	20000	7000	
-huevos	3	200	600	
-azucar blanca x 10kgr	0,2	830	166	
-maicena	0,03	500	15	
-manteca pilon 	0,12	9190	1102,8	
-chocolate blanco Alpino x 1kg	0,19	10000	1900	
+ingredients	quantity	cost	final cost	divisor
+Santa Maria cream	0,525	5940	3118,5	6
+Passion fruit	0,35	20000	7000	
+Eggs	3	200	600	
+White sugar x 10kgr	0,2	830	166	
+Cornstarch	0,03	500	15	
+Butter Pilon	0,12	9190	1102,8	
+White chocolate Alpino x 1kg	0,19	10000	1900	
 		0	0	
 		0	0	
 		0	0	
@@ -4053,18 +4053,18 @@ chocolate blanco Alpino x 1kg	0,19	10000	1900
 		0	0	
 		0	0	
 		0	0	
-maracupay			2317,05	
+Maracupay			2317,05	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,33	784	258,72	10
-azucar blanca x 10kgr	0,26	830	215,8	
-azucar negra	0,04	1098	43,92	
-azucar impalpable	0,28	1970	551,6	
-Aceite de girasol x 5lt	0,175	1750	306,25	
-huevos	3	200	600	
-queso crema "lezama" x 3kg	0,6	5091,333333	3054,8	
-manteca pilon 	0,28	9190	2573,2	
-miel	0,255	4650	1185,75	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,33	784	258,72	10
+White sugar x 10kgr	0,26	830	215,8	
+Brown sugar	0,04	1098	43,92	
+Powdered sugar	0,28	1970	551,6	
+Sunflower oil x 5lt	0,175	1750	306,25	
+Eggs	3	200	600	
+Cream cheese "Lezama" x 3kg	0,6	5091,333333	3054,8	
+Butter Pilon	0,28	9190	2573,2	
+Honey	0,255	4650	1185,75	
 		0	0	
 		0	0	
 		0	0	
@@ -4075,18 +4075,18 @@ miel	0,255	4650	1185,75
 		0	0	
 		0	0	
 		0	0	
-Leicaj			879,004	
+Leicaj honey cake			879,004	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,2	784	156,8	1
-azucar blanca x 10kgr	0,3	830	249	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-leche	0,12	1150	138	
-huevos	2	200	400	
-manteca pilon 	0,12	9190	1102,8	
-crema santa maria	0,25	5940	1485	
-dulce de leche mayol x 10kg	0,18	2464	443,52	
-Chocolate negro semiamargo Alpino x 1kgr	0,68	10000	6800	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,2	784	156,8	1
+White sugar x 10kgr	0,3	830	249	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+Milk	0,12	1150	138	
+Eggs	2	200	400	
+Butter Pilon	0,12	9190	1102,8	
+Santa Maria cream	0,25	5940	1485	
+Dulce de leche Mayol x 10kg	0,18	2464	443,52	
+Semisweet dark chocolate Alpino x 1kgr	0,68	10000	6800	
 		0	0	
 		0	0	
 		0	0	
@@ -4097,14 +4097,14 @@ Chocolate negro semiamargo Alpino x 1kgr	0,68	10000	6800
 		0	0	
 		0	0	
 		0	0	
-personalizada chica			11369,12	
+Small custom cake			11369,12	
 				
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,6	1422,8	853,68	9
-Harina 5 * x 25kg	2,95	624	1840,8	
-Harina espelta	0,2	4310	862	
-levadura "levina" x 500gr	0,015	5600	84	
-sal marina x 5kg	0,09	1320	118,8	
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,6	1422,8	853,68	9
+5-star flour x 25kg	2,95	624	1840,8	
+Spelt flour	0,2	4310	862	
+Yeast "Levina" x 500gr	0,015	5600	84	
+Sea salt x 5kg	0,09	1320	118,8	
 		0	0	
 		0	0	
 		0	0	
@@ -4119,12 +4119,12 @@ sal marina x 5kg	0,09	1320	118,8
 		0	0	
 		0	0	
 		0	0	
-semi integral biga			417,6977778	
+Semi whole wheat biga			417,6977778	
 				
-ingredientes	cantidad	costo	costo final	divisor
-huevos	9	200	1800	5
-azucar blanca x 10kgr	0,5	830	415	
-maicena	0,04	500	20	
+ingredients	quantity	cost	final cost	divisor
+Eggs	9	200	1800	5
+White sugar x 10kgr	0,5	830	415	
+Cornstarch	0,04	500	20	
 		0	0	
 		0	0	
 		0	0	
@@ -4141,17 +4141,17 @@ maicena	0,04	500	20
 		0	0	
 		0	0	
 		0	0	
-pavlova			447	
+Pavlova			447	
 				
-ingredientes	cantidad	costo	costo final	divisor
-masa sucre	2,3	414,2590909	952,7959091	4
-arenado	2	569,0214286	1138,042857	
-huevos	4	200	800	
-limon 	0,3	3500	1050	
-manteca pilon 	0,15	9190	1378,5	
-azucar blanca x 10kgr	0,25	830	207,5	
-maicena	0,022	500	11	
-frutos rojos	0,2	22000	4400	
+ingredients	quantity	cost	final cost	divisor
+Sweet pastry dough	2,3	414,2590909	952,7959091	4
+Streusel	2	569,0214286	1138,042857	
+Eggs	4	200	800	
+Lemon	0,3	3500	1050	
+Butter Pilon	0,15	9190	1378,5	
+White sugar x 10kgr	0,25	830	207,5	
+Cornstarch	0,022	500	11	
+Red berries	0,2	22000	4400	
 		0	0	
 		0	0	
 		0	0	
@@ -4163,18 +4163,18 @@ frutos rojos	0,2	22000	4400
 		0	0	
 		0	0	
 		0	0	
-limon y cereza			2484,459692	
+Lemon and cherry			2484,459692	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,2	784	156,8	1
-huevos	2	200	400	
-leche	0,12	1150	138	
-azucar blanca x 10kgr	0,3	830	249	
-manteca pilon 	0,12	9190	1102,8	
-cacao en polvo amargo mezcla promedio	0,06	9900	594	
-queso crema "lezama" x 3kg	0,45	5091,333333	2291,1	
-dulce de leche mayol x 10kg	0,45	2464	1108,8	
-crema bariloche	0,5	4179,36	2089,68	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,2	784	156,8	1
+Eggs	2	200	400	
+Milk	0,12	1150	138	
+White sugar x 10kgr	0,3	830	249	
+Butter Pilon	0,12	9190	1102,8	
+Unsweetened cocoa powder (avg blend)	0,06	9900	594	
+Cream cheese "Lezama" x 3kg	0,45	5091,333333	2291,1	
+Dulce de leche Mayol x 10kg	0,45	2464	1108,8	
+Bariloche cream	0,5	4179,36	2089,68	
 		0	0	
 		0	0	
 		0	0	
@@ -4185,9 +4185,9 @@ crema bariloche	0,5	4179,36	2089,68
 		0	0	
 		0	0	
 		0	0	
-chocotorta real			8130,18	
+Royal chocotorta			8130,18	
 				
-ingredientes	cantidad	costo	costo final	divisor
+ingredients	quantity	cost	final cost	divisor
 		0	0	1
 		0	0	
 		0	0	
@@ -4209,13 +4209,13 @@ ingredientes	cantidad	costo	costo final	divisor
 		0	0	
 			0	
 				
-ingredientes	cantidad	costo	costo final	divisor
-harina 0000 x 25kgr	0,27	784	211,68	2
-semolin 	0,03	1032	30,96	
-huevos	4	200	800	
-sal marina x 5kg	0,05	1320	66	
-jamon coc.nat.mont.v	0,35	8100	2835	
-queso cremoso "punta de agua"	0,35	6275	2196,25	
+ingredients	quantity	cost	final cost	divisor
+0000 flour x 25kgr	0,27	784	211,68	2
+Semolina	0,03	1032	30,96	
+Eggs	4	200	800	
+Sea salt x 5kg	0,05	1320	66	
+Cooked ham (natural)	0,35	8100	2835	
+Soft cheese "Punta de Agua"	0,35	6275	2196,25	
 		0	0	
 		0	0	
 		0	0	
@@ -4229,10 +4229,10 @@ queso cremoso "punta de agua"	0,35	6275	2196,25
 		0	0	
 		0	0	
 		0	0	
-sorrentinos de jamon y queso			3069,945	
+Ham and cheese sorrentinos			3069,945	
 
-ingredientes	cantidad	costo	costo final	divisor
-Harina integral  x 25kgr	0,5	784	211,68	1
+ingredients	quantity	cost	final cost	divisor
+Whole wheat flour x 25kgr	0,5	784	211,68	1
 		0	0	
 		0	0	
 		0	0	
@@ -4246,5 +4246,5 @@ Harina integral  x 25kgr	0,5	784	211,68	1
 		0	0	
 		0	0	
 		0	0	
-Masa Madre			3069,945	
+Sourdough starter			3069,945	
 

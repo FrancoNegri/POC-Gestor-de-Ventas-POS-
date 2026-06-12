@@ -31,7 +31,7 @@ def seed():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     
-    # --- PHASE 1: LOAD INGREDIENTS AND SUB-RECETAS FROM costos.csv ---
+    # --- PHASE 1: LOAD INGREDIENTS AND SUB-RECIPES FROM costos.csv ---
     csv_path_costos = os.path.join("seeds", "costos.csv")
     if not os.path.exists(csv_path_costos):
         print(f"❌ Error: {csv_path_costos} not found")
@@ -39,31 +39,31 @@ def seed():
 
     print("📄 Processing costos.csv...")
     current_category = "General"
-    current_location = "Principal"
-    
+    current_location = "Main"
+
     with open(csv_path_costos, "r", encoding="utf-8", errors="replace") as f:
         for line in f:
             parts = line.strip().split("\t")
             if not parts or not parts[0].strip(): continue
-            
+
             # Header detection
-            if "precio" in line.lower() and "unidad" in line.lower():
+            if "price" in line.lower() and "unit" in line.lower():
                 header = parts[0].strip()
-                if "Otros/sub-recetas" in header:
-                    current_category = "Sub-Recetas"
-                    current_location = "Interno"
+                if "Other/sub-recipes" in header:
+                    current_category = "Sub-Recipes"
+                    current_location = "In-house"
                 else:
                     current_location = header
-                    if "fruta" in header.lower(): current_category = "Frutas"
-                    elif "verdura" in header.lower(): current_category = "Verduras"
-                    elif "papelera" in header.lower(): current_category = "Packaging"
-                    elif "queseria" in header.lower(): current_category = "Lácteos"
-                    else: current_category = "Materia Prima"
+                    if "fruit" in header.lower(): current_category = "Fruits"
+                    elif "vegetable" in header.lower(): current_category = "Vegetables"
+                    elif "paper" in header.lower(): current_category = "Packaging"
+                    elif "cheese" in header.lower(): current_category = "Dairy"
+                    else: current_category = "Raw Materials"
                 continue
 
             name = parts[0].strip()
-            
-            if current_category == "Sub-Recetas":
+
+            if current_category == "Sub-Recipes":
                 # Create as Product (is_intermediate=True)
                 cost_val = clean_value(parts[3]) if len(parts) > 3 else clean_value(parts[1])
                 p = Product(
@@ -82,7 +82,7 @@ def seed():
                 unit_qty = clean_value(parts[2]) if len(parts) > 2 else 1.0
                 if unit_qty == 0: unit_qty = 1.0
                 
-                unit_name = "unid."
+                unit_name = "pc."
                 lname = name.lower()
                 if " kg" in lname or "kgr" in lname or "5lt" in lname: unit_name = "kg/lt"
                 elif "gr" in lname or "ml" in lname: unit_name = "gr/ml"

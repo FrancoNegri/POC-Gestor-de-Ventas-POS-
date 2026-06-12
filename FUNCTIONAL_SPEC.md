@@ -1,79 +1,79 @@
-# Especificación Funcional - Panadería Sales Manager
+# Functional Specification - Bakery Sales Manager
 
-Este documento sirve como la **Única Fuente de Verdad (SSoT)** para el funcionamiento del sistema.
+This document is the **Single Source of Truth (SSoT)** for how the system works.
 
-## 1. Módulos del Sistema
+## 1. System Modules
 
-### 1.1 Punto de Venta (POS / Tablero de Control)
-- **Gestión de Pedidos:** 
-    - Carga de productos por mesa (Mesa 0 = Mostrador).
-    - **Edición:** Posibilidad de eliminar ítems de una cuenta abierta antes del cierre.
-- **Cierre de Venta y Descuentos:**
-    - **Descuento por Efectivo:** Aplicación automática de un descuento global (configurable en el panel de configuración) si el pago es en efectivo.
-    - **Visibilidad en POS:** El sistema muestra el desglose (Subtotal, Descuento, Total) antes de confirmar el pago.
-    - Métodos de pago: Efectivo, Tarjeta, Transferencia, QR.
-- **Correcciones:** Función para "Reabrir Mesa" en caso de cobro accidental (anula la venta y devuelve los ítems a estado abierto).
+### 1.1 Point of Sale (POS / Dashboard)
+- **Order Management:**
+    - Products are added per table (Table 0 = Counter).
+    - **Editing:** items can be removed from an open tab before closing.
+- **Sale Closing and Discounts:**
+    - **Cash Discount:** a global discount (configurable in the settings panel) is applied automatically when paying with cash.
+    - **POS Visibility:** the system shows the breakdown (Subtotal, Discount, Total) before confirming payment.
+    - Payment methods: Cash, Card, Transfer, QR.
+- **Corrections:** a "Reopen Table" function for accidental charges (voids the sale and returns its items to the open state).
 
-### 1.2 Gestión de Producción y Recetas
-- **Navegación por Páginas:** El detalle de recetas no usa diálogos; utiliza páginas completas accesibles vía URL (`?p_id=ID`), optimizando la experiencia en dispositivos móviles.
-- **Recetas Anidables (Sub-recetas):**
-    - Un Producto puede ser un ingrediente de otro Producto (ej: "Puré de Calabaza" dentro de "Galletita").
-    - El costo se calcula recursivamente hacia arriba.
-- **Rendimiento de Producción:**
-    - Cada receta define cuánto rinde (ej: una tanda rinde 10 unidades o 500gr).
-    - El costo unitario se calcula como `Costo Total Receta / Rendimiento`.
-- **Precios Dinámicos:**
-    - El precio de venta se calcula automáticamente en base a la fórmula de costos y extras.
+### 1.2 Production & Recipe Management
+- **Page-based Navigation:** recipe details don't use dialogs; they use full pages addressable via URL (`?p_id=ID`), optimizing the experience on mobile devices.
+- **Nestable Recipes (Sub-recipes):**
+    - A Product can be an ingredient of another Product (e.g. "Pumpkin puree" inside "Pumpkin cookies").
+    - Cost is computed recursively upwards.
+- **Production Yield:**
+    - Each recipe defines how much it yields (e.g. one batch yields 10 units or 500gr).
+    - Unit cost is computed as `Total Recipe Cost / Yield`.
+- **Dynamic Prices:**
+    - The sale price is computed automatically from the cost-plus-extras formula.
 
-### 1.3 Almacén de Ingredientes
-- **Gestión Detallada:** Cada ingrediente tiene su propia página de detalle (`?i_id=ID`) donde se pueden editar costos, unidades y ubicación.
-- **Propagación de Costos:** Al cambiar el costo de un ingrediente, todos los productos que lo utilicen actualizan su precio sugerido instantáneamente.
-- **Protección de Integridad:** No se permite borrar ingredientes usados en recetas activas.
+### 1.3 Ingredient Inventory
+- **Detailed Management:** each ingredient has its own detail page (`?i_id=ID`) where cost, unit and location can be edited.
+- **Cost Propagation:** when an ingredient's cost changes, every product that uses it updates its suggested price instantly.
+- **Integrity Protection:** ingredients used in active recipes cannot be deleted.
 
-### 1.4 Configuración del Sistema
-- Panel dedicado para gestionar parámetros globales.
-- **Descuento por Efectivo:** Configuración del porcentaje (%) que se resta automáticamente en ventas de tipo "Efectivo".
+### 1.4 System Settings
+- Dedicated panel for global parameters.
+- **Cash Discount:** configures the percentage (%) automatically subtracted from "Cash" sales.
 
-### 1.5 Historial y Finanzas
-- **Tabla de Ventas:** ID, fecha, productos, totales, ganancias y medio de pago.
-- **Resumen de Caja:** 
-    - Total General.
-    - Total en Efectivo (con descuentos ya aplicados).
-    - Total en Cuenta Bancaria (Tarjeta/QR/Transferencia).
-- **Exportación:** Reporte completo en Excel.
+### 1.5 History & Finance
+- **Sales Table:** ID, date, products, totals, profit and payment method.
+- **Register Summary:**
+    - Grand total.
+    - Cash total (with discounts already applied).
+    - Bank account total (Card/QR/Transfer).
+- **Export:** full report as Excel/CSV.
 
 ---
 
-## 2. Reglas de Negocio (Business Rules)
+## 2. Business Rules
 
-| Regla | Descripción |
+| Rule | Description |
 | :--- | :--- |
-| **Cálculo de Precio** | `Precio = (Costo MP * (1 + % Mano de Obra + % Merma)) * Multiplicador Ganancia`. |
-| **Redondeo (MROUND)** | El precio final se redondea al múltiplo de **100** más cercano (Ej: 149 -> 100, 150 -> 200). |
-| **Extras de Producción** | Se incluyen dos factores de recargo al costo de materia prima (MP): Mano de Obra (M.O) y Merma. |
-| **Multiplicador** | El margen de ganancia es un multiplicador directo (Ej: 3.45) sobre el costo con extras. |
-| **Prioridad de Pago** | El descuento por efectivo se aplica sobre el precio redondeado antes de finalizar la venta. |
-| **Anidación** | Un producto 'A' puede usar al producto 'B' como ingrediente. El costo de 'B' se actualiza si cambian sus ingredientes base. |
-| **Anulación** | Al reabrir una venta, se elimina el registro de `Sale` y los `Orders` asociados vuelven a `is_closed = 0`. |
+| **Price Calculation** | `Price = (RawMaterialCost * (1 + Labor% + Waste%)) * ProfitMultiplier`. |
+| **Rounding (MROUND)** | The final price is rounded to the nearest multiple of **100** (e.g. 149 -> 100, 150 -> 200). |
+| **Production Extras** | Two surcharge factors are applied to the raw material (RM) cost: Labor and Waste. |
+| **Multiplier** | The profit margin is a direct multiplier (e.g. 3.45) over the cost with extras. |
+| **Payment Priority** | The cash discount is applied over the rounded price before finalizing the sale. |
+| **Nesting** | Product 'A' can use product 'B' as an ingredient. The cost of 'B' updates when its base ingredients change. |
+| **Voiding** | When reopening a sale, the `Sale` record is deleted and the associated `Orders` return to `is_closed = 0`. |
 
 ---
 
-## 3. Modelo de Datos
+## 3. Data Model
 
-- **Ingredient:** Materia prima base con costo unitario.
-- **Product:** Entidad híbrida que puede tener una receta O ser tratada como ingrediente si es una sub-receta.
-- **Recipe:** Soporta referencias a `Ingredient` o `Product` (sub-receta).
-- **Config:** Parámetros globales persistentes en base de datos.
+- **Ingredient:** base raw material with a unit cost.
+- **Product:** hybrid entity that can have a recipe OR be treated as an ingredient if it is a sub-recipe.
+- **Recipe:** supports references to either `Ingredient` or `Product` (sub-recipe).
+- **Config:** global parameters persisted in the database.
 
 ---
 
-## 4. Manejo de Casos Borde y Conflictos
+## 4. Edge Cases & Conflict Handling
 
-### 4.1 Inmutabilidad Histórica (Snapshotting)
-- Los valores de venta se "congelan" al cerrar la mesa para proteger reportes antiguos de cambios en la configuración actual.
+### 4.1 Historical Immutability (Snapshotting)
+- Sale values are "frozen" when the table is closed, protecting old reports from changes to the current configuration.
 
-### 4.2 Precedencia en Sub-Recetas (Hybrid Seeding)
-- Si un ítem existe como Producto (con receta) y como Ingrediente (con costo fijo), el sistema **prioriza el costo de la receta**. Si la receta está vacía, cae al costo fijo del ingrediente.
+### 4.2 Sub-recipe Precedence (Hybrid Seeding)
+- If an item exists both as a Product (with a recipe) and as an Ingredient (with a fixed cost), the system **prioritizes the recipe cost**. If the recipe is empty, it falls back to the ingredient's fixed cost.
 
-### 4.3 Prevención de Ciclos
-- Validación recursiva para evitar que una receta se contenga a sí misma.
+### 4.3 Cycle Prevention
+- Recursive validation prevents a recipe from containing itself.

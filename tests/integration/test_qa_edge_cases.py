@@ -66,7 +66,7 @@ def test_his_01_negative_profit(db_session):
     db_session.commit()
     
     sales.add_to_order(1, prod.id, 1)
-    sales.close_sale(1, "Efectivo")
+    sales.close_sale(1, "Cash")
     
     summary = sales.get_sales_summary()
     assert summary["total_profit"] == -20.0

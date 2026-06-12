@@ -16,8 +16,8 @@ def test_inv_01_cost_impact_propagation(db_session):
     
     # 2. Setup Product (uses 1kg, Margin 2.0x -> Price 200)
     prod = cat_service.create_product_with_recipe(
-        "Standard Bread", 1.0, "unid.", 2.0, False,
-        [{"type": "Ingrediente", "id": ing.id, "qty": 1.0}],
+        "Standard Bread", 1.0, "pc.", 2.0, False,
+        [{"type": "Ingredient", "id": ing.id, "qty": 1.0}],
         labor_cost=0.0, waste_rate=0.0
     )
     
@@ -38,8 +38,8 @@ def test_inv_02_delete_in_use_protection(db_session):
     
     ing = inv_service.create_ingredient("Essential", "kg", 100.0, 1.0)
     prod = cat_service.create_product_with_recipe(
-        "Dependent Prod", 1.0, "unid.", 1.0, False,
-        [{"type": "Ingrediente", "id": ing.id, "qty": 1.0}]
+        "Dependent Prod", 1.0, "pc.", 1.0, False,
+        [{"type": "Ingredient", "id": ing.id, "qty": 1.0}]
     )
     
     # Attempt delete should fail

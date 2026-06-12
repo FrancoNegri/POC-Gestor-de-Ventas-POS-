@@ -5,20 +5,20 @@ from src.services.exceptions import CircularDependencyError
 
 def test_calculate_simple_product_cost(db_session):
     """
-    Caso: Producto con 2 ingredientes base.
+    Case: Product with 2 base ingredients.
     """
     service = CatalogService(db_session)
-    ing1 = Ingredient(name="Harina", unit="kg", cost=100)
-    ing2 = Ingredient(name="Azúcar", unit="kg", cost=200)
+    ing1 = Ingredient(name="Flour", unit="kg", cost=100)
+    ing2 = Ingredient(name="Sugar", unit="kg", cost=200)
     db_session.add_all([ing1, ing2])
     db_session.commit()
     
     # Margin = 1.5x (multiplier), Labor=0, Waste=0
-    prod = Product(name="Galleta Simple", yield_amount=1, profit_margin=1.5, labor_cost=0.0, waste_rate=0.0)
+    prod = Product(name="Simple Cookie", yield_amount=1, profit_margin=1.5, labor_cost=0.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.flush()
     
-    # Receta: 0.5kg harina + 0.1kg azúcar = 50 + 20 = 70 costo
+    # Recipe: 0.5kg flour + 0.1kg sugar = 50 + 20 = 70 cost
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing1.id, quantity=0.5))
     db_session.add(Recipe(product_id=prod.id, ingredient_id=ing2.id, quantity=0.1))
     db_session.commit()
@@ -26,51 +26,51 @@ def test_calculate_simple_product_cost(db_session):
     cost = service.get_product_cost(prod.id)
     assert cost == 70.0
     
-    # Precio sugerido: 70 * 1.5 = 105 -> MROUND(105, 100) = 100
+    # Suggested price: 70 * 1.5 = 105 -> MROUND(105, 100) = 100
     price = service.get_suggested_price(prod.id)
     assert price == 100.0
 
 def test_nested_recipe_cost(db_session):
     """
-    Caso: El Producto A usa al Producto B como ingrediente.
+    Case: Product A uses Product B as an ingredient.
     """
     service = CatalogService(db_session)
-    # 1. Sub-receta (Relleno)
+    # 1. Sub-recipe (Filling)
     ing = Ingredient(name="Dulce de Leche", unit="kg", cost=500)
     db_session.add(ing)
     db_session.commit()
     
-    relleno = Product(name="Relleno Especial", yield_amount=1, is_intermediate=True)
-    db_session.add(relleno)
+    filling = Product(name="Special Filling", yield_amount=1, is_intermediate=True)
+    db_session.add(filling)
     db_session.flush()
-    db_session.add(Recipe(product_id=relleno.id, ingredient_id=ing.id, quantity=0.2)) # Costo = 100
+    db_session.add(Recipe(product_id=filling.id, ingredient_id=ing.id, quantity=0.2)) # Cost = 100
     
     # 2. Producto Final (Alfajor)
     alfajor = Product(name="Alfajor", yield_amount=1)
     db_session.add(alfajor)
     db_session.flush()
-    # Usa 1 unidad de relleno
-    db_session.add(Recipe(product_id=alfajor.id, sub_product_id=relleno.id, quantity=1))
+    # Uses 1 unit of filling
+    db_session.add(Recipe(product_id=alfajor.id, sub_product_id=filling.id, quantity=1))
     db_session.commit()
     
     assert service.get_product_cost(alfajor.id) == 100.0
 
 def test_yield_impact_on_cost(db_session):
     """
-    Caso: Receta rinde múltiples unidades. Costo unitario = CostoTotal / Rendimiento.
+    Case: Recipe yields multiple units. Unit cost = TotalCost / Yield.
     """
     service = CatalogService(db_session)
-    ing = Ingredient(name="Masa", unit="kg", cost=1000)
+    ing = Ingredient(name="Dough", unit="kg", cost=1000)
     db_session.add(ing)
     
-    # Receta rinde 10 unidades
-    prod = Product(name="Pan", yield_amount=10)
+    # Recipe yields 10 units
+    prod = Product(name="Bread", yield_amount=10)
     db_session.add(prod)
     db_session.flush()
-    db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1)) # 1kg masa para 10 panes
+    db_session.add(Recipe(product_id=prod.id, ingredient_id=ing.id, quantity=1)) # 1kg of dough for 10 loaves
     db_session.commit()
     
-    # Costo por unidad: 1000 / 10 = 100
+    # Cost per unit: 1000 / 10 = 100
     assert service.get_product_cost(prod.id) == 100.0
 
 def test_get_recipe_breakdown(db_session):
@@ -83,16 +83,16 @@ def test_get_recipe_breakdown(db_session):
     # Sub-recipe: Base (yields 1) using 0.5kg sugar
     base = service.create_product_with_recipe(
         "Base", 1.0, "kg", 1.0, True, 
-        [{"type": "Ingrediente", "id": ing.id, "qty": 0.5}],
+        [{"type": "Ingredient", "id": ing.id, "qty": 0.5}],
         labor_cost=0.0, waste_rate=0.0
     )
     
     # Final product: Cake using 1 unit of base and 0.1kg sugar
     cake = service.create_product_with_recipe(
-        "Cake", 1.0, "unid.", 1.0, False,
+        "Cake", 1.0, "pc.", 1.0, False,
         [
-            {"type": "Sub-Producto", "id": base.id, "qty": 1.0},
-            {"type": "Ingrediente", "id": ing.id, "qty": 0.1}
+            {"type": "Sub-Product", "id": base.id, "qty": 1.0},
+            {"type": "Ingredient", "id": ing.id, "qty": 0.1}
         ],
         labor_cost=0.0, waste_rate=0.0
     )
@@ -119,8 +119,8 @@ def test_remove_recipe_item(db_session):
     db_session.commit()
     
     p = service.create_product_with_recipe("P", 1.0, "u", 1.0, False, [
-        {"type": "Ingrediente", "id": ing1.id, "qty": 1},
-        {"type": "Ingrediente", "id": ing2.id, "qty": 1}
+        {"type": "Ingredient", "id": ing1.id, "qty": 1},
+        {"type": "Ingredient", "id": ing2.id, "qty": 1}
     ], labor_cost=0.0, waste_rate=0.0)
     
     # Initial cost = 30
@@ -138,18 +138,18 @@ def test_remove_recipe_item(db_session):
 
 def test_prevent_circular_dependency(db_session):
     """
-    Caso Borde: A depende de B y B depende de A.
+    Edge case: A depends on B and B depends on A.
     """
     service = CatalogService(db_session)
-    prod_a = Product(name="Producto A")
-    prod_b = Product(name="Producto B")
+    prod_a = Product(name="Product A")
+    prod_b = Product(name="Product B")
     db_session.add_all([prod_a, prod_b])
     db_session.commit()
     
     # A -> B
     service.add_recipe_item(prod_a.id, 1, sub_product_id=prod_b.id)
     
-    # Intentar B -> A debe fallar
+    # Attempting B -> A must fail
     with pytest.raises(CircularDependencyError) as excinfo:
         service.add_recipe_item(prod_b.id, 1, sub_product_id=prod_a.id)
     assert "Cycle detected" in str(excinfo.value)

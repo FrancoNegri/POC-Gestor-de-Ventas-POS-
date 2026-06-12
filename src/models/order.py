@@ -5,7 +5,7 @@ from .base import Base
 
 class Order(Base):
     """
-    Ítems de pedidos abiertos e históricos.
+    Items of open and historical orders.
     Incluye Snapshotting para inmutabilidad del historial.
     """
     __tablename__ = 'orders'
@@ -17,10 +17,10 @@ class Order(Base):
     sale_id = Column(Integer, ForeignKey('sales.id'), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     
-    # Snapshot Histórico (se llena al cerrar la venta)
+    # Historical snapshot (filled when the sale is closed)
     snapshot_product_name = Column(String, nullable=True)
     snapshot_unit_price = Column(Float, nullable=True) # Precio final de venta (con descuento aplicado si lo hubo)
-    snapshot_unit_cost = Column(Float, nullable=True) # Costo de producción en ese momento
+    snapshot_unit_cost = Column(Float, nullable=True) # Production cost at that moment
     
     # Relaciones
     product = relationship("Product")

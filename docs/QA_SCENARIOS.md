@@ -6,7 +6,7 @@ This document outlines various ways a user might interact with the system, speci
 
 | ID | User Story / Scenario | User Mistake / Action | Expected Outcome (System Guardrail) |
 | :--- | :--- | :--- | :--- |
-| **POS-01** | Adding items to a table | Enters a quantity of `0` or negative. | System shows an error message: "Mínimo 1 unidad". No order is created. |
+| **POS-01** | Adding items to a table | Enters a quantity of `0` or negative. | System shows an error message: "Minimum 1 unit". No order is created. |
 | **POS-02** | Unit-based sales | Tries to enter `1.5` units for a product measured in "unid." | The UI uses an integer-only input; the user cannot physically enter decimals for these products. |
 | **POS-03** | Gram-based sales (KG) | Enters `500` for a product measured in "kg". | System correctly interprets this as 500 grams (0.5 kg) and calculates price as `(Price per KG * 0.5)`. |
 | **POS-04** | Accidental Double-Click | Clicks "AGREGAR PEDIDO" twice rapidly. | Two separate order entries are created. (Currently handled by Streamlit's state, but should be monitored for UI lag). |
@@ -24,7 +24,7 @@ This document outlines various ways a user might interact with the system, speci
 | **CAT-05** | Draft Abandonment | Starts creating a product, adds 5 ingredients, then navigates to another module. | The `st.session_state.draft_recipe` is maintained until the session ends or the product is saved. |
 | **CAT-06** | Naming Collisions | Tries to create a new product with the same name as an existing one. | Database unique constraint triggers an error; system shows: "Product with this name already exists". |
 
-## 3. Inventory (Almacén)
+## 3. Inventory
 
 | ID | User Story / Scenario | User Mistake / Action | Expected Outcome (System Guardrail) |
 | :--- | :--- | :--- | :--- |
