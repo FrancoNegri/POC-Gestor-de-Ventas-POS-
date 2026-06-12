@@ -19,5 +19,5 @@ Ensure that the Point of Sale (POS) dashboard only accepts integer quantities fo
 2. Add a test case to verify that non-kg products result in integer quantities in the database.
 
 ## Validation
-- **Test Case 1:** Select "Alfajor" (unid.). The input should only allow whole numbers (1, 2, 3...).
+- **Test Case 1:** Select "Sandwich Cookie" (unid.). The input should only allow whole numbers (1, 2, 3...).
 - **Test Case 2:** Select "Masa Madre" (kg). The input shows "(gr)" and allows entering 500 or 500.5.

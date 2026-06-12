@@ -17,7 +17,7 @@ def render_history_module(session):
     col_f1, col_f2 = st.columns([1.5, 2])
 
     with col_f1:
-        search_query = st.text_input("Search history...", placeholder="E.g.: Alfajor, Table #0, Cash...", key="hist_search", icon=":material/search:").strip().lower()
+        search_query = st.text_input("Search history...", placeholder="E.g.: Sandwich Cookie, Table #0, Cash...", key="hist_search", icon=":material/search:").strip().lower()
 
     with col_f2:
         # Mini cards for summary totals

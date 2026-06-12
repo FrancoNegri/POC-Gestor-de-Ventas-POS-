@@ -45,15 +45,15 @@ def test_nested_recipe_cost(db_session):
     db_session.flush()
     db_session.add(Recipe(product_id=filling.id, ingredient_id=ing.id, quantity=0.2)) # Cost = 100
     
-    # 2. Producto Final (Alfajor)
-    alfajor = Product(name="Alfajor", yield_amount=1)
-    db_session.add(alfajor)
+    # 2. Final product (Sandwich Cookie)
+    cookie = Product(name="Sandwich Cookie", yield_amount=1)
+    db_session.add(cookie)
     db_session.flush()
     # Uses 1 unit of filling
-    db_session.add(Recipe(product_id=alfajor.id, sub_product_id=filling.id, quantity=1))
+    db_session.add(Recipe(product_id=cookie.id, sub_product_id=filling.id, quantity=1))
     db_session.commit()
     
-    assert service.get_product_cost(alfajor.id) == 100.0
+    assert service.get_product_cost(cookie.id) == 100.0
 
 def test_yield_impact_on_cost(db_session):
     """

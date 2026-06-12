@@ -32,31 +32,31 @@ def test_full_business_workflow(db_session):
     db_session.flush()
     catalog.add_recipe_item(dough.id, ingredient_id=ing_flour.id, quantity=1.0) # Total cost 100, unit 50
 
-    # 4. Producto Final: Alfajor (Rinde 1, Margen 2.0x, Labor 0%, Merma 0%)
-    alfajor = Product(name="Alfajor", yield_amount=1, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
-    db_session.add(alfajor)
+    # 4. Final product: Sandwich Cookie (yields 1, margin 2.0x, labor 0%, waste 0%)
+    cookie = Product(name="Sandwich Cookie", yield_amount=1, profit_margin=2.0, labor_cost=0.0, waste_rate=0.0)
+    db_session.add(cookie)
     db_session.flush()
-    catalog.add_recipe_item(alfajor.id, sub_product_id=dough.id, quantity=1.0) # Cost 50
-    catalog.add_recipe_item(alfajor.id, ingredient_id=ing_dulce.id, quantity=0.1) # Cost 50 (500 * 0.1)
-    # Alfajor total cost = 100. Suggested price = 200.
+    catalog.add_recipe_item(cookie.id, sub_product_id=dough.id, quantity=1.0) # Cost 50
+    catalog.add_recipe_item(cookie.id, ingredient_id=ing_dulce.id, quantity=0.1) # Cost 50 (500 * 0.1)
+    # Sandwich Cookie total cost = 100. Suggested price = 200.
     
     db_session.commit()
     
     # Cost verification
-    assert catalog.get_product_cost(alfajor.id) == 100.0
-    assert catalog.get_suggested_price(alfajor.id) == 200.0
+    assert catalog.get_product_cost(cookie.id) == 100.0
+    assert catalog.get_suggested_price(cookie.id) == 200.0
     
     # 5. Sale process (Table 1)
-    sales.add_to_order(table_number=1, product_id=alfajor.id, quantity=2)
+    sales.add_to_order(table_number=1, product_id=cookie.id, quantity=2)
     sale_id = sales.close_sale(table_number=1, payment_method="Cash")
     
     # 6. Sale validations
     sale = db_session.get(Sale, sale_id)
-    # Price 200 * 2 unidades = 400. Menos 10% desc = 360.
+    # Price 200 * 2 units = 400. Minus 10% discount = 360.
     assert sale.total_amount == 360.0
     
     order = db_session.query(Order).filter_by(sale_id=sale_id).first()
-    assert order.snapshot_product_name == "Alfajor"
+    assert order.snapshot_product_name == "Sandwich Cookie"
     assert order.snapshot_unit_price == 180.0 # 200 - 10%
     assert order.snapshot_unit_cost == 100.0
     
@@ -65,5 +65,5 @@ def test_full_business_workflow(db_session):
     db_session.commit()
     
     db_session.refresh(order)
-    assert order.snapshot_unit_cost == 100.0 # Se mantiene el snapshot
-    assert catalog.get_product_cost(alfajor.id) == 550.0 # The current cost does rise (500 + 50)
+    assert order.snapshot_unit_cost == 100.0 # Snapshot is preserved
+    assert catalog.get_product_cost(cookie.id) == 550.0 # The current cost does rise (500 + 50)

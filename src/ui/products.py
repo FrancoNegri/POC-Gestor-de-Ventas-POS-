@@ -202,7 +202,7 @@ def render_products_module(session, only_intermediate=None):
             st.session_state.draft_recipe = []
 
         c1, c2, c3, c4, c5, c6 = st.columns([2, 1, 1, 1, 1, 1])
-        p_name = c1.text_input("Name (e.g.: Alfajor, Base Dough)", key="np_name")
+        p_name = c1.text_input("Name (e.g.: Sandwich Cookie, Base Dough)", key="np_name")
         p_yield = c2.number_input("Yield", value=1.0, min_value=0.0, step=0.1, key="np_yield")
         p_yield_unit = c3.selectbox("Unit", ["pc.", "kg", "gr", "lt", "ml", "tray"], key="np_yield_unit")
         p_margin = c4.number_input("Profit Multiplier", value=1.0, min_value=0.0, step=0.1, key="np_margin", help="E.g.: 3.45")
@@ -271,7 +271,7 @@ def render_products_module(session, only_intermediate=None):
     st.divider()
 
     # --- MANAGEMENT & SEARCH AREA ---
-    search_query = st.text_input("Search by name...", placeholder="E.g.: Alfajor, Base Dough...", key="prod_search").strip().lower()
+    search_query = st.text_input("Search by name...", placeholder="E.g.: Sandwich Cookie, Base Dough...", key="prod_search").strip().lower()
     st.subheader("Catalog Explorer")
 
     all_prods = service.get_all_active_products()

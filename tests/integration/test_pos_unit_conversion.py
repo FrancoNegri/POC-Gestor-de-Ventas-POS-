@@ -45,7 +45,7 @@ def test_pos_unid_no_conversion(db_session):
     Verify that non-kg products do not get divided by 1000.
     """
     sales = SalesService(db_session)
-    prod = Product(name="Alfajor", yield_unit="pc.", profit_margin=1.0, waste_rate=0.0)
+    prod = Product(name="Sandwich Cookie", yield_unit="pc.", profit_margin=1.0, waste_rate=0.0)
     db_session.add(prod)
     db_session.commit()
     
